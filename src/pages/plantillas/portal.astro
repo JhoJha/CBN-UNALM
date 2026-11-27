@@ -20,7 +20,7 @@ const links = enlacesVisibles([['#logros', 'Noticias', 'logros'], ['#agenda', 'A
 const avisos = [
   ...(ver.agenda ? eventos : []).filter(e => e.destacado).map(e => ({ etiqueta: fechaCorta(e), titulo: e.titulo, texto: e.lema ?? e.lugar, foto: e.fondo, apilada: Boolean(e.fondo), meta: [e.fecha && e.fechaTexto, e.lugar].filter(Boolean), href: '#agenda', cta: 'Ver en la agenda' })),
   ...(sitio.avisos ?? []).map(a => ({ etiqueta: a.etiqueta, titulo: a.titulo, texto: a.texto, foto: a.foto, fotoPosicion: a.fotoPosicion, fotoAjuste: a.fotoAjuste, dividida: a.dividida, href: !a.seccion || ver[a.seccion] ? a.enlace : undefined, cta: a.cta })),
-  ver.contacto && sitio.convocatoriaAbierta && { etiqueta: 'Convocatoria abierta', titulo: 'Únete al círculo', texto: sitio.convocatoriaTexto, href: '#unete', cta: 'Postular' },
+  ver.contacto && sitio.convocatoriaAbierta && { etiqueta: 'Convocatoria abierta', titulo: 'Únete al semillero', texto: sitio.convocatoriaTexto, href: '#unete', cta: 'Postular' },
 ].filter(Boolean);
 const accesos = ([
   ['#unete', 'Únete al CBN', 'Convocatoria para estudiantes', 'contacto'],

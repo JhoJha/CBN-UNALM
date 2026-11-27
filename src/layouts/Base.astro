@@ -1,6 +1,6 @@
 ---
 // Metadatos comunes. og:* y twitter:* controlan cómo se ve el enlace al compartirlo (WhatsApp, Facebook, LinkedIn).
-const NOMBRE = 'CBN UNALM · Círculo de Investigación en Bionegocios';
+const NOMBRE = 'CBN UNALM · Semillero de Investigación en Bionegocios';
 const DESCRIPCION = 'Semillero de estudiantes de la Universidad Nacional Agraria La Molina: investigación, innovación y emprendimiento sostenible en bionegocios.';
 const { title = NOMBRE, description = DESCRIPCION, noindex = false } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site);
@@ -23,7 +23,7 @@ const imagen = new URL('/og-cbn.jpg', Astro.site);
   <meta property="og:image" content={imagen} />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Círculo de Investigación en Bionegocios de la UNALM, con su equipo en el Innovathon «A toda olla»" />
+  <meta property="og:image:alt" content="Semillero de Investigación en Bionegocios de la UNALM, con su equipo en el Innovathon «A toda olla»" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={NOMBRE} />
   <meta name="twitter:description" content={DESCRIPCION} />

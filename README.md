@@ -1,6 +1,6 @@
 # CBN UNALM
 
-Web del Círculo de Investigación en Bionegocios (UNALM).
+Web del Semillero de Investigación en Bionegocios (UNALM).
 
 - Vista de desarrollo: https://cbn-unalm.jhonvillegas.dev (temporal; pasará al dominio de la UNALM cuando la OTIC lo apruebe).
 - Astro 5, 100 % estático, publicado en Cloudflare Pages (proyecto `cbn-unalm`).

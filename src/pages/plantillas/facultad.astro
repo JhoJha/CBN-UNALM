@@ -24,7 +24,7 @@ const slides = [
   sitio.fotoHero && { etiqueta: 'UNALM', titulo: sitio.titulo.split(' · ')[0], texto: sitio.bajada, foto: sitio.fotoHero, href: ver.nosotros ? '#nosotros' : undefined, cta: 'Conócenos' },
   evento && { etiqueta: fechaCorta(evento), titulo: evento.titulo, texto: evento.lema ?? evento.lugar, foto: evento.fondo, apilada: Boolean(evento.fondo), meta: [evento.fecha && evento.fechaTexto, evento.lugar].filter(Boolean), href: '#agenda', cta: 'Ver agenda' },
   ...(sitio.avisos ?? []).map(a => ({ etiqueta: a.etiqueta, titulo: a.titulo, texto: a.texto, foto: a.foto, fotoPosicion: a.fotoPosicion, fotoAjuste: a.fotoAjuste, dividida: a.dividida, href: !a.seccion || ver[a.seccion] ? a.enlace : undefined, cta: a.cta })),
-  ver.contacto && sitio.convocatoriaAbierta && { etiqueta: 'Convocatoria abierta', titulo: 'Únete al círculo', texto: sitio.convocatoriaTexto, href: '#unete', cta: 'Postular' },
+  ver.contacto && sitio.convocatoriaAbierta && { etiqueta: 'Convocatoria abierta', titulo: 'Únete al semillero', texto: sitio.convocatoriaTexto, href: '#unete', cta: 'Postular' },
 ].filter(Boolean);
 ---
 <Base title="Plantilla A · Facultad · CBN UNALM" noindex>
@@ -36,7 +36,7 @@ const slides = [
       <div class={'wrap bienvenida' + (sitio.fotoNosotros ? '' : ' sin-foto-bien')}>
         {sitio.fotoNosotros && <Foto src={sitio.fotoNosotros} alt="Integrantes del CBN" clase="foto-bien" />}
         <div>
-          <h2 class="titulo-sec">¡Bienvenidos al Círculo de Investigación en Bionegocios!</h2>
+          <h2 class="titulo-sec">¡Bienvenidos al Semillero de Investigación en Bionegocios!</h2>
           <p class="lead">{sitio.nosotrosTexto}</p>
           {(sitio.mision || sitio.vision) && (
             <dl class="mv">

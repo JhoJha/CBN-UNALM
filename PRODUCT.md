@@ -8,7 +8,7 @@ web
 
 ## Users
 
-- **Principal: aliados y docentes.** Empresas, comunidades, instituciones, profesores y jurados que evalúan si el Círculo de Investigación en Bionegocios (CBN) de la UNALM es un semillero serio con el que vale la pena trabajar. Llegan por un enlace, un QR o la presentación del aniversario, a menudo desde el celular.
+- **Principal: aliados y docentes.** Empresas, comunidades, instituciones, profesores y jurados que evalúan si el Semillero de Investigación en Bionegocios (CBN) de la UNALM es un grupo serio con el que vale la pena trabajar. Llegan por un enlace, un QR o la presentación del aniversario, a menudo desde el celular.
 - **Secundario: estudiantes de la UNALM** de cualquier carrera que quieren conocer el semillero y unirse a la convocatoria.
 
 ## Product Purpose
