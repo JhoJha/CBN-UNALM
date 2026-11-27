@@ -98,12 +98,19 @@
       "fotoPosicion": "55% 20%"
     }
   ],
-  "_aliados": "Organizaciones aliadas: solo con permiso de la organización. logo: PNG o SVG, mejor con fondo transparente. enlace opcional.",
+  "_aliados": "Organizaciones aliadas: solo con permiso de la organización. logo: PNG o SVG, mejor con fondo transparente. enlace opcional. formato: \"ancho\" para logos horizontales.",
   "aliados": [
     {
       "nombre": "Fungi Innova",
       "descripcion": "Biotecnología de hongos",
       "logo": "/images/aliados/fungi-innova.png",
+      "enlace": null
+    },
+    {
+      "nombre": "Ornamentales UNALM",
+      "descripcion": null,
+      "logo": "/images/aliados/ornamentales-unalm.png",
+      "formato": "ancho",
       "enlace": null
     }
   ]

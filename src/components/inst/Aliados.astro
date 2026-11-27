@@ -12,7 +12,7 @@ const { aliados = [] } = Astro.props;
         const Cont = a.enlace ? 'a' : 'div';
         return (
           <li>
-            <Cont class="tarjeta logo" {...(a.enlace ? { href: a.enlace, target: '_blank', rel: 'noopener' } : {})}>
+            <Cont class:list={['tarjeta logo', { ancho: a.formato === 'ancho' }]} {...(a.enlace ? { href: a.enlace, target: '_blank', rel: 'noopener' } : {})}>
               <img src={a.logo} alt={'Logo de ' + a.nombre} loading="lazy" />
               <span class="txt"><b>{a.nombre}</b>{a.descripcion && <small>{a.descripcion}</small>}</span>
               {a.enlace && <Icono n="externo" size={16} />}
@@ -27,6 +27,8 @@ const { aliados = [] } = Astro.props;
 .logos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:18px}
 .logo{display:flex;align-items:center;gap:16px;padding:16px 20px;text-decoration:none;color:var(--oliva);background:#fff}
 .logo img{flex:none;width:76px;height:76px;object-fit:contain;filter:grayscale(1);opacity:.85;transition:filter .3s var(--ease),opacity .3s var(--ease)}
+.logo.ancho{flex-direction:column;align-items:flex-start;gap:12px}
+.logo.ancho img{width:100%;max-width:240px;height:auto;aspect-ratio:auto}
 .logo:hover img,.logo:focus-visible img{filter:none;opacity:1}
 @media (hover:none){.logo img{filter:none;opacity:1}}
 .txt{flex:1;display:grid;gap:2px}
