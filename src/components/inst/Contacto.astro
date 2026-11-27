@@ -1,35 +1,112 @@
 ---
 import Icono from './Icono.astro';
 import { redesDe } from '../../lib/datos';
-const { sitio, titulo = 'Contáctanos' } = Astro.props;
+const { sitio, titulo = 'Trabajemos juntos' } = Astro.props;
 const redes = redesDe(sitio);
+// Cada camino abre el correo con su propio asunto, para que la directiva sepa quién escribe.
+const correoCon = (asunto: string) => `mailto:${sitio.correo}?subject=${encodeURIComponent('[Web CBN] ' + asunto)}`;
+const caminos = [
+  { icono: 'idea', titulo: 'Soy docente o investigador', texto: 'Investigar o asesorar juntos', asunto: 'Docente o investigador' },
+  { icono: 'personas', titulo: 'Soy empresa o institución', texto: 'Alianzas y proyectos', asunto: 'Alianza con empresa o institución' },
+  { icono: 'lugar', titulo: 'Soy de una comunidad', texto: 'Proponer una necesidad o idea', asunto: 'Comunidad' },
+];
 ---
 <section id="contacto" class="bloque">
-  <div class={'wrap ' + (sitio.convocatoriaAbierta ? 'dos' : '')}>
-    <div class="principal">
-      <h2 class="titulo-sec">{titulo}</h2>
-      <p class="intro">¿Eres docente, empresa, institución o comunidad y quieres investigar o emprender con nosotros? Escríbenos.</p>
-      {sitio.correo && <a class="correo" href={'mailto:' + sitio.correo}><Icono n="correo" size={22} />{sitio.correo}</a>}
-      {redes.length > 0 && <ul class="redes">{redes.map(([l, h]) => <li><a href={h} target="_blank" rel="noopener"><Icono n={l.toLowerCase()} />{l}</a></li>)}</ul>}
+  <div class="wrap">
+    <div class="panel">
+      <div class="izq">
+        <h2>{titulo}</h2>
+        <p class="lead">¿Quieres investigar, emprender o aliarte con el CBN? Escríbenos y te respondemos.</p>
+        {sitio.correo && (
+          <>
+            <div class="acciones">
+              <a class="btn claro" href={correoCon('Contacto')}><Icono n="correo" /> Escríbenos</a>
+              <button type="button" class="btn borde-claro copiar" data-correo={sitio.correo}><Icono n="copiar" /> <span>Copiar correo</span></button>
+            </div>
+            <p class="correo-txt">{sitio.correo}</p>
+            <p class="sr" aria-live="polite" data-aviso></p>
+          </>
+        )}
+      </div>
+      {sitio.correo && (
+        <div class="der">
+          <p class="quien">¿Quién escribe?</p>
+          <ul class="caminos">
+            {caminos.map(c => (
+              <li><a href={correoCon(c.asunto)}>
+                <span class="ico"><Icono n={c.icono} size={20} /></span>
+                <span class="txt"><b>{c.titulo}</b><small>{c.texto}</small></span>
+                <Icono n="flecha" size={18} />
+              </a></li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {redes.length > 0 && (
+        <ul class="redes" aria-label="Redes sociales del CBN">
+          {redes.map(([l, h]) => <li><a href={h} target="_blank" rel="noopener"><span class="circ"><Icono n={l.toLowerCase()} size={19} /></span>{l}</a></li>)}
+        </ul>
+      )}
     </div>
+
     {sitio.convocatoriaAbierta && (
-    <aside class="tarjeta conv" id="unete">
-      <span class="etq hoja">Convocatoria abierta</span>
-      <h3>Únete al CBN</h3>
-      <p>{sitio.convocatoriaTexto}</p>
-      {sitio.convocatoriaLink && <a class="btn" href={sitio.convocatoriaLink} target="_blank" rel="noopener">Postular ahora <Icono n="externo" /></a>}
-    </aside>
+      <aside class="tarjeta conv" id="unete">
+        <span class="etq hoja">Convocatoria abierta</span>
+        <h3>Únete al CBN</h3>
+        <p>{sitio.convocatoriaTexto}</p>
+        {sitio.convocatoriaLink && <a class="btn" href={sitio.convocatoriaLink} target="_blank" rel="noopener">Postular ahora <Icono n="externo" /></a>}
+      </aside>
     )}
   </div>
 </section>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('#contacto .copiar').forEach(b => b.addEventListener('click', async () => {
+    const correo = b.dataset.correo ?? '';
+    const etiqueta = b.querySelector('span');
+    const aviso = document.querySelector('#contacto [data-aviso]');
+    try {
+      await navigator.clipboard.writeText(correo);
+      if (etiqueta) etiqueta.textContent = '¡Copiado!';
+      if (aviso) aviso.textContent = 'Correo copiado: ' + correo;
+    } catch {
+      if (etiqueta) etiqueta.textContent = correo;
+    }
+    setTimeout(() => { if (etiqueta) etiqueta.textContent = 'Copiar correo'; }, 2500);
+  }));
+</script>
 <style>
-.dos{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
-@media (max-width:860px){.dos{grid-template-columns:1fr}}
-.correo{display:inline-flex;align-items:center;gap:10px;font:700 clamp(18px,2.2vw,26px)/1.2 var(--titulo);overflow-wrap:anywhere}
-.redes{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
-.redes a{display:inline-flex;align-items:center;gap:8px;padding:9px 16px 8px;border-radius:999px;background:var(--papel);box-shadow:var(--sombra);text-decoration:none;font:700 15px/1 var(--boton)}
-.redes a:hover{background:var(--hoja)}
-.conv{display:grid;gap:12px;justify-items:start;padding:clamp(24px,3vw,34px)}
+.panel{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);padding:clamp(28px,5vw,56px);border-radius:24px;color:var(--hueso);
+  background:radial-gradient(70% 90% at 100% 0%,rgba(152,192,97,.3),transparent 60%),radial-gradient(60% 80% at 0% 100%,rgba(128,151,0,.28),transparent 60%),var(--oliva)}
+.izq{display:grid;gap:16px;align-content:center;justify-items:start}
+h2{margin:0;font:700 clamp(32px,4.4vw,54px)/1 var(--titulo);letter-spacing:-.02em}
+.lead{margin:0;max-width:44ch;font-size:clamp(16px,1.5vw,19px);color:var(--menta)}
+.acciones{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.borde-claro{background:transparent;color:var(--hueso);border-color:var(--hueso)}
+.borde-claro:hover{background:var(--hueso);color:var(--oliva)}
+.correo-txt{margin:0;font-size:14.5px;color:var(--menta);overflow-wrap:anywhere}
+.der{display:grid;gap:12px;align-content:center}
+.quien{margin:0;font:700 15px/1 var(--boton);color:var(--hoja)}
+.caminos{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.caminos a{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:rgba(239,241,231,.08);border:1px solid rgba(239,241,231,.16);color:var(--hueso);text-decoration:none;transition:background .25s var(--ease),transform .25s var(--ease)}
+.caminos a:hover{background:rgba(239,241,231,.16);transform:translateX(3px)}
+.ico{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--hoja);color:var(--oliva)}
+.txt{flex:1;display:grid;gap:2px}
+.txt b{font:700 16.5px/1.15 var(--titulo)}
+.txt small{font-size:14px;color:var(--menta)}
+.redes{grid-column:1/-1;list-style:none;margin:0;padding:22px 0 0;border-top:1px solid rgba(239,241,231,.16);display:flex;flex-wrap:wrap;gap:8px 22px}
+.redes a{display:inline-flex;align-items:center;gap:8px;color:var(--hueso);text-decoration:none;font:700 15px/1 var(--boton)}
+.circ{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:rgba(239,241,231,.12);transition:background .2s var(--ease)}
+.redes a:hover .circ{background:var(--hoja);color:var(--oliva)}
+.conv{display:grid;gap:12px;justify-items:start;padding:clamp(24px,3vw,34px);margin-top:24px}
 .conv h3{margin:0;font:700 28px/1.05 var(--titulo)}
 .conv p{margin:0;color:var(--texto2)}
+@media (max-width:860px){
+  .panel{grid-template-columns:1fr;border-radius:20px}
+  .acciones{width:100%}
+  .acciones .btn{flex:1 1 150px;justify-content:center;white-space:nowrap}
+  .redes{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+}
+@media (max-width:440px){
+  .acciones .btn{flex-basis:100%}
+}
 </style>
