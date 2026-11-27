@@ -26,8 +26,8 @@ const { logros = [], eventos = [] } = Astro.props;
         <ol>
           {eventos.map(e => (
             <li class={e.destacado ? 'destacado' : ''}>
-              <span class="anio">{e.fechaTexto}</span>
-              <div><b>{e.titulo}</b>{e.lugar && <small>{e.lugar}</small>}{e.descripcion && <p>{e.descripcion}</p>}</div>
+              <span class="anio">{e.fecha ? new Date(e.fecha + 'T12:00:00').toLocaleDateString('es-PE', { day: 'numeric', month: 'short' }) : e.fechaTexto}</span>
+              <div><b>{e.titulo}</b>{e.lugar && <small>{e.lugar}</small>}{e.descripcion && <p>{e.descripcion}</p>}{e.lema && <p>{e.lema}</p>}</div>
             </li>
           ))}
         </ol>

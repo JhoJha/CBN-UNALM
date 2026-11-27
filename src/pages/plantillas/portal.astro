@@ -10,14 +10,14 @@ import Agenda from '../../components/inst/Agenda.astro';
 import Destacados from '../../components/inst/Destacados.astro';
 import Contacto from '../../components/inst/Contacto.astro';
 import Pie from '../../components/inst/Pie.astro';
-import { cargarDatos, enlacesVisibles } from '../../lib/datos';
+import { cargarDatos, enlacesVisibles, fechaCorta } from '../../lib/datos';
 import AvisoOcultas from '../../components/AvisoOcultas.astro';
 import '../../styles/inst.css';
 
 const { sitio, proyectos, eventos, logros, areas, integrantes, ver, ocultas } = await cargarDatos();
 const links = enlacesVisibles([['#logros', 'Noticias', 'logros'], ['#agenda', 'Agenda', 'agenda'], ['#proyectos', 'Proyectos', 'proyectos'], ['#nosotros', 'Nosotros', 'nosotros'], ['#equipo', 'Equipo', 'equipo'], ['#conecta-rural', 'Conecta Rural', 'conectaRural']], ver);
 const avisos = [
-  ...(ver.agenda ? eventos : []).filter(e => e.destacado).map(e => ({ etiqueta: e.fechaTexto, titulo: e.titulo, texto: e.lugar, foto: e.imagen, href: '#agenda', cta: 'Ver en la agenda' })),
+  ...(ver.agenda ? eventos : []).filter(e => e.destacado).map(e => ({ etiqueta: fechaCorta(e), titulo: e.titulo, texto: e.lema ?? e.lugar, href: '#agenda', cta: 'Ver en la agenda' })),
   ver.revista && { etiqueta: 'Próximamente', titulo: 'Revista CBN N.º 1', texto: 'Nuestro primer número está en camino.', href: '#revista', cta: 'Más información' },
   ver.contacto && sitio.convocatoriaAbierta && { etiqueta: 'Convocatoria abierta', titulo: 'Únete al círculo', texto: sitio.convocatoriaTexto, href: '#unete', cta: 'Postular' },
 ].filter(Boolean);
@@ -26,7 +26,7 @@ const accesos = ([
   ['#proyectos', 'Proyectos', 'Lo que acompañamos', 'proyectos'],
   ['#revista', 'Revista CBN', 'Próximamente', 'revista'],
   ['#conecta-rural', 'Conecta Rural', 'Propuesta', 'conectaRural'],
-] as const).filter(a => ver[a[3]]);
+] as const).filter(a => ver[a[3]] && (a[0] !== '#unete' || sitio.convocatoriaAbierta));
 ---
 <Base title="Plantilla C · Portal · CBN UNALM" noindex>
   <Cabecera sitio={sitio} links={links} cta={ver.contacto ? undefined : null} />

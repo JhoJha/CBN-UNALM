@@ -1,10 +1,15 @@
 ---
 import Icono from './Icono.astro';
+import EventoDestacado from './EventoDestacado.astro';
 import { diaMes } from '../../lib/datos';
 const { eventos = [] } = Astro.props;
+// El evento destacado con lema o afiche se muestra en su propia franja.
+const destacado = eventos.find(e => e.destacado && (e.lema || e.imagen));
+const resto = eventos.filter(e => e !== destacado);
 ---
-<ul class="agenda">
-  {eventos.map(e => {
+{destacado && <EventoDestacado e={destacado} />}
+{resto.length > 0 && <ul class="agenda">
+  {resto.map(e => {
     const f = diaMes(e.fecha);
     return (
       <li class={'tarjeta' + (e.destacado ? ' dest' : '')}>
@@ -18,7 +23,7 @@ const { eventos = [] } = Astro.props;
       </li>
     );
   })}
-</ul>
+</ul>}
 <style>
 .agenda{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:20px}
 .agenda li{display:grid;grid-template-rows:auto 1fr}

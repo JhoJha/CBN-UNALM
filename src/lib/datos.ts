@@ -2,6 +2,9 @@ import { getCollection } from 'astro:content';
 import sitio from '../data/sitio.json';
 import listaIntegrantes from '../data/integrantes.json';
 
+/** Grupo para integrantes que aún no tienen área asignada. */
+export const SIN_AREA = 'Integrantes';
+
 // Datos compartidos por todas las plantillas: lo que se carga en los JSON aparece en las cuatro.
 export async function cargarDatos() {
   const hoy = new Date().toISOString().slice(0, 10);
@@ -9,21 +12,25 @@ export async function cargarDatos() {
   // Oculta eventos cuya fecha ya pasó (los que no tienen fecha siempre se muestran)
   const eventos = (await getCollection('eventos')).map(e => e.data)
     .filter(e => !e.fecha || e.fecha >= hoy)
+    // Los eventos de convocatoria solo se ven mientras la convocatoria está abierta
+    .filter(e => !e.soloConConvocatoria || sitio.convocatoriaAbierta)
     .sort((a, b) => Number(b.destacado) - Number(a.destacado) || (a.fecha ?? '9999').localeCompare(b.fecha ?? '9999'));
   const logros = (await getCollection('logros')).map(e => e.data).sort((a, b) => a.orden - b.orden);
   const areas = (await getCollection('areas')).map(e => e.data).sort((a, b) => a.orden - b.orden);
   // Integrantes agrupados por área, en el orden de las áreas; las áreas sin integrantes no aparecen.
   const orden = areas.map(a => a.nombre);
-  const nombresArea = [...new Set([...orden, ...listaIntegrantes.integrantes.map(i => i.area)])];
+  const lista = listaIntegrantes.integrantes.map(i => ({ ...i, area: i.area ?? SIN_AREA }));
+  const nombresArea = [...new Set([...orden, ...lista.map(i => i.area)])];
   const grupos = nombresArea
     .map(nombre => ({
       nombre,
       descripcion: areas.find(a => a.nombre === nombre)?.descripcion,
-      personas: listaIntegrantes.integrantes.filter(i => i.area === nombre)
+      personas: lista.filter(i => i.area === nombre)
         .sort((a, b) => Number(Boolean(b.cargo)) - Number(Boolean(a.cargo)) || a.nombre.localeCompare(b.nombre)),
     }))
     .filter(g => g.personas.length > 0);
-  const integrantes = { ejemplo: listaIntegrantes.ejemplo, total: listaIntegrantes.integrantes.length, grupos };
+  const conArea = grupos.some(g => g.nombre !== SIN_AREA);
+  const integrantes = { ejemplo: listaIntegrantes.ejemplo, total: lista.length, grupos, conArea };
   const visibilidad = calcularVisibilidad({ sitio, proyectos, eventos, logros, integrantes });
   return { sitio, proyectos, eventos, logros, areas, integrantes, ver: visibilidad.ver, ocultas: visibilidad.ocultas };
 }
@@ -80,3 +87,9 @@ function calcularVisibilidad(d: { sitio: any; proyectos: any[]; eventos: any[]; 
 /** Quita del menú los enlaces a secciones ocultas. Cada enlace es [href, texto, sección]. */
 export const enlacesVisibles = (links: [string, string, Seccion][], ver: Record<Seccion, boolean>) =>
   links.filter(([, , k]) => ver[k]).map(([h, t]) => [h, t] as [string, string]);
+
+/** «3 de diciembre» si hay fecha; si no, el texto libre del evento. */
+export const fechaCorta = (e: { fecha?: string | null; fechaTexto?: string }) => {
+  const f = diaMes(e.fecha);
+  return f ? `${f.dia} de ${f.mes}` : e.fechaTexto;
+};

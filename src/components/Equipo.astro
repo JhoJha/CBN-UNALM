@@ -25,7 +25,7 @@ const directiva = sitio.equipo ?? [];
         <p class="titulo-tabla">Integrantes{integrantes.ejemplo && <span class="aviso">Datos de ejemplo</span>}</p>
         {grupos.map(g => (
           <div class="lote-area">
-            <h3>{g.nombre}<span>{g.personas.length}</span></h3>
+            <h3>{integrantes.conArea ? g.nombre : 'Equipo'}<span>{g.personas.length}</span></h3>
             <ul>
               {g.personas.map(p => (
                 <li>

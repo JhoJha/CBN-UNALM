@@ -1,9 +1,27 @@
 {
-  "titulo": "BioTinkuy: aniversario del CBN",
+  "titulo": "BioTinkuy",
   "fecha": "2026-12-03",
-  "fechaTexto": "3 de diciembre",
-  "lugar": "Auditorio de la Facultad de Economía y Planificación · 9 a. m. – 1 p. m.",
-  "descripcion": "Celebramos un año más del Círculo de Investigación en Bionegocios con proyectos, charlas y la presentación de nuestra nueva web.",
-  "imagen": null,
-  "destacado": true
+  "fechaTexto": "9:00 a. m. a 1:00 p. m.",
+  "lugar": "Auditorio de la Facultad de Economía y Planificación",
+  "descripcion": "Aniversario del Círculo de Investigación en Bionegocios.",
+  "imagen": "/images/eventos/biotinkuy-2026.jpg",
+  "destacado": true,
+  "imagenAlt": "Afiche de BioTinkuy: jueves 3 de diciembre, de 9:00 a. m. a 1:00 p. m., en el auditorio de la Facultad de Economía y Planificación",
+  "lema": "Conectando investigación, innovación y emprendimiento",
+  "puntos": [
+    {
+      "titulo": "Ponencias",
+      "texto": "Experiencias y avances en investigación."
+    },
+    {
+      "titulo": "Exhibición de proyectos",
+      "texto": "Las iniciativas del semillero de investigación."
+    },
+    {
+      "titulo": "Conexión",
+      "texto": "Comparte ideas y conecta con otros estudiantes."
+    }
+  ],
+  "mapa": "https://www.google.com/maps/search/?api=1&query=Facultad+de+Econom%C3%ADa+y+Planificaci%C3%B3n+UNALM",
+  "fondo": "/images/eventos/biotinkuy-manos.jpg"
 }

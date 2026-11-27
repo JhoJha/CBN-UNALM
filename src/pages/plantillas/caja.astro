@@ -16,14 +16,9 @@ import '../../styles/global.css';
 import { cargarDatos } from '../../lib/datos';
 import AvisoOcultas from '../../components/AvisoOcultas.astro';
 
-const hoy = new Date().toISOString().slice(0, 10);
 const proyectos = (await getCollection('emprendimientos')).map(e => e.data).filter(e => e.visible).sort((a, b) => a.nombre.localeCompare(b.nombre));
-// Oculta eventos cuya fecha ya pasó (los que no tienen fecha siempre se muestran)
-const eventos = (await getCollection('eventos')).map(e => e.data)
-  .filter(e => !e.fecha || e.fecha >= hoy)
-  .sort((a, b) => Number(b.destacado) - Number(a.destacado) || (a.fecha ?? '9999').localeCompare(b.fecha ?? '9999'));
 const logros = (await getCollection('logros')).map(e => e.data).sort((a, b) => a.orden - b.orden);
-const { integrantes, ver, ocultas } = await cargarDatos();
+const { integrantes, eventos, ver, ocultas } = await cargarDatos();
 const areas = (await getCollection('areas')).map(e => e.data).sort((a, b) => a.orden - b.orden);
 ---
 <Base title="Plantilla D · Caja · CBN UNALM" noindex>

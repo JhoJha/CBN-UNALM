@@ -24,17 +24,14 @@
   "lema": "Formando líderes en innovación, sostenibilidad y transformación del sector agrario.",
   "equipo": [
     {
-      "nombre": "Karlo Castro Vargas",
-      "cargo": "Presidente"
-    },
-    {
       "nombre": "Karina Yachi Del Pino",
       "cargo": "Docente asesora",
       "foto": "/images/equipo/karina-yachi.jpg"
     },
     {
-      "nombre": "Gabriela Román Ñahuin",
-      "cargo": "Directora del Área de Desarrollo Rural"
+      "nombre": "Camila Churampi",
+      "cargo": "Presidenta",
+      "foto": "/images/equipo/camila-churampi.jpg"
     }
   ],
   "cifras": [
@@ -55,7 +52,7 @@
       "texto": "Grupo ganador de Capital Semilla por IncubaAgraria"
     }
   ],
-  "convocatoriaAbierta": true,
+  "convocatoriaAbierta": false,
   "convocatoriaTexto": "Buscamos estudiantes de cualquier carrera de la UNALM con ganas de investigar, emprender y organizar. No necesitas experiencia previa.",
   "convocatoriaLink": "https://forms.gle/L9BRuf9S3JCdMgQP6",
   "correo": "cbn.unalm.bionegocios@gmail.com",

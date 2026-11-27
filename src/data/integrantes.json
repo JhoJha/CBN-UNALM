@@ -1,118 +1,72 @@
 {
-  "_nota": "DATOS DE EJEMPLO con nombres inventados. Reemplazar por la lista real (tarea X4): solo quien acepte salir en la web; sin DNI, celular ni correo. Al cargar la lista real, poner ejemplo en false.",
-  "ejemplo": true,
+  "_nota": "Lista parcial de integrantes (27/11). Falta la lista completa de la tarea X4 con área y cargo. Solo quien acepte salir en la web; sin DNI, celular ni correo.",
+  "ejemplo": false,
   "integrantes": [
     {
-      "nombre": "Lucía Ramos Quispe",
-      "carrera": "Biología",
-      "area": "Proyectos",
-      "foto": null
-    },
-    {
-      "nombre": "Diego Salazar Huamán",
-      "carrera": "Ingeniería Agronómica",
-      "area": "Proyectos",
-      "cargo": "Coordinador",
-      "foto": null
-    },
-    {
-      "nombre": "Valeria Torres Medina",
-      "carrera": "Industrias Alimentarias",
-      "area": "Proyectos",
-      "foto": null
-    },
-    {
-      "nombre": "Mateo Paredes Rojas",
-      "carrera": "Ingeniería Ambiental",
-      "area": "Proyectos",
-      "foto": null
-    },
-    {
-      "nombre": "Camila Flores Díaz",
+      "nombre": "Joab Basualdo",
       "carrera": "Ingeniería Forestal",
-      "area": "Proyectos",
-      "foto": null
+      "area": null,
+      "foto": "/images/equipo/joab-basualdo.jpg"
     },
     {
-      "nombre": "Andrea Vega Castillo",
-      "carrera": "Zootecnia",
-      "area": "Logística",
-      "cargo": "Coordinadora",
-      "foto": null
+      "nombre": "Mariana Escando",
+      "carrera": "Ingeniería en Gestión Empresarial",
+      "area": null,
+      "foto": "/images/equipo/mariana-escando.jpg"
     },
     {
-      "nombre": "Sebastián Ríos León",
-      "carrera": "Ingeniería Agrícola",
-      "area": "Logística",
-      "foto": null
-    },
-    {
-      "nombre": "Fernanda Chávez Soto",
-      "carrera": "Ingeniería Pesquera",
-      "area": "Logística",
-      "foto": null
-    },
-    {
-      "nombre": "Joaquín Mendoza Cruz",
-      "carrera": "Meteorología",
-      "area": "Logística",
-      "foto": null
-    },
-    {
-      "nombre": "Daniela Herrera Ponce",
-      "carrera": "Gestión Empresarial",
-      "area": "Comercial",
-      "cargo": "Coordinadora",
-      "foto": null
-    },
-    {
-      "nombre": "Gabriel Navarro Luna",
-      "carrera": "Economía",
-      "area": "Comercial",
-      "foto": null
-    },
-    {
-      "nombre": "Sofía Campos Ortiz",
-      "carrera": "Gestión Empresarial",
-      "area": "Comercial",
-      "foto": null
-    },
-    {
-      "nombre": "Renato Aguilar Peña",
-      "carrera": "Economía",
-      "area": "Comercial",
-      "foto": null
-    },
-    {
-      "nombre": "Mariana Cárdenas Vidal",
-      "carrera": "Industrias Alimentarias",
-      "area": "Comercial",
-      "foto": null
-    },
-    {
-      "nombre": "Rodrigo Espinoza Lara",
+      "nombre": "Jhon Villegas",
       "carrera": "Ingeniería Estadística e Informática",
-      "area": "Gestión",
-      "cargo": "Coordinador",
-      "foto": null
+      "area": null,
+      "foto": "/images/equipo/jhon-villegas.jpg"
     },
     {
-      "nombre": "Ximena Gutiérrez Salas",
+      "nombre": "Stephany Hinostroza Serna",
+      "carrera": "Ingeniería en Gestión Empresarial",
+      "area": null,
+      "foto": "/images/equipo/stephany-hinostroza.jpg"
+    },
+    {
+      "nombre": "Franco Macazana",
+      "carrera": "Ingeniería en Gestión Empresarial",
+      "area": null,
+      "foto": "/images/equipo/franco-macazana.jpg"
+    },
+    {
+      "nombre": "Camila Villavicencio",
       "carrera": "Economía",
-      "area": "Gestión",
-      "foto": null
+      "area": null,
+      "foto": "/images/equipo/camila-villavicencio.jpg"
     },
     {
-      "nombre": "Nicolás Valdivia Arce",
-      "carrera": "Ingeniería Estadística e Informática",
-      "area": "Gestión",
-      "foto": null
+      "nombre": "Gabriela Vasquez",
+      "carrera": "Ingeniería en Gestión Empresarial",
+      "area": null,
+      "foto": "/images/equipo/gabriela-vasquez.jpg"
     },
     {
-      "nombre": "Paula Rojas Benítez",
+      "nombre": "Annie Zorrilla",
+      "carrera": "Ingeniería en Gestión Empresarial",
+      "area": null,
+      "foto": "/images/equipo/annie-zorrilla.jpg"
+    },
+    {
+      "nombre": "Jose Raul Huaranga",
       "carrera": "Biología",
-      "area": "Gestión",
-      "foto": null
+      "area": null,
+      "foto": "/images/equipo/jose-raul-huaranga.jpg"
+    },
+    {
+      "nombre": "Gabriela Román Ñahuin",
+      "carrera": "Agronomía",
+      "area": null,
+      "foto": "/images/equipo/gabriela-roman.jpg"
+    },
+    {
+      "nombre": "Xiomara Moreno",
+      "carrera": "Ingeniería en Gestión Empresarial",
+      "area": null,
+      "foto": "/images/equipo/xiomara-moreno.jpg"
     }
   ]
 }

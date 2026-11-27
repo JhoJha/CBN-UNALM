@@ -4,13 +4,14 @@ const { sitio } = Astro.props;
 const redes = [['Instagram', sitio.instagram], ['Facebook', sitio.facebook], ['TikTok', sitio.tiktok], ['LinkedIn', sitio.linkedin]].filter(r => r[1]);
 ---
 <section id="contacto" class="contacto">
-  <div class="wrap seccion rejilla">
+  <div class={"wrap seccion " + (sitio.convocatoriaAbierta ? "rejilla" : "")}>
     <div class="principal">
       <h2>Trabajemos juntos</h2>
       <p>Si eres docente, empresa, institución o comunidad y quieres investigar o emprender con nosotros, escríbenos.</p>
       {sitio.correo && <a class="correo" href={'mailto:' + sitio.correo}>{sitio.correo}</a>}
       {redes.length > 0 && <ul class="redes">{redes.map(([l, h]) => <li><a href={h} target="_blank" rel="noopener">{l} <Flecha dir="diagonal" /></a></li>)}</ul>}
     </div>
+    {sitio.convocatoriaAbierta && (
     <aside class="etiqueta convocatoria" id="unete">
       <div class="campo"><dt>Para</dt><dd>Estudiantes de la UNALM</dd></div>
       <div class="cuerpo">
@@ -21,6 +22,7 @@ const redes = [['Instagram', sitio.instagram], ['Facebook', sitio.facebook], ['T
           : sitio.instagram && <a class="boton linea" href={sitio.instagram}>Seguir a @cbn_unalm</a>}
       </div>
     </aside>
+    )}
   </div>
 </section>
 <style>

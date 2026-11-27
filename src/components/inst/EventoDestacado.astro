@@ -1,0 +1,60 @@
+---
+import Icono from './Icono.astro';
+import { diaMes } from '../../lib/datos';
+// Franja del próximo evento destacado (por ejemplo, BioTinkuy), con el estilo de la web.
+const { e } = Astro.props;
+const f = diaMes(e.fecha);
+const dias = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+const dia = e.fecha ? dias[new Date(e.fecha + 'T12:00:00').getDay()] : null;
+const iconos = ['micro', 'idea', 'personas'];
+---
+<div class="cont-ev"><article class="franja-ev">
+  {e.fondo && <div class="banner" aria-hidden="true"><img src={e.fondo} alt="" loading="lazy" /></div>}
+  <div class="izq">
+    <span class="etq hoja">Próximo evento</span>
+    <h3>{e.titulo}</h3>
+    {e.lema && <p class="lema">{e.lema}</p>}
+    {e.puntos?.length > 0 && (
+      <ul class="puntos">{e.puntos.map((p, i) => <li><span class="ico"><Icono n={iconos[i % 3]} size={20} /></span><span><b>{p.titulo}</b><small>{p.texto}</small></span></li>)}</ul>
+    )}
+    <div class="botones">
+      {e.imagen && <a class="btn claro" href={e.imagen} target="_blank" rel="noopener">Ver afiche <Icono n="externo" /></a>}
+      {e.mapa && <a class="btn borde-claro" href={e.mapa} target="_blank" rel="noopener"><Icono n="lugar" /> Cómo llegar</a>}
+    </div>
+  </div>
+  <div class="ficha">
+    {f ? <><span class="dia">{dia}</span><b class="num">{f.dia}</b><span class="mes">{f.mes}</span></> : <b class="txt">{e.fechaTexto}</b>}
+    <div class="datos">
+      {f && e.fechaTexto && <p><Icono n="reloj" size={17} />{e.fechaTexto}</p>}
+      {e.lugar && <p><Icono n="lugar" size={17} />{e.lugar}</p>}
+    </div>
+  </div>
+</article></div>
+<style>
+.banner{grid-column:1/-1;position:relative;margin:calc(-1 * clamp(26px,4vw,48px)) calc(-1 * clamp(26px,4vw,48px)) 0;height:clamp(150px,20cqi,230px);overflow:hidden}
+.banner img{width:100%;height:100%;object-fit:cover;object-position:45% 50%}
+.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,var(--oliva) 100%)}
+.cont-ev{container-type:inline-size;margin-bottom:24px}
+.franja-ev{overflow:hidden;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(240px,1fr);gap:clamp(24px,4vw,48px);align-items:center;padding:clamp(26px,4vw,48px);border-radius:var(--r);color:var(--hueso);
+  background:radial-gradient(70% 90% at 100% 0%,rgba(152,192,97,.32),transparent 60%),radial-gradient(60% 80% at 0% 100%,rgba(128,151,0,.3),transparent 60%),var(--oliva)}
+.izq{display:grid;gap:14px;justify-items:start}
+h3{margin:0;font:700 clamp(40px,5.4vw,68px)/.95 var(--titulo);letter-spacing:-.02em}
+.lema{margin:0;font:600 clamp(17px,1.6vw,21px)/1.35 var(--texto);color:var(--menta);max-width:34ch}
+.puntos{list-style:none;margin:8px 0 4px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;width:100%}
+.puntos li{display:flex;gap:10px;align-items:flex-start}
+.ico{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:rgba(239,241,231,.12);color:var(--hoja)}
+.puntos b{display:block;font:700 16px/1.2 var(--titulo)}
+.puntos small{font-size:14px;line-height:1.4;color:var(--menta)}
+.botones{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.borde-claro{background:transparent;color:var(--hueso);border-color:var(--hueso)}
+.borde-claro:hover{background:var(--hueso);color:var(--oliva)}
+.ficha{display:grid;justify-items:center;text-align:center;padding:26px 22px;border-radius:16px;background:var(--hueso);color:var(--oliva);box-shadow:0 18px 40px -22px rgba(0,0,0,.5)}
+.dia{font:700 15px/1 var(--boton);text-transform:capitalize;padding:5px 12px 3px;border-radius:999px;background:var(--hoja)}
+.num{font:700 92px/.9 var(--titulo);margin-top:10px}
+.mes{font:700 24px/1 var(--titulo);text-transform:capitalize}
+.txt{font:700 24px/1.1 var(--titulo)}
+.datos{display:grid;gap:8px;margin-top:18px;padding-top:16px;border-top:1px solid var(--linea);width:100%}
+.datos p{margin:0;display:flex;gap:8px;align-items:flex-start;justify-content:center;font-size:15px;color:var(--texto2)}
+.datos :global(svg){flex:none;margin-top:3px}
+@container (max-width:760px){.franja-ev{grid-template-columns:1fr}.ficha{grid-template-columns:auto 1fr;justify-items:start;text-align:left;column-gap:18px;align-items:center}.ficha .dia{grid-column:1}.num{grid-column:1;font-size:64px;margin-top:6px}.mes{grid-column:1}.datos{grid-column:2;grid-row:1/4;margin:0;padding:0 0 0 18px;border-top:0;border-left:1px solid var(--linea)}.datos p{justify-content:flex-start}}
+</style>

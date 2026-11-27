@@ -5,21 +5,21 @@ const { sitio, titulo = 'Contáctanos' } = Astro.props;
 const redes = redesDe(sitio);
 ---
 <section id="contacto" class="bloque">
-  <div class="wrap dos">
+  <div class={'wrap ' + (sitio.convocatoriaAbierta ? 'dos' : '')}>
     <div class="principal">
       <h2 class="titulo-sec">{titulo}</h2>
       <p class="intro">¿Eres docente, empresa, institución o comunidad y quieres investigar o emprender con nosotros? Escríbenos.</p>
       {sitio.correo && <a class="correo" href={'mailto:' + sitio.correo}><Icono n="correo" size={22} />{sitio.correo}</a>}
       {redes.length > 0 && <ul class="redes">{redes.map(([l, h]) => <li><a href={h} target="_blank" rel="noopener"><Icono n={l.toLowerCase()} />{l}</a></li>)}</ul>}
     </div>
+    {sitio.convocatoriaAbierta && (
     <aside class="tarjeta conv" id="unete">
-      <span class={'etq ' + (sitio.convocatoriaAbierta ? 'hoja' : '')}>{sitio.convocatoriaAbierta ? 'Convocatoria abierta' : 'Convocatoria cerrada'}</span>
+      <span class="etq hoja">Convocatoria abierta</span>
       <h3>Únete al CBN</h3>
-      <p>{sitio.convocatoriaAbierta ? sitio.convocatoriaTexto : 'Síguenos en Instagram para enterarte de la próxima.'}</p>
-      {sitio.convocatoriaAbierta && sitio.convocatoriaLink
-        ? <a class="btn" href={sitio.convocatoriaLink} target="_blank" rel="noopener">Postular ahora <Icono n="externo" /></a>
-        : sitio.instagram && <a class="btn borde" href={sitio.instagram}>Seguir a @cbn_unalm</a>}
+      <p>{sitio.convocatoriaTexto}</p>
+      {sitio.convocatoriaLink && <a class="btn" href={sitio.convocatoriaLink} target="_blank" rel="noopener">Postular ahora <Icono n="externo" /></a>}
     </aside>
+    )}
   </div>
 </section>
 <style>

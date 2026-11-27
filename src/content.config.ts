@@ -7,7 +7,7 @@ const emprendimientos = defineCollection({
 });
 const eventos = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/eventos' }),
-  schema: z.object({ titulo: z.string(), fecha: z.string().nullable().optional(), fechaTexto: z.string().optional(), lugar: z.string().optional(), descripcion: z.string().optional(), imagen: z.string().nullable().optional(), destacado: z.boolean().default(false) }),
+  schema: z.object({ titulo: z.string(), fecha: z.string().nullable().optional(), fechaTexto: z.string().optional(), lugar: z.string().optional(), descripcion: z.string().optional(), imagen: z.string().nullable().optional(), imagenAlt: z.string().optional(), lema: z.string().optional(), puntos: z.array(z.object({ titulo: z.string(), texto: z.string() })).optional(), mapa: z.string().optional(), fondo: z.string().optional(), soloConConvocatoria: z.boolean().default(false), destacado: z.boolean().default(false) }),
 });
 const areas = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/areas' }),

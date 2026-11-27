@@ -11,7 +11,7 @@ import Agenda from '../../components/inst/Agenda.astro';
 import Destacados from '../../components/inst/Destacados.astro';
 import Contacto from '../../components/inst/Contacto.astro';
 import Pie from '../../components/inst/Pie.astro';
-import { cargarDatos, enlacesVisibles } from '../../lib/datos';
+import { cargarDatos, enlacesVisibles, fechaCorta } from '../../lib/datos';
 import AvisoOcultas from '../../components/AvisoOcultas.astro';
 import '../../styles/inst.css';
 
@@ -20,13 +20,13 @@ const links = enlacesVisibles([['#nosotros', 'Nosotros', 'nosotros'], ['#equipo'
 const evento = ver.agenda ? eventos.find(e => e.destacado) : undefined;
 const slides = [
   { etiqueta: 'UNALM', titulo: sitio.titulo.split(' · ')[0], texto: sitio.bajada, foto: sitio.fotoHero, href: ver.nosotros ? '#nosotros' : undefined, cta: 'Conócenos' },
-  evento && { etiqueta: evento.fechaTexto, titulo: evento.titulo, texto: evento.lugar, foto: evento.imagen, href: '#agenda', cta: 'Ver agenda' },
+  evento && { etiqueta: fechaCorta(evento), titulo: evento.titulo, texto: evento.lema ?? evento.lugar, href: '#agenda', cta: 'Ver agenda' },
   ver.revista && { etiqueta: 'Próximamente', titulo: 'Revista CBN N.º 1', texto: 'Nuestro primer número está en camino.', href: '#revista', cta: 'Más información' },
   ver.contacto && sitio.convocatoriaAbierta && { etiqueta: 'Convocatoria abierta', titulo: 'Únete al círculo', texto: sitio.convocatoriaTexto, href: '#unete', cta: 'Postular' },
 ].filter(Boolean);
 ---
 <Base title="Plantilla A · Facultad · CBN UNALM" noindex>
-  <Cabecera sitio={sitio} links={links} cta={ver.contacto ? { href: '#unete', texto: 'Únete' } : null} />
+  <Cabecera sitio={sitio} links={links} cta={!ver.contacto ? null : sitio.convocatoriaAbierta ? { href: '#unete', texto: 'Únete' } : { href: '#contacto', texto: 'Contáctanos' }} />
   <main id="contenido">
     <div class="wrap portada" id="inicio"><Carrusel slides={slides} /></div>
 

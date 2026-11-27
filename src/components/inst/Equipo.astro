@@ -22,12 +22,12 @@ const directiva = sitio.equipo ?? [];
     {grupos.length > 0 ? (
       <>
         <div class="cab-int">
-          <h3 class="sub">Integrantes por área</h3>
+          <h3 class="sub">{integrantes.conArea ? 'Integrantes por área' : 'Integrantes'}</h3>
           {integrantes.ejemplo && <span class="aviso">Datos de ejemplo: la lista real llega con la tarea X4</span>}
         </div>
         {grupos.map(g => (
           <div class="grupo">
-            <div class="grupo-cab"><h4>{g.nombre}</h4>{g.descripcion && <span>{g.descripcion}</span>}<em>{g.personas.length}</em></div>
+            {integrantes.conArea && <div class="grupo-cab"><h4>{g.nombre}</h4>{g.descripcion && <span>{g.descripcion}</span>}<em>{g.personas.length}</em></div>}
             <ul class="integrantes">
               {g.personas.map(p => (
                 <li>
