@@ -10,49 +10,51 @@ import Agenda from '../../components/inst/Agenda.astro';
 import Destacados from '../../components/inst/Destacados.astro';
 import Contacto from '../../components/inst/Contacto.astro';
 import Pie from '../../components/inst/Pie.astro';
-import { cargarDatos } from '../../lib/datos';
+import { cargarDatos, enlacesVisibles } from '../../lib/datos';
+import AvisoOcultas from '../../components/AvisoOcultas.astro';
 import '../../styles/inst.css';
 
-const { sitio, proyectos, eventos, logros, areas, integrantes } = await cargarDatos();
-const links = [['#logros', 'Noticias'], ['#agenda', 'Agenda'], ['#proyectos', 'Proyectos'], ['#nosotros', 'Nosotros'], ['#equipo', 'Equipo'], ['#conecta-rural', 'Conecta Rural']];
+const { sitio, proyectos, eventos, logros, areas, integrantes, ver, ocultas } = await cargarDatos();
+const links = enlacesVisibles([['#logros', 'Noticias', 'logros'], ['#agenda', 'Agenda', 'agenda'], ['#proyectos', 'Proyectos', 'proyectos'], ['#nosotros', 'Nosotros', 'nosotros'], ['#equipo', 'Equipo', 'equipo'], ['#conecta-rural', 'Conecta Rural', 'conectaRural']], ver);
 const avisos = [
-  ...eventos.filter(e => e.destacado).map(e => ({ etiqueta: e.fechaTexto, titulo: e.titulo, texto: e.lugar, foto: e.imagen, href: '#agenda', cta: 'Ver en la agenda' })),
-  { etiqueta: 'Próximamente', titulo: 'Revista CBN N.º 1', texto: 'Nuestro primer número está en camino.', href: '#revista', cta: 'Más información' },
-  sitio.convocatoriaAbierta && { etiqueta: 'Convocatoria abierta', titulo: 'Únete al círculo', texto: sitio.convocatoriaTexto, href: '#unete', cta: 'Postular' },
+  ...(ver.agenda ? eventos : []).filter(e => e.destacado).map(e => ({ etiqueta: e.fechaTexto, titulo: e.titulo, texto: e.lugar, foto: e.imagen, href: '#agenda', cta: 'Ver en la agenda' })),
+  ver.revista && { etiqueta: 'Próximamente', titulo: 'Revista CBN N.º 1', texto: 'Nuestro primer número está en camino.', href: '#revista', cta: 'Más información' },
+  ver.contacto && sitio.convocatoriaAbierta && { etiqueta: 'Convocatoria abierta', titulo: 'Únete al círculo', texto: sitio.convocatoriaTexto, href: '#unete', cta: 'Postular' },
 ].filter(Boolean);
-const accesos = [
-  ['#unete', 'Únete al CBN', 'Convocatoria para estudiantes'],
-  ['#proyectos', 'Proyectos', 'Lo que acompañamos'],
-  ['#revista', 'Revista CBN', 'Próximamente'],
-  ['#conecta-rural', 'Conecta Rural', 'Propuesta'],
-];
+const accesos = ([
+  ['#unete', 'Únete al CBN', 'Convocatoria para estudiantes', 'contacto'],
+  ['#proyectos', 'Proyectos', 'Lo que acompañamos', 'proyectos'],
+  ['#revista', 'Revista CBN', 'Próximamente', 'revista'],
+  ['#conecta-rural', 'Conecta Rural', 'Propuesta', 'conectaRural'],
+] as const).filter(a => ver[a[3]]);
 ---
 <Base title="Plantilla C · Portal · CBN UNALM" noindex>
-  <Cabecera sitio={sitio} links={links} />
+  <Cabecera sitio={sitio} links={links} cta={ver.contacto ? undefined : null} />
   <main id="contenido">
     <div class="wrap arriba" id="inicio">
       <h1 class="sr">{sitio.titulo}</h1>
-      <Carrusel slides={avisos} alto="medio" />
-      <ul class="accesos">
+      {avisos.length > 0 && <Carrusel slides={avisos} alto="medio" />}
+      {accesos.length > 0 && <ul class="accesos">
         {accesos.map(([h, t, s]) => <li><a href={h}><span><b>{t}</b><small>{s}</small></span><Icono n="flecha" /></a></li>)}
-      </ul>
+      </ul>}
     </div>
-    <Logros items={logros} variante="noticias" titulo="Noticias y logros" />
-    <section id="agenda" class="bloque banda">
+    {ver.logros && <Logros items={logros} variante="noticias" titulo="Noticias y logros" />}
+    {ver.agenda && <section id="agenda" class="bloque banda">
       <div class="wrap"><h2 class="titulo-sec">Agenda</h2><Agenda eventos={eventos} /></div>
-    </section>
-    <Proyectos items={proyectos} variante="tira" titulo="Proyectos" intro="Desliza para conocer los proyectos que acompañamos." />
-    <section id="nosotros" class="bloque banda">
+    </section>}
+    {ver.proyectos && <Proyectos items={proyectos} variante="tira" titulo="Proyectos" intro="Desliza para conocer los proyectos que acompañamos." />}
+    {ver.nosotros && <section id="nosotros" class="bloque banda">
       <div class="wrap nos">
         <h2 class="titulo-sec">{sitio.nosotrosTitulo}</h2>
         <div><p class="intro">{sitio.nosotrosTexto}</p>{sitio.ejes?.length > 0 && <ul class="chips">{sitio.ejes.map(e => <li>{e.titulo}</li>)}</ul>}</div>
       </div>
-    </section>
-    <Equipo sitio={sitio} areas={areas} integrantes={integrantes} />
-    <Destacados sitio={sitio} />
-    <Contacto sitio={sitio} />
+    </section>}
+    {ver.equipo && <Equipo sitio={sitio} areas={areas} integrantes={integrantes} />}
+    <Destacados sitio={sitio} ver={ver} />
+    {ver.contacto && <Contacto sitio={sitio} />}
   </main>
   <Pie sitio={sitio} links={links} />
+  <AvisoOcultas ocultas={ocultas} />
 </Base>
 <style>
 .arriba{padding-top:28px}

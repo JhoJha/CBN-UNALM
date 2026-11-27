@@ -14,6 +14,7 @@ import Footer from '../../components/Footer.astro';
 import sitio from '../../data/sitio.json';
 import '../../styles/global.css';
 import { cargarDatos } from '../../lib/datos';
+import AvisoOcultas from '../../components/AvisoOcultas.astro';
 
 const hoy = new Date().toISOString().slice(0, 10);
 const proyectos = (await getCollection('emprendimientos')).map(e => e.data).filter(e => e.visible).sort((a, b) => a.nombre.localeCompare(b.nombre));
@@ -22,21 +23,22 @@ const eventos = (await getCollection('eventos')).map(e => e.data)
   .filter(e => !e.fecha || e.fecha >= hoy)
   .sort((a, b) => Number(b.destacado) - Number(a.destacado) || (a.fecha ?? '9999').localeCompare(b.fecha ?? '9999'));
 const logros = (await getCollection('logros')).map(e => e.data).sort((a, b) => a.orden - b.orden);
-const { integrantes } = await cargarDatos();
+const { integrantes, ver, ocultas } = await cargarDatos();
 const areas = (await getCollection('areas')).map(e => e.data).sort((a, b) => a.orden - b.orden);
 ---
 <Base title="Plantilla D · Caja · CBN UNALM" noindex>
   <a class="sr saltar" href="#nosotros">Saltar al contenido</a>
-  <Header />
+  <Header ver={ver} />
   <main>
-    <Hero sitio={sitio} />
-    <Nosotros sitio={sitio} />
-    <Equipo sitio={sitio} areas={areas} integrantes={integrantes} />
-    <Proyectos items={proyectos} />
-    <LogrosEventos logros={logros} eventos={eventos} />
-    <Revista sitio={sitio} />
-    <ConectaRural sitio={sitio} />
-    <Contacto sitio={sitio} />
+    <Hero sitio={sitio} ver={ver} />
+    {ver.nosotros && <Nosotros sitio={sitio} />}
+    {ver.equipo && <Equipo sitio={sitio} areas={areas} integrantes={integrantes} />}
+    {ver.proyectos && <Proyectos items={proyectos} />}
+    {(ver.logros || ver.agenda) && <LogrosEventos logros={ver.logros ? logros : []} eventos={ver.agenda ? eventos : []} />}
+    {ver.revista && <Revista sitio={sitio} />}
+    {ver.conectaRural && <ConectaRural sitio={sitio} />}
+    {ver.contacto && <Contacto sitio={sitio} />}
   </main>
   <Footer sitio={sitio} />
+  <AvisoOcultas ocultas={ocultas} />
 </Base>

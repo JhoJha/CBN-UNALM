@@ -9,14 +9,15 @@ import Agenda from '../../components/inst/Agenda.astro';
 import Destacados from '../../components/inst/Destacados.astro';
 import Contacto from '../../components/inst/Contacto.astro';
 import Pie from '../../components/inst/Pie.astro';
-import { cargarDatos } from '../../lib/datos';
+import { cargarDatos, enlacesVisibles } from '../../lib/datos';
+import AvisoOcultas from '../../components/AvisoOcultas.astro';
 import '../../styles/inst.css';
 
-const { sitio, proyectos, eventos, logros, areas, integrantes } = await cargarDatos();
-const links = [['#nosotros', 'Nosotros'], ['#proyectos', 'Proyectos'], ['#logros', 'Logros'], ['#agenda', 'Agenda'], ['#equipo', 'Equipo'], ['#conecta-rural', 'Conecta Rural']];
+const { sitio, proyectos, eventos, logros, areas, integrantes, ver, ocultas } = await cargarDatos();
+const links = enlacesVisibles([['#nosotros', 'Nosotros', 'nosotros'], ['#proyectos', 'Proyectos', 'proyectos'], ['#logros', 'Logros', 'logros'], ['#agenda', 'Agenda', 'agenda'], ['#equipo', 'Equipo', 'equipo'], ['#conecta-rural', 'Conecta Rural', 'conectaRural']], ver);
 ---
 <Base title="Plantilla B · Instituto · CBN UNALM" noindex>
-  <Cabecera sitio={sitio} links={links} />
+  <Cabecera sitio={sitio} links={links} cta={ver.contacto ? undefined : null} />
   <main id="contenido">
     <section id="inicio" class="portada">
       <div class="wrap portada-int">
@@ -24,13 +25,13 @@ const links = [['#nosotros', 'Nosotros'], ['#proyectos', 'Proyectos'], ['#logros
         <h1>{sitio.titulo.split(' · ')[0]}</h1>
         <p>{sitio.bajada}</p>
         <div class="acciones">
-          <a class="btn claro" href="#proyectos">Ver proyectos <Icono n="flecha" /></a>
-          <a class="btn borde-claro" href="#contacto">Contáctanos</a>
+          {ver.proyectos && <a class="btn claro" href="#proyectos">Ver proyectos <Icono n="flecha" /></a>}
+          {ver.contacto && <a class="btn borde-claro" href="#contacto">Contáctanos</a>}
         </div>
       </div>
     </section>
 
-    <section id="nosotros" class="bloque">
+    {ver.nosotros && <section id="nosotros" class="bloque">
       <div class="wrap">
         <h2 class="titulo-sec centro">{sitio.nosotrosTitulo}</h2>
         <p class="intro centrado">{sitio.nosotrosTexto}</p>
@@ -44,23 +45,24 @@ const links = [['#nosotros', 'Nosotros'], ['#proyectos', 'Proyectos'], ['#logros
           <ul class="ejes">{sitio.ejes.map(e => <li><h3>{e.titulo}</h3><p>{e.texto}</p></li>)}</ul>
         )}
       </div>
-    </section>
+    </section>}
 
-    <div class="fondo-catalogo">
+    {ver.proyectos && <div class="fondo-catalogo">
       <Proyectos items={proyectos} variante="catalogo" titulo="Catálogo de proyectos" intro="Filtra por categoría para ver los proyectos del semillero." />
-    </div>
+    </div>}
 
-    <section class="bloque">
-      <div class="wrap dos">
-        <div id="agenda"><h2 class="titulo-sec">Próximos eventos</h2><Agenda eventos={eventos.slice(0, 2)} /></div>
-        <div class="col-logros"><Logros items={logros.slice(0, 4)} variante="lista" titulo="Logros" /></div>
+    {(ver.agenda || ver.logros) && <section class="bloque">
+      <div class={'wrap ' + (ver.agenda && ver.logros ? 'dos' : '')}>
+        {ver.agenda && <div id="agenda"><h2 class="titulo-sec">Próximos eventos</h2><Agenda eventos={eventos.slice(0, 2)} /></div>}
+        {ver.logros && <div class="col-logros"><Logros items={logros.slice(0, 4)} variante="lista" titulo="Logros" /></div>}
       </div>
-    </section>
-    <Equipo sitio={sitio} areas={areas} integrantes={integrantes} />
-    <Destacados sitio={sitio} />
-    <Contacto sitio={sitio} />
+    </section>}
+    {ver.equipo && <Equipo sitio={sitio} areas={areas} integrantes={integrantes} />}
+    <Destacados sitio={sitio} ver={ver} />
+    {ver.contacto && <Contacto sitio={sitio} />}
   </main>
   <Pie sitio={sitio} links={links} />
+  <AvisoOcultas ocultas={ocultas} />
 </Base>
 <style>
 .portada{background:radial-gradient(90% 120% at 50% 0%,rgba(152,192,97,.28),transparent 60%),var(--oliva);color:var(--hueso)}

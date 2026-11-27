@@ -1,12 +1,15 @@
 ---
 import Flecha from './Flecha.astro';
-const links = [['#nosotros','Nosotros'],['#equipo','Equipo'],['#proyectos','Proyectos'],['#logros','Logros y eventos'],['#conecta-rural','Conecta Rural']];
+const { ver = {} } = Astro.props;
+const todos = [['#nosotros','Nosotros','nosotros'],['#equipo','Equipo','equipo'],['#proyectos','Proyectos','proyectos'],['#logros','Logros y eventos','logros'],['#conecta-rural','Conecta Rural','conectaRural']];
+// J2: sin enlaces a secciones ocultas («Logros y eventos» se ve si hay logros o agenda)
+const links = todos.filter(([, , k]) => k === 'logros' ? ver.logros !== false || ver.agenda !== false : ver[k] !== false);
 ---
 <header>
   <div class="wrap barra">
     <a href="#inicio" class="marca" aria-label="UNALM · CBN, inicio"><img class="escudo" src="/images/unalm/unalm-escudo.png" alt="" width="40" height="45" /><img class="cbn" src="/logo.jpg" alt="" width="44" height="44" /><span>CBN <b>UNALM</b></span></a>
     <nav aria-label="Secciones"><div class="links">{links.map(([h,l]) => <a href={h}>{l}</a>)}</div></nav>
-    <a href="#contacto" class="boton cta">Escríbenos <Flecha /></a>
+    {ver.contacto !== false && <a href="#contacto" class="boton cta">Escríbenos <Flecha /></a>}
   </div>
 </header>
 <script>

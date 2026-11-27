@@ -1,6 +1,6 @@
 ---
 import Flecha from './Flecha.astro';
-const { sitio } = Astro.props;
+const { sitio, ver = {} } = Astro.props;
 const [nombreCrudo, sede] = sitio.titulo.split(' · ');
 const nombre = nombreCrudo.replace(/ (en) /gi, (m, p) => ' ' + p + '\u00a0');
 ---
@@ -10,8 +10,8 @@ const nombre = nombreCrudo.replace(/ (en) /gi, (m, p) => ' ' + p + '\u00a0');
       <h1>{nombre}{sede && <span class="sede">{sede}</span>}</h1>
       <p class="bajada">{sitio.bajada}</p>
       <div class="acciones">
-        <a class="boton" href="#contacto">Escríbenos para aliarte <Flecha /></a>
-        <a class="boton linea" href="#proyectos">Ver proyectos</a>
+        {ver.contacto !== false && <a class="boton" href="#contacto">Escríbenos para aliarte <Flecha /></a>}
+        {ver.proyectos !== false && <a class="boton linea" href="#proyectos">Ver proyectos</a>}
       </div>
     </div>
     <figure class="ventana troquel">

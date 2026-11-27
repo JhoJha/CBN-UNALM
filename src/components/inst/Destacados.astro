@@ -1,28 +1,31 @@
 ---
 import Icono from './Icono.astro';
-const { sitio } = Astro.props;
+// Revista (aviso) y Conecta Rural. Cada tarjeta respeta su interruptor; si ninguna se ve, no hay sección.
+const { sitio, ver = { revista: true, conectaRural: true } } = Astro.props;
 const cr = sitio.conectaRural ?? {};
 ---
-<section class="bloque banda-menta" id="conecta-rural">
+{(ver.revista || ver.conectaRural) && (
+<section class="bloque banda-menta">
   <div class="wrap dos">
+    {ver.revista && (
     <article class="tarjeta panel oscuro" id="revista">
       <span class="etq hoja">Próximamente</span>
       <h2>Revista CBN N.º 1</h2>
       <p>Estamos preparando el primer número de nuestra revista. Síguenos para enterarte del lanzamiento.</p>
       {sitio.instagram && <a class="btn claro" href={sitio.instagram} target="_blank" rel="noopener">Seguir a @cbn_unalm <Icono n="externo" /></a>}
     </article>
-    <article class="tarjeta panel">
+    )}
+    {ver.conectaRural && (
+    <article class="tarjeta panel" id="conecta-rural">
       <span class="etq">Propuesta</span>
       <h2>Conecta Rural</h2>
-      {cr.texto
-        ? <p>{cr.texto}</p>
-        : import.meta.env.DEV
-          ? <p class="relleno">Texto por cargar: el modelo y el caso ilustrativo, aprobados por la directiva. (Solo se ve en desarrollo.)</p>
-          : <p>Un modelo para vincular a estudiantes de la UNALM con comunidades rurales. Pronto más detalles.</p>}
-      <a class="btn" href="#contacto">Proponer una comunidad o alianza <Icono n="flecha" /></a>
+      <p>{cr.texto}</p>
+      {ver.contacto !== false && <a class="btn" href="#contacto">Proponer una comunidad o alianza <Icono n="flecha" /></a>}
     </article>
+    )}
   </div>
 </section>
+)}
 <style>
 .dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}
 .panel{display:grid;gap:14px;justify-items:start;align-content:start;padding:clamp(26px,4vw,40px)}
@@ -30,5 +33,4 @@ const cr = sitio.conectaRural ?? {};
 .panel p{margin:0;max-width:52ch;color:var(--texto2)}
 .oscuro{background:var(--oliva);color:var(--hueso)}
 .oscuro p{color:var(--menta)}
-.relleno{padding:12px 14px;border-radius:10px;border:2px dashed var(--musgo);font-size:15px}
 </style>

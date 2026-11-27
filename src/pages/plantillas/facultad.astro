@@ -11,25 +11,26 @@ import Agenda from '../../components/inst/Agenda.astro';
 import Destacados from '../../components/inst/Destacados.astro';
 import Contacto from '../../components/inst/Contacto.astro';
 import Pie from '../../components/inst/Pie.astro';
-import { cargarDatos } from '../../lib/datos';
+import { cargarDatos, enlacesVisibles } from '../../lib/datos';
+import AvisoOcultas from '../../components/AvisoOcultas.astro';
 import '../../styles/inst.css';
 
-const { sitio, proyectos, eventos, logros, areas, integrantes } = await cargarDatos();
-const links = [['#nosotros', 'Nosotros'], ['#equipo', 'Equipo'], ['#proyectos', 'Proyectos'], ['#logros', 'Logros'], ['#agenda', 'Agenda'], ['#conecta-rural', 'Conecta Rural']];
-const evento = eventos.find(e => e.destacado);
+const { sitio, proyectos, eventos, logros, areas, integrantes, ver, ocultas } = await cargarDatos();
+const links = enlacesVisibles([['#nosotros', 'Nosotros', 'nosotros'], ['#equipo', 'Equipo', 'equipo'], ['#proyectos', 'Proyectos', 'proyectos'], ['#logros', 'Logros', 'logros'], ['#agenda', 'Agenda', 'agenda'], ['#conecta-rural', 'Conecta Rural', 'conectaRural']], ver);
+const evento = ver.agenda ? eventos.find(e => e.destacado) : undefined;
 const slides = [
-  { etiqueta: 'UNALM', titulo: sitio.titulo.split(' · ')[0], texto: sitio.bajada, foto: sitio.fotoHero, href: '#nosotros', cta: 'Conócenos' },
+  { etiqueta: 'UNALM', titulo: sitio.titulo.split(' · ')[0], texto: sitio.bajada, foto: sitio.fotoHero, href: ver.nosotros ? '#nosotros' : undefined, cta: 'Conócenos' },
   evento && { etiqueta: evento.fechaTexto, titulo: evento.titulo, texto: evento.lugar, foto: evento.imagen, href: '#agenda', cta: 'Ver agenda' },
-  { etiqueta: 'Próximamente', titulo: 'Revista CBN N.º 1', texto: 'Nuestro primer número está en camino.', href: '#revista', cta: 'Más información' },
-  sitio.convocatoriaAbierta && { etiqueta: 'Convocatoria abierta', titulo: 'Únete al círculo', texto: sitio.convocatoriaTexto, href: '#unete', cta: 'Postular' },
+  ver.revista && { etiqueta: 'Próximamente', titulo: 'Revista CBN N.º 1', texto: 'Nuestro primer número está en camino.', href: '#revista', cta: 'Más información' },
+  ver.contacto && sitio.convocatoriaAbierta && { etiqueta: 'Convocatoria abierta', titulo: 'Únete al círculo', texto: sitio.convocatoriaTexto, href: '#unete', cta: 'Postular' },
 ].filter(Boolean);
 ---
 <Base title="Plantilla A · Facultad · CBN UNALM" noindex>
-  <Cabecera sitio={sitio} links={links} cta={{ href: '#unete', texto: 'Únete' }} />
+  <Cabecera sitio={sitio} links={links} cta={ver.contacto ? { href: '#unete', texto: 'Únete' } : null} />
   <main id="contenido">
     <div class="wrap portada" id="inicio"><Carrusel slides={slides} /></div>
 
-    <section id="nosotros" class="bloque">
+    {ver.nosotros && <section id="nosotros" class="bloque">
       <div class="wrap bienvenida">
         <Foto src={sitio.fotoNosotros} alt="Integrantes del CBN" clase="foto-bien" texto="Foto o video del semillero por cargar" />
         <div>
@@ -44,25 +45,26 @@ const slides = [
           {sitio.ejes?.length > 0 && <ul class="ejes">{sitio.ejes.map(e => <li><b>{e.titulo}.</b> {e.texto}</li>)}</ul>}
         </div>
       </div>
-    </section>
+    </section>}
 
     {sitio.cifrasAprobadas && sitio.cifras?.length > 0 && (
       <section class="cifras"><div class="wrap fila"><h2>CBN en números</h2><ul>{sitio.cifras.map(c => <li><b>{c.numero}</b><span>{c.texto}</span></li>)}</ul></div></section>
     )}
 
-    <Equipo sitio={sitio} areas={areas} integrantes={integrantes} />
-    <Proyectos items={proyectos} variante="galeria" intro="Emprendimientos e investigaciones que el semillero acompaña." />
-    <section id="agenda" class="bloque banda">
+    {ver.equipo && <Equipo sitio={sitio} areas={areas} integrantes={integrantes} />}
+    {ver.proyectos && <Proyectos items={proyectos} variante="galeria" intro="Emprendimientos e investigaciones que el semillero acompaña." />}
+    {ver.agenda && <section id="agenda" class="bloque banda">
       <div class="wrap">
         <h2 class="titulo-sec">Agenda CBN</h2>
         <Agenda eventos={eventos} />
       </div>
-    </section>
-    <Logros items={logros} variante="lista" />
-    <Destacados sitio={sitio} />
-    <Contacto sitio={sitio} />
+    </section>}
+    {ver.logros && <Logros items={logros} variante="lista" />}
+    <Destacados sitio={sitio} ver={ver} />
+    {ver.contacto && <Contacto sitio={sitio} />}
   </main>
   <Pie sitio={sitio} links={links} />
+  <AvisoOcultas ocultas={ocultas} />
 </Base>
 <style>
 .portada{padding-top:28px}

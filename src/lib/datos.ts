@@ -24,7 +24,8 @@ export async function cargarDatos() {
     }))
     .filter(g => g.personas.length > 0);
   const integrantes = { ejemplo: listaIntegrantes.ejemplo, total: listaIntegrantes.integrantes.length, grupos };
-  return { sitio, proyectos, eventos, logros, areas, integrantes };
+  const visibilidad = calcularVisibilidad({ sitio, proyectos, eventos, logros, integrantes });
+  return { sitio, proyectos, eventos, logros, areas, integrantes, ver: visibilidad.ver, ocultas: visibilidad.ocultas };
 }
 
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
@@ -43,3 +44,39 @@ export const iniciales = (nombre: string) => {
   const p = nombre.trim().split(/\s+/);
   return ((p[0]?.[0] ?? '') + (p[1]?.[0] ?? '')).toUpperCase();
 };
+
+export type Seccion = 'nosotros' | 'equipo' | 'proyectos' | 'agenda' | 'logros' | 'revista' | 'conectaRural' | 'contacto';
+const NOMBRES: Record<Seccion, string> = { nosotros: 'Nosotros', equipo: 'Equipo', proyectos: 'Proyectos', agenda: 'Agenda', logros: 'Logros', revista: 'Revista', conectaRural: 'Conecta Rural', contacto: 'Contacto' };
+
+/**
+ * J2: decide qué secciones se muestran. Una sección se oculta si su interruptor
+ * en sitio.json (secciones) está en false, o si no tiene contenido aprobado.
+ * Nunca se publica una sección vacía.
+ */
+function calcularVisibilidad(d: { sitio: any; proyectos: any[]; eventos: any[]; logros: any[]; integrantes: { total: number } }) {
+  const s = d.sitio;
+  const interruptor: Record<string, boolean> = s.secciones ?? {};
+  const contenido: Record<Seccion, [boolean, string]> = {
+    nosotros: [Boolean(s.nosotrosTexto || s.mision || s.vision), 'sin texto de Nosotros'],
+    equipo: [(s.equipo?.length ?? 0) + d.integrantes.total > 0, 'sin directiva ni integrantes'],
+    proyectos: [d.proyectos.length > 0, 'sin proyectos visibles'],
+    agenda: [d.eventos.length > 0, 'sin eventos próximos'],
+    logros: [d.logros.length > 0, 'sin logros'],
+    revista: [true, ''],
+    conectaRural: [Boolean(s.conectaRural?.texto), 'sin texto aprobado por la directiva'],
+    contacto: [Boolean(s.correo || s.instagram || s.facebook || s.tiktok || s.linkedin), 'sin correo ni redes'],
+  };
+  const ver = {} as Record<Seccion, boolean>;
+  const ocultas: { seccion: string; motivo: string }[] = [];
+  for (const k of Object.keys(contenido) as Seccion[]) {
+    const [hay, motivo] = contenido[k];
+    if (interruptor[k] === false) { ver[k] = false; ocultas.push({ seccion: NOMBRES[k], motivo: 'apagada en sitio.json' }); }
+    else if (!hay) { ver[k] = false; ocultas.push({ seccion: NOMBRES[k], motivo }); }
+    else ver[k] = true;
+  }
+  return { ver, ocultas };
+}
+
+/** Quita del menú los enlaces a secciones ocultas. Cada enlace es [href, texto, sección]. */
+export const enlacesVisibles = (links: [string, string, Seccion][], ver: Record<Seccion, boolean>) =>
+  links.filter(([, , k]) => ver[k]).map(([h, t]) => [h, t] as [string, string]);

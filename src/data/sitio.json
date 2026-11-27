@@ -62,5 +62,16 @@
   "instagram": "https://www.instagram.com/cbn_unalm/",
   "facebook": "https://www.facebook.com/cbnunalm/",
   "tiktok": "https://www.tiktok.com/@cbn_unalm",
-  "linkedin": "https://www.linkedin.com/company/cbn-unalm/"
+  "linkedin": "https://www.linkedin.com/company/cbn-unalm/",
+  "_secciones": "Interruptores de cada sección: false la oculta aunque tenga contenido. Si una sección no tiene contenido, se oculta sola.",
+  "secciones": {
+    "nosotros": true,
+    "equipo": true,
+    "proyectos": true,
+    "agenda": true,
+    "logros": true,
+    "revista": true,
+    "conectaRural": true,
+    "contacto": true
+  }
 }

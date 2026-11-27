@@ -24,7 +24,7 @@ const redes = redesDe(sitio);
     <button class="abrir" type="button" aria-expanded="false" aria-controls="menu-principal"><Icono n="menu" size={24} /><span class="sr">Abrir menú</span></button>
     <nav id="menu-principal" aria-label="Secciones">
       <ul>{links.map(([h, l]) => <li><a href={h}>{l}</a></li>)}</ul>
-      <a class="btn cta" href={cta.href}>{cta.texto}</a>
+      {cta && <a class="btn cta" href={cta.href}>{cta.texto}</a>}
     </nav>
   </div>
 </header>

@@ -1,0 +1,16 @@
+---
+// Solo en desarrollo: lista las secciones ocultas y por qué. Nunca llega a la web publicada.
+const { ocultas = [] } = Astro.props;
+---
+{import.meta.env.DEV && ocultas.length > 0 && (
+  <aside class="aviso-ocultas" aria-label="Secciones ocultas (solo en desarrollo)">
+    <b>Ocultas ({ocultas.length})</b>
+    <ul>{ocultas.map(o => <li><span>{o.seccion}</span>: {o.motivo}</li>)}</ul>
+  </aside>
+)}
+<style>
+.aviso-ocultas{position:fixed;left:12px;bottom:12px;z-index:90;max-width:300px;padding:10px 14px;border-radius:10px;background:#1d270a;color:#EFF1E7;font:500 13px/1.4 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:.92}
+.aviso-ocultas b{color:#98C061}
+.aviso-ocultas ul{margin:6px 0 0;padding-left:16px}
+.aviso-ocultas span{font-weight:700}
+</style>
