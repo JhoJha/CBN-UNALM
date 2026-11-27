@@ -20,8 +20,8 @@ const links = enlacesVisibles([['#nosotros', 'Nosotros', 'nosotros'], ['#equipo'
 const evento = ver.agenda ? eventos.find(e => e.destacado) : undefined;
 const slides = [
   { etiqueta: 'UNALM', titulo: sitio.titulo.split(' · ')[0], texto: sitio.bajada, foto: sitio.fotoHero, href: ver.nosotros ? '#nosotros' : undefined, cta: 'Conócenos' },
-  evento && { etiqueta: fechaCorta(evento), titulo: evento.titulo, texto: evento.lema ?? evento.lugar, href: '#agenda', cta: 'Ver agenda' },
-  ver.revista && { etiqueta: 'Próximamente', titulo: 'Revista CBN N.º 1', texto: 'Nuestro primer número está en camino.', href: '#revista', cta: 'Más información' },
+  evento && { etiqueta: fechaCorta(evento), titulo: evento.titulo, texto: evento.lema ?? evento.lugar, foto: evento.fondo, apilada: Boolean(evento.fondo), href: '#agenda', cta: 'Ver agenda' },
+  ...(sitio.avisos ?? []).map(a => ({ etiqueta: a.etiqueta, titulo: a.titulo, texto: a.texto, foto: a.foto, fotoPosicion: a.fotoPosicion, fotoAjuste: a.fotoAjuste, dividida: a.dividida, href: !a.seccion || ver[a.seccion] ? a.enlace : undefined, cta: a.cta })),
   ver.contacto && sitio.convocatoriaAbierta && { etiqueta: 'Convocatoria abierta', titulo: 'Únete al círculo', texto: sitio.convocatoriaTexto, href: '#unete', cta: 'Postular' },
 ].filter(Boolean);
 ---

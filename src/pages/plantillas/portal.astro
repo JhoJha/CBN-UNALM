@@ -17,8 +17,8 @@ import '../../styles/inst.css';
 const { sitio, proyectos, eventos, logros, areas, integrantes, ver, ocultas } = await cargarDatos();
 const links = enlacesVisibles([['#logros', 'Noticias', 'logros'], ['#agenda', 'Agenda', 'agenda'], ['#proyectos', 'Proyectos', 'proyectos'], ['#nosotros', 'Nosotros', 'nosotros'], ['#equipo', 'Equipo', 'equipo'], ['#conecta-rural', 'Conecta Rural', 'conectaRural']], ver);
 const avisos = [
-  ...(ver.agenda ? eventos : []).filter(e => e.destacado).map(e => ({ etiqueta: fechaCorta(e), titulo: e.titulo, texto: e.lema ?? e.lugar, href: '#agenda', cta: 'Ver en la agenda' })),
-  ver.revista && { etiqueta: 'Próximamente', titulo: 'Revista CBN N.º 1', texto: 'Nuestro primer número está en camino.', href: '#revista', cta: 'Más información' },
+  ...(ver.agenda ? eventos : []).filter(e => e.destacado).map(e => ({ etiqueta: fechaCorta(e), titulo: e.titulo, texto: e.lema ?? e.lugar, foto: e.fondo, apilada: Boolean(e.fondo), href: '#agenda', cta: 'Ver en la agenda' })),
+  ...(sitio.avisos ?? []).map(a => ({ etiqueta: a.etiqueta, titulo: a.titulo, texto: a.texto, foto: a.foto, fotoPosicion: a.fotoPosicion, fotoAjuste: a.fotoAjuste, dividida: a.dividida, href: !a.seccion || ver[a.seccion] ? a.enlace : undefined, cta: a.cta })),
   ver.contacto && sitio.convocatoriaAbierta && { etiqueta: 'Convocatoria abierta', titulo: 'Únete al círculo', texto: sitio.convocatoriaTexto, href: '#unete', cta: 'Postular' },
 ].filter(Boolean);
 const accesos = ([

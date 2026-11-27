@@ -70,5 +70,30 @@
     "revista": true,
     "conectaRural": true,
     "contacto": true
-  }
+  },
+  "_avisos": "Diapositivas extra del carrusel (además de bienvenida, evento destacado y Revista). foto: horizontal; enlace: id de sección.",
+  "avisos": [
+    {
+      "etiqueta": "Logro",
+      "titulo": "Tercer puesto en el Innovathon «A toda olla»",
+      "texto": "Equipo del CBN en el Concurso Juvenil de Seguridad Alimentaria.",
+      "foto": "/images/logros/innovathon-a-toda-olla.jpg",
+      "fotoPosicion": "45% 50%",
+      "enlace": "#logros",
+      "cta": "Ver logros",
+      "seccion": "logros",
+      "dividida": true
+    },
+    {
+      "etiqueta": "Logro",
+      "titulo": "3 proyectos del CBN en Colombia",
+      "texto": "Nuestras investigadoras participaron con sus pósters en el I Encuentro Nacional e Internacional de Semilleros de Investigación, en la Universidad de Nariño.",
+      "foto": "/images/logros/encuentro-semilleros-narino.jpg",
+      "dividida": true,
+      "enlace": "#logros",
+      "cta": "Ver logros",
+      "seccion": "logros",
+      "fotoPosicion": "55% 20%"
+    }
+  ]
 }

@@ -7,8 +7,8 @@ const { slides = [], alto = 'alto' } = Astro.props;
 <section class={'carrusel ' + alto} aria-roledescription="carrusel" aria-label="Avisos destacados">
   <div class="pista">
     {slides.map((s, i) => (
-      <article class={'slide' + (i === 0 ? ' on' : '') + (s.foto ? ' con-foto' : '')} aria-hidden={i === 0 ? 'false' : 'true'}>
-        {s.foto && <Foto src={s.foto} alt="" clase="fondo" eager={i === 0} />}
+      <article class={'slide' + (i === 0 ? ' on' : '') + (s.foto ? (s.dividida ? ' dividida' : s.apilada ? ' apilada' : ' con-foto') : '') + (s.fotoAjuste === 'contain' ? ' contener' : '')} aria-hidden={i === 0 ? 'false' : 'true'}>
+        {s.foto && <img class="fondo" src={s.foto} alt="" loading={i === 0 ? 'eager' : 'lazy'} style={[s.fotoPosicion && `object-position:${s.fotoPosicion}`, s.fotoAjuste && `object-fit:${s.fotoAjuste}`].filter(Boolean).join(';') || undefined} />}
         <div class="texto">
           {s.etiqueta && <span class="etq hoja">{s.etiqueta}</span>}
           {i === 0 ? <h1>{s.titulo}</h1> : <h2>{s.titulo}</h2>}
@@ -52,7 +52,7 @@ const { slides = [], alto = 'alto' } = Astro.props;
   background:radial-gradient(120% 90% at 100% 0%,rgba(152,192,97,.35),transparent 55%),radial-gradient(80% 70% at 0% 100%,rgba(128,151,0,.35),transparent 60%),var(--oliva)}
 .carrusel.medio .slide{min-height:clamp(320px,36vw,420px)}
 .slide.on{opacity:1;visibility:visible}
-.slide :global(.fondo){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide .fondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .slide.con-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(28,38,9,.85),rgba(28,38,9,.15) 65%)}
 .texto{position:relative;z-index:1;display:grid;gap:14px;justify-items:start;max-width:720px;padding:clamp(28px,5vw,56px) clamp(24px,5vw,56px) clamp(56px,6vw,72px)}
 h1,h2{margin:0;font:700 clamp(32px,4.6vw,58px)/1.02 var(--titulo);letter-spacing:-.02em;text-wrap:balance}
@@ -64,4 +64,16 @@ h1,h2{margin:0;font:700 clamp(32px,4.6vw,58px)/1.02 var(--titulo);letter-spacing
 .pausa{width:30px;height:30px;border:0;border-radius:50%;background:rgba(239,241,231,.16);cursor:pointer;display:grid;place-items:center}
 .pausa span{width:10px;height:11px;border-inline:3px solid var(--hueso)}
 .pausa.pausado span{width:0;height:0;border:0;border-left:10px solid var(--hueso);border-block:6px solid transparent;margin-left:3px}
+.slide.dividida{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:stretch}
+.slide.dividida .fondo{position:relative;inset:auto;grid-column:2;grid-row:1;height:100%;min-height:100%}
+.slide.dividida .texto{grid-column:1;grid-row:1;align-self:center;padding-bottom:clamp(64px,7vw,80px)}
+@media (max-width:760px){
+  .slide.dividida{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-items:start}
+  .slide.dividida .fondo{grid-column:1;grid-row:1;height:auto;min-height:0;aspect-ratio:4/3}
+  .slide.dividida .texto{grid-column:1;grid-row:2;padding-top:22px}
+  .slide.contener .fondo{aspect-ratio:auto;height:auto}
+}
+.slide.apilada{grid-template-rows:auto 1fr;align-items:start}
+.slide.apilada .fondo{position:relative;inset:auto;height:clamp(190px,23vw,290px)}
+.slide.apilada .texto{padding-top:clamp(20px,3vw,30px)}
 </style>
