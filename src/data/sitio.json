@@ -98,7 +98,7 @@
       "fotoPosicion": "55% 20%"
     }
   ],
-  "_aliados": "Organizaciones aliadas: solo con permiso de la organización. logo: PNG o SVG, mejor con fondo transparente. enlace opcional. formato: \"ancho\" para logos horizontales.",
+  "_aliados": "Organizaciones aliadas: solo con permiso de la organización. logo: PNG o SVG, mejor con fondo transparente. enlace opcional.",
   "aliados": [
     {
       "nombre": "Fungi Innova",
@@ -110,7 +110,6 @@
       "nombre": "Ornamentales UNALM",
       "descripcion": null,
       "logo": "/images/aliados/ornamentales-unalm.png",
-      "formato": "ancho",
       "enlace": null
     }
   ]
