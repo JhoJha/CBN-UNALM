@@ -27,7 +27,7 @@ Semillero estudiantil de la Universidad Nacional Agraria La Molina que une inves
 
 ## Capabilities and Constraints
 
-- Astro 100 % estático, publicado en Cloudflare Pages (`cbn.jhonvillegas.dev` mientras dura el desarrollo; luego dominio de la UNALM con la OTIC). Contenido en `src/data/sitio.json` y colecciones JSON en `src/content/`. Sin Keystatic ni servidor.
+- Astro 100 % estático, publicado en Cloudflare Pages (`cbn-unalm.jhonvillegas.dev` mientras dura el desarrollo; luego dominio de la UNALM con la OTIC). Contenido en `src/data/sitio.json` y colecciones JSON en `src/content/`. Sin Keystatic ni servidor.
 - Secciones: Inicio, Nosotros (misión, visión, quiénes somos), Equipo (directiva e integrantes), Proyectos, Logros y eventos, Revista (solo aviso «Próximamente»), Conecta Rural (solo el modelo, marcado «propuesta»), Contacto.
 - Si una sección no tiene contenido aprobado, se oculta; nunca se publica vacía.
 - Dominio institucional de la UNALM: pendiente, después del 3/12.
