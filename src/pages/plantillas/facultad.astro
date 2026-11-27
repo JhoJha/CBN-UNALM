@@ -10,6 +10,7 @@ import Logros from '../../components/inst/Logros.astro';
 import Agenda from '../../components/inst/Agenda.astro';
 import Destacados from '../../components/inst/Destacados.astro';
 import Contacto from '../../components/inst/Contacto.astro';
+import Aliados from '../../components/inst/Aliados.astro';
 import Pie from '../../components/inst/Pie.astro';
 import { cargarDatos, enlacesVisibles, fechaCorta } from '../../lib/datos';
 import AvisoOcultas from '../../components/AvisoOcultas.astro';
@@ -62,6 +63,7 @@ const slides = [
     </section>}
     {ver.logros && <Logros items={logros} variante="lista" />}
     <Destacados sitio={sitio} ver={ver} />
+    {ver.aliados && <Aliados aliados={sitio.aliados} />}
     {ver.contacto && <Contacto sitio={sitio} />}
   </main>
   <Pie sitio={sitio} links={links} />

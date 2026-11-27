@@ -1,0 +1,35 @@
+---
+import Icono from './Icono.astro';
+// Organizaciones aliadas (solo con permiso de cada una).
+const { aliados = [] } = Astro.props;
+---
+<section id="aliados" class="bloque aliados">
+  <div class="wrap">
+    <h2 class="titulo-sec">Aliados</h2>
+    <p class="intro">Organizaciones con las que trabajamos.</p>
+    <ul class="logos">
+      {aliados.map(a => {
+        const Cont = a.enlace ? 'a' : 'div';
+        return (
+          <li>
+            <Cont class="tarjeta logo" {...(a.enlace ? { href: a.enlace, target: '_blank', rel: 'noopener' } : {})}>
+              <img src={a.logo} alt={'Logo de ' + a.nombre} loading="lazy" />
+              <span class="txt"><b>{a.nombre}</b>{a.descripcion && <small>{a.descripcion}</small>}</span>
+              {a.enlace && <Icono n="externo" size={16} />}
+            </Cont>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</section>
+<style>
+.logos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:18px}
+.logo{display:flex;align-items:center;gap:16px;padding:16px 20px;text-decoration:none;color:var(--oliva);background:#fff}
+.logo img{flex:none;width:76px;height:76px;object-fit:contain;filter:grayscale(1);opacity:.85;transition:filter .3s var(--ease),opacity .3s var(--ease)}
+.logo:hover img,.logo:focus-visible img{filter:none;opacity:1}
+@media (hover:none){.logo img{filter:none;opacity:1}}
+.txt{flex:1;display:grid;gap:2px}
+.txt b{font:700 18px/1.15 var(--titulo)}
+.txt small{font-size:14px;color:var(--texto2)}
+</style>

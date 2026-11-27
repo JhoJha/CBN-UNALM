@@ -52,8 +52,8 @@ export const iniciales = (nombre: string) => {
   return ((p[0]?.[0] ?? '') + (p[1]?.[0] ?? '')).toUpperCase();
 };
 
-export type Seccion = 'nosotros' | 'equipo' | 'proyectos' | 'agenda' | 'logros' | 'revista' | 'conectaRural' | 'contacto';
-const NOMBRES: Record<Seccion, string> = { nosotros: 'Nosotros', equipo: 'Equipo', proyectos: 'Proyectos', agenda: 'Agenda', logros: 'Logros', revista: 'Revista', conectaRural: 'Conecta Rural', contacto: 'Contacto' };
+export type Seccion = 'nosotros' | 'equipo' | 'proyectos' | 'agenda' | 'logros' | 'revista' | 'conectaRural' | 'aliados' | 'contacto';
+const NOMBRES: Record<Seccion, string> = { nosotros: 'Nosotros', equipo: 'Equipo', proyectos: 'Proyectos', agenda: 'Agenda', logros: 'Logros', revista: 'Revista', conectaRural: 'Conecta Rural', aliados: 'Aliados', contacto: 'Contacto' };
 
 /**
  * J2: decide qué secciones se muestran. Una sección se oculta si su interruptor
@@ -71,6 +71,7 @@ function calcularVisibilidad(d: { sitio: any; proyectos: any[]; eventos: any[]; 
     logros: [d.logros.length > 0, 'sin logros'],
     revista: [true, ''],
     conectaRural: [Boolean(s.conectaRural?.texto), 'sin texto aprobado por la directiva'],
+    aliados: [(s.aliados?.length ?? 0) > 0, 'sin aliados confirmados'],
     contacto: [Boolean(s.correo || s.instagram || s.facebook || s.tiktok || s.linkedin), 'sin correo ni redes'],
   };
   const ver = {} as Record<Seccion, boolean>;

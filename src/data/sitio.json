@@ -70,7 +70,8 @@
     "logros": true,
     "revista": true,
     "conectaRural": true,
-    "contacto": true
+    "contacto": true,
+    "aliados": true
   },
   "_avisos": "Diapositivas extra del carrusel (además de bienvenida, evento destacado y Revista). foto: horizontal; enlace: id de sección.",
   "avisos": [
@@ -95,6 +96,15 @@
       "cta": "Ver logros",
       "seccion": "logros",
       "fotoPosicion": "55% 20%"
+    }
+  ],
+  "_aliados": "Organizaciones aliadas: solo con permiso de la organización. logo: PNG o SVG, mejor con fondo transparente. enlace opcional.",
+  "aliados": [
+    {
+      "nombre": "Fungi Innova",
+      "descripcion": "Biotecnología de hongos",
+      "logo": "/images/aliados/fungi-innova.png",
+      "enlace": null
     }
   ]
 }

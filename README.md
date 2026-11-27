@@ -23,7 +23,7 @@ La página de inicio enlaza las cuatro propuestas, que usan el mismo contenido:
 ## Ocultar secciones
 
 - Cada sección se oculta sola si no tiene contenido (por ejemplo, Conecta Rural sin `conectaRural.texto` aprobado).
-- Para ocultarla a mano aunque tenga contenido: en `src/data/sitio.json`, `secciones`, poner su interruptor en `false` (`nosotros`, `equipo`, `proyectos`, `agenda`, `logros`, `revista`, `conectaRural`, `contacto`).
+- Para ocultarla a mano aunque tenga contenido: en `src/data/sitio.json`, `secciones`, poner su interruptor en `false` (`nosotros`, `equipo`, `proyectos`, `agenda`, `logros`, `revista`, `conectaRural`, `aliados`, `contacto`).
 - El menú, el carrusel y los botones dejan de enlazar a las secciones ocultas.
 - En local (`npm run dev`) un aviso abajo a la izquierda dice qué secciones están ocultas y por qué; no aparece en la web publicada.
 
