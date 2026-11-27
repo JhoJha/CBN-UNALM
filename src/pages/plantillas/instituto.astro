@@ -12,7 +12,7 @@ import Pie from '../../components/inst/Pie.astro';
 import { cargarDatos } from '../../lib/datos';
 import '../../styles/inst.css';
 
-const { sitio, proyectos, eventos, logros, areas } = await cargarDatos();
+const { sitio, proyectos, eventos, logros, areas, integrantes } = await cargarDatos();
 const links = [['#nosotros', 'Nosotros'], ['#proyectos', 'Proyectos'], ['#logros', 'Logros'], ['#agenda', 'Agenda'], ['#equipo', 'Equipo'], ['#conecta-rural', 'Conecta Rural']];
 ---
 <Base title="Plantilla B · Instituto · CBN UNALM" noindex>
@@ -56,7 +56,7 @@ const links = [['#nosotros', 'Nosotros'], ['#proyectos', 'Proyectos'], ['#logros
         <div class="col-logros"><Logros items={logros.slice(0, 4)} variante="lista" titulo="Logros" /></div>
       </div>
     </section>
-    <Equipo sitio={sitio} areas={areas} />
+    <Equipo sitio={sitio} areas={areas} integrantes={integrantes} />
     <Destacados sitio={sitio} />
     <Contacto sitio={sitio} />
   </main>

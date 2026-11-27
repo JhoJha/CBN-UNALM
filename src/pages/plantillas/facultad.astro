@@ -14,7 +14,7 @@ import Pie from '../../components/inst/Pie.astro';
 import { cargarDatos } from '../../lib/datos';
 import '../../styles/inst.css';
 
-const { sitio, proyectos, eventos, logros, areas } = await cargarDatos();
+const { sitio, proyectos, eventos, logros, areas, integrantes } = await cargarDatos();
 const links = [['#nosotros', 'Nosotros'], ['#equipo', 'Equipo'], ['#proyectos', 'Proyectos'], ['#logros', 'Logros'], ['#agenda', 'Agenda'], ['#conecta-rural', 'Conecta Rural']];
 const evento = eventos.find(e => e.destacado);
 const slides = [
@@ -50,7 +50,7 @@ const slides = [
       <section class="cifras"><div class="wrap fila"><h2>CBN en números</h2><ul>{sitio.cifras.map(c => <li><b>{c.numero}</b><span>{c.texto}</span></li>)}</ul></div></section>
     )}
 
-    <Equipo sitio={sitio} areas={areas} />
+    <Equipo sitio={sitio} areas={areas} integrantes={integrantes} />
     <Proyectos items={proyectos} variante="galeria" intro="Emprendimientos e investigaciones que el semillero acompaña." />
     <section id="agenda" class="bloque banda">
       <div class="wrap">

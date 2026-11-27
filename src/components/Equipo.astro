@@ -1,5 +1,7 @@
 ---
-const { sitio, areas = [] } = Astro.props;
+import { iniciales } from '../lib/datos';
+const { sitio, areas = [], integrantes } = Astro.props;
+const grupos = integrantes?.grupos ?? [];
 const directiva = sitio.equipo ?? [];
 ---
 <section id="equipo" class="franja">
@@ -18,7 +20,25 @@ const directiva = sitio.equipo ?? [];
         ))}
       </ul>
     )}
-    {areas.length > 0 && (
+    {grupos.length > 0 && (
+      <div class="manifiesto">
+        <p class="titulo-tabla">Integrantes{integrantes.ejemplo && <span class="aviso">Datos de ejemplo</span>}</p>
+        {grupos.map(g => (
+          <div class="lote-area">
+            <h3>{g.nombre}<span>{g.personas.length}</span></h3>
+            <ul>
+              {g.personas.map(p => (
+                <li>
+                  {p.foto ? <img src={p.foto} alt="" loading="lazy" /> : <span class="ini" aria-hidden="true">{iniciales(p.nombre)}</span>}
+                  <span class="dato"><b>{p.nombre}</b><small>{p.carrera}{p.cargo && <em> · {p.cargo}</em>}</small></span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    )}
+    {grupos.length === 0 && areas.length > 0 && (
       <div class="areas">
         <p class="titulo-tabla">Áreas</p>
         <dl>{areas.map(a => <div><dt>{a.nombre}</dt><dd>{a.descripcion}</dd></div>)}</dl>
@@ -40,4 +60,19 @@ const directiva = sitio.equipo ?? [];
 .areas dl>div{padding:18px 20px 22px 0;border-bottom:1.5px solid var(--regla)}
 .areas dt{font:800 20px/1.1 var(--titulo);text-transform:uppercase;margin-bottom:6px}
 .areas dd{margin:0;font-size:15px;color:var(--tinta-suave);max-width:40ch}
+/* Integrantes: manifiesto por área */
+.manifiesto{margin-top:8px}
+.aviso{margin-left:12px;padding:3px 8px 1px;border:2px dashed var(--oliva);letter-spacing:.06em}
+.lote-area{display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr);gap:16px 28px;padding:20px 0;border-bottom:1.5px solid var(--regla)}
+.lote-area h3{margin:0;display:flex;align-items:baseline;gap:10px;font:800 22px/1 var(--titulo);text-transform:uppercase}
+.lote-area h3 span{font-size:14px;padding:4px 8px 2px;background:var(--hueso);border:2px solid var(--oliva)}
+.lote-area ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px 20px}
+.lote-area li{display:flex;align-items:center;gap:12px}
+.lote-area img,.ini{flex:none;width:52px;height:52px;border-radius:50%;border:2px solid var(--oliva);object-fit:cover}
+.ini{display:grid;place-items:center;background:var(--hueso);font:800 18px/1 var(--titulo)}
+.dato{display:grid;gap:2px}
+.dato b{font:700 16px/1.2 var(--titulo)}
+.dato small{font-size:13.5px;color:var(--tinta-suave)}
+.dato em{font-style:normal;font-weight:700;color:var(--oliva)}
+@media (max-width:700px){.lote-area{grid-template-columns:1fr}}
 </style>

@@ -13,7 +13,7 @@ import Pie from '../../components/inst/Pie.astro';
 import { cargarDatos } from '../../lib/datos';
 import '../../styles/inst.css';
 
-const { sitio, proyectos, eventos, logros, areas } = await cargarDatos();
+const { sitio, proyectos, eventos, logros, areas, integrantes } = await cargarDatos();
 const links = [['#logros', 'Noticias'], ['#agenda', 'Agenda'], ['#proyectos', 'Proyectos'], ['#nosotros', 'Nosotros'], ['#equipo', 'Equipo'], ['#conecta-rural', 'Conecta Rural']];
 const avisos = [
   ...eventos.filter(e => e.destacado).map(e => ({ etiqueta: e.fechaTexto, titulo: e.titulo, texto: e.lugar, foto: e.imagen, href: '#agenda', cta: 'Ver en la agenda' })),
@@ -48,7 +48,7 @@ const accesos = [
         <div><p class="intro">{sitio.nosotrosTexto}</p>{sitio.ejes?.length > 0 && <ul class="chips">{sitio.ejes.map(e => <li>{e.titulo}</li>)}</ul>}</div>
       </div>
     </section>
-    <Equipo sitio={sitio} areas={areas} />
+    <Equipo sitio={sitio} areas={areas} integrantes={integrantes} />
     <Destacados sitio={sitio} />
     <Contacto sitio={sitio} />
   </main>
