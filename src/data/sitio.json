@@ -31,7 +31,8 @@
     {
       "nombre": "Camila Churampi",
       "cargo": "Presidenta",
-      "foto": "/images/equipo/camila-churampi.jpg"
+      "foto": "/images/equipo/camila-churampi.jpg",
+      "carrera": "Ingeniería en Gestión Empresarial"
     }
   ],
   "cifras": [

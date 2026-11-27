@@ -8,13 +8,13 @@ const directiva = sitio.equipo ?? [];
 <section id="equipo" class="bloque banda">
   <div class="wrap">
     <h2 class="titulo-sec">{titulo}</h2>
-    <p class="intro">Estudiantes de distintas carreras de la UNALM, con asesoría docente.</p>
+    <p class="intro">Somos estudiantes de pregrado de distintas carreras de la UNALM, con la asesoría de una docente de la universidad.</p>
     {directiva.length > 0 && (
       <ul class="personas">
         {directiva.map(p => (
           <li class="tarjeta">
             <Foto src={p.foto} alt={p.nombre} clase="retrato" />
-            <div><b>{p.nombre}</b><span>{p.cargo}</span></div>
+            <div><b>{p.nombre}</b><span>{p.cargo}</span>{p.carrera && <small class="estudia">Estudiante de {p.carrera}</small>}</div>
           </li>
         ))}
       </ul>
@@ -33,7 +33,7 @@ const directiva = sitio.equipo ?? [];
                 <li>
                   {p.foto ? <img src={p.foto} alt="" loading="lazy" /> : <span class="ini" aria-hidden="true">{iniciales(p.nombre)}</span>}
                   <b>{p.nombre}</b>
-                  <small>{p.carrera}</small>
+                  <small>Estudiante de {p.carrera}</small>
                   {p.cargo && <span class="cargo">{p.cargo}</span>}
                 </li>
               ))}
@@ -80,4 +80,6 @@ const directiva = sitio.equipo ?? [];
 .integrantes small{font-size:13.5px;line-height:1.35;color:var(--texto2)}
 .cargo{margin-top:4px;padding:3px 10px 2px;border-radius:999px;background:var(--hoja);font:700 12.5px/1.2 var(--boton)}
 @media (max-width:560px){.integrantes{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 10px}.integrantes img,.ini{width:72px;height:72px}.ini{font-size:24px}.integrantes b{font-size:14px}.integrantes small{font-size:12.5px}}
+.estudia{font-size:14px;color:var(--texto2)}
+.personas span{font-weight:600}
 </style>

@@ -33,7 +33,7 @@ const accesos = ([
   <main id="contenido">
     <div class="wrap arriba" id="inicio">
       <h1 class="sr">{sitio.titulo}</h1>
-      {avisos.length > 0 && <Carrusel slides={avisos} alto="medio" />}
+      {avisos.length > 0 && <Carrusel slides={avisos} alto="medio" h1={false} />}
       {accesos.length > 0 && <ul class="accesos">
         {accesos.map(([h, t, s]) => <li><a href={h}><span><b>{t}</b><small>{s}</small></span><Icono n="flecha" /></a></li>)}
       </ul>}

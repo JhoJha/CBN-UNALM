@@ -8,14 +8,14 @@ const directiva = sitio.equipo ?? [];
   <div class="wrap seccion">
     <div class="cabeza">
       <h2 class="h2">Quiénes lo hacen</h2>
-      <p class="bajada">Estudiantes de distintas carreras de la UNALM, con asesoría docente.</p>
+      <p class="bajada">Somos estudiantes de pregrado de distintas carreras de la UNALM, con la asesoría de una docente de la universidad.</p>
     </div>
     {directiva.length > 0 && (
       <ul class="personas">
         {directiva.map(p => (
           <li>
             {p.foto ? <img src={p.foto} alt={p.nombre} loading="lazy" /> : <div class="por-cargar foto">Foto por cargar</div>}
-            <b>{p.nombre}</b><span>{p.cargo}</span>
+            <b>{p.nombre}</b><span>{p.cargo}{p.carrera && ` · Estudiante de ${p.carrera}`}</span>
           </li>
         ))}
       </ul>
@@ -30,7 +30,7 @@ const directiva = sitio.equipo ?? [];
               {g.personas.map(p => (
                 <li>
                   {p.foto ? <img src={p.foto} alt="" loading="lazy" /> : <span class="ini" aria-hidden="true">{iniciales(p.nombre)}</span>}
-                  <span class="dato"><b>{p.nombre}</b><small>{p.carrera}{p.cargo && <em> · {p.cargo}</em>}</small></span>
+                  <span class="dato"><b>{p.nombre}</b><small>Estudiante de {p.carrera}{p.cargo && <em> · {p.cargo}</em>}</small></span>
                 </li>
               ))}
             </ul>

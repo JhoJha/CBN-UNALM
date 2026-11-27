@@ -2,7 +2,7 @@
 import Icono from './Icono.astro';
 import Foto from './Foto.astro';
 // slides: [{ etiqueta, titulo, texto, foto, href, cta }]
-const { slides = [], alto = 'alto' } = Astro.props;
+const { slides = [], alto = 'alto', h1 = true } = Astro.props;
 ---
 <section class={'carrusel ' + alto} aria-roledescription="carrusel" aria-label="Avisos destacados">
   <div class="pista">
@@ -11,7 +11,7 @@ const { slides = [], alto = 'alto' } = Astro.props;
         {s.foto && <img class="fondo" src={s.foto} alt="" loading={i === 0 ? 'eager' : 'lazy'} style={[s.fotoPosicion && `object-position:${s.fotoPosicion}`, s.fotoAjuste && `object-fit:${s.fotoAjuste}`].filter(Boolean).join(';') || undefined} />}
         <div class="texto">
           {s.etiqueta && <span class="etq hoja">{s.etiqueta}</span>}
-          {i === 0 ? <h1>{s.titulo}</h1> : <h2>{s.titulo}</h2>}
+          {i === 0 && h1 ? <h1>{s.titulo}</h1> : <h2>{s.titulo}</h2>}
           {s.texto && <p>{s.texto}</p>}
           {s.href && <a class="btn claro" href={s.href} tabindex={i === 0 ? 0 : -1}>{s.cta ?? 'Ver más'} <Icono n="flecha" /></a>}
         </div>
