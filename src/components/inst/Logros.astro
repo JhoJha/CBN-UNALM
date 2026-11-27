@@ -13,7 +13,7 @@ const resto = variante === 'noticias' ? items.slice(3) : [];
         <ul class="noticias">
           {primeros.map(l => (
             <li class="tarjeta">
-              <Foto src={l.imagen} alt="" clase="img" />
+              {l.imagen && <Foto src={l.imagen} alt="" clase="img" />}
               <div><span class="etq hoja">{l.categoria}{l.anio ? ` · ${l.anio}` : ''}</span><h3>{l.titulo}</h3>{l.evento && <p>{l.evento}</p>}</div>
             </li>
           ))}

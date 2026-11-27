@@ -15,7 +15,7 @@ const cats = ['Todos', ...new Set(items.map(i => i.categoria))];
     <ul class="lista">
       {items.map(v => (
         <li class="tarjeta" data-cat={v.categoria}>
-          <Foto src={v.imagen} alt={v.nombre} clase="img" />
+          {v.imagen && <Foto src={v.imagen} alt={v.nombre} clase="img" />}
           <div class="cuerpo">
             <span class="etq">{v.categoria}</span>
             <h3>{v.nombre}</h3>

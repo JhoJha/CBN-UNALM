@@ -76,4 +76,18 @@ h1,h2{margin:0;font:700 clamp(32px,4.6vw,58px)/1.02 var(--titulo);letter-spacing
 .slide.apilada{grid-template-rows:auto 1fr;align-items:start}
 .slide.apilada .fondo{position:relative;inset:auto;height:clamp(190px,23vw,290px)}
 .slide.apilada .texto{padding-top:clamp(20px,3vw,30px)}
+/* Celular: carrusel compacto, sin espacio vacío y con los controles fuera del texto */
+@media (max-width:760px){
+  .carrusel{border-radius:18px}
+  .slide,.carrusel.medio .slide{min-height:0}
+  .slide.dividida .fondo,.slide.apilada .fondo{aspect-ratio:auto;height:200px}
+  .slide.contener .fondo{height:auto}
+  .texto{gap:10px;padding:18px 20px 58px}
+  .slide.dividida .texto,.slide.apilada .texto{padding-top:18px;padding-bottom:58px}
+  h1,h2{font-size:27px;line-height:1.08}
+  .texto p{font-size:15px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .texto :global(.btn){padding:10px 18px 8px;font-size:15.5px}
+  .controles{right:16px;bottom:14px}
+  .pausa{width:28px;height:28px}
+}
 </style>

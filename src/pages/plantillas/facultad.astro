@@ -32,8 +32,8 @@ const slides = [
     <div class="wrap portada" id="inicio">{!sitio.fotoHero && <h1 class="sr">{sitio.titulo}</h1>}<Carrusel slides={slides} h1={Boolean(sitio.fotoHero)} /></div>
 
     {ver.nosotros && <section id="nosotros" class="bloque">
-      <div class="wrap bienvenida">
-        <Foto src={sitio.fotoNosotros} alt="Integrantes del CBN" clase="foto-bien" texto="Foto o video del semillero por cargar" />
+      <div class={'wrap bienvenida' + (sitio.fotoNosotros ? '' : ' sin-foto-bien')}>
+        {sitio.fotoNosotros && <Foto src={sitio.fotoNosotros} alt="Integrantes del CBN" clase="foto-bien" />}
         <div>
           <h2 class="titulo-sec">¡Bienvenidos al Círculo de Investigación en Bionegocios!</h2>
           <p class="lead">{sitio.nosotrosTexto}</p>
@@ -71,6 +71,7 @@ const slides = [
 .portada{padding-top:28px}
 .bienvenida{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center}
 @media (max-width:860px){.bienvenida{grid-template-columns:1fr}}
+.sin-foto-bien{grid-template-columns:1fr;max-width:820px}
 .bienvenida :global(.foto-bien){aspect-ratio:4/3;width:100%;object-fit:cover;border-radius:var(--r);box-shadow:var(--sombra)}
 .lead{margin:0 0 20px;font-size:18px;color:var(--texto2);max-width:60ch}
 .mv{margin:0 0 20px;display:grid;gap:12px}
