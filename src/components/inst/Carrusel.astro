@@ -13,6 +13,7 @@ const { slides = [], alto = 'alto', h1 = true } = Astro.props;
           {s.etiqueta && <span class="etq hoja">{s.etiqueta}</span>}
           {i === 0 && h1 ? <h1>{s.titulo}</h1> : <h2>{s.titulo}</h2>}
           {s.texto && <p>{s.texto}</p>}
+          {s.meta?.length > 0 && <ul class="meta">{s.meta.map((m, k) => <li><Icono n={k === 0 ? 'reloj' : 'lugar'} size={16} />{m}</li>)}</ul>}
           {s.href && <a class="btn claro" href={s.href} tabindex={i === 0 ? 0 : -1}>{s.cta ?? 'Ver más'} <Icono n="flecha" /></a>}
         </div>
       </article>
@@ -90,4 +91,7 @@ h1,h2{margin:0;font:700 clamp(32px,4.6vw,58px)/1.02 var(--titulo);letter-spacing
   .controles{right:16px;bottom:14px}
   .pausa{width:28px;height:28px}
 }
+.meta{list-style:none;margin:0 0 4px;padding:0;display:grid;gap:6px;font-size:15px;color:var(--hueso)}
+.meta li{display:flex;gap:8px;align-items:flex-start}
+.meta :global(svg){flex:none;margin-top:3px;color:var(--hoja)}
 </style>
