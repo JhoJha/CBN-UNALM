@@ -3,3 +3,5 @@ dist
 .astro
 .netlify
 .env
+.wrangler
+.impeccable/hook.cache.json

@@ -1,0 +1,63 @@
+---
+import Flecha from './Flecha.astro';
+const { items } = Astro.props;
+const cats = ['Todos', ...new Set(items.map(i => i.categoria))];
+const slug = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+---
+<section id="proyectos" class="wrap seccion">
+  <div class="cabeza">
+    <h2 class="h2">Proyectos</h2>
+    <p class="bajada">Proyectos que el semillero acompaña, cada uno con su ficha.</p>
+  </div>
+  {cats.length > 2 && (
+    <div class="filtros" role="group" aria-label="Filtrar por categoría">
+      {cats.map((c, i) => <button type="button" data-cat={c} aria-pressed={i === 0 ? 'true' : 'false'}>{c}</button>)}
+    </div>
+  )}
+  <ul class="lotes">
+    {items.map(v => (
+      <li data-cat={v.categoria} id={'proyecto-' + slug(v.nombre)}>
+        <article class="lote">
+          {v.imagen && <img src={v.imagen} alt={v.nombre} loading="lazy" />}
+          <h3>{v.nombre}</h3>
+          {v.descripcion && <p>{v.descripcion}</p>}
+          <dl class="campos">
+            <div class="campo"><dt>Categoría</dt><dd>{v.categoria}</dd></div>
+            {v.origen && <div class="campo"><dt>Origen</dt><dd>{v.origen}</dd></div>}
+            {v.etapa && <div class="campo"><dt>Etapa</dt><dd>{v.etapa}</dd></div>}
+          </dl>
+          {v.instagram && <a href={v.instagram} target="_blank" rel="noopener">Ver en Instagram <Flecha dir="diagonal" /></a>}
+        </article>
+      </li>
+    ))}
+  </ul>
+</section>
+<script>
+  const btns = document.querySelectorAll<HTMLButtonElement>('#proyectos .filtros button');
+  const lotes = document.querySelectorAll<HTMLElement>('#proyectos .lotes > li');
+  btns.forEach(b => b.addEventListener('click', () => {
+    btns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    lotes.forEach(l => l.hidden = b.dataset.cat !== 'Todos' && l.dataset.cat !== b.dataset.cat);
+  }));
+</script>
+<style>
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.filtros button{padding:9px 14px 7px;border:2px solid var(--oliva);background:transparent;color:var(--oliva);font:700 15px/1 var(--boton);cursor:pointer;transition:background .2s var(--ease)}
+.filtros button:hover{background:var(--menta)}
+.filtros button[aria-pressed="true"]{background:var(--oliva);color:var(--hoja);box-shadow:inset 0 -4px 0 var(--musgo)}
+.lotes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:22px}
+.lotes>li[hidden]{display:none}
+.lotes>li{scroll-margin-top:100px}
+.lote{height:100%;display:flex;flex-direction:column;gap:10px;border:var(--pliegue) solid var(--oliva);background:var(--hueso);padding:14px 0 0;transition:border-color .3s var(--ease)}
+.campos{margin:auto 0 0;border-top:1.5px solid var(--regla)}
+.campos .campo dt{transition:background .35s var(--ease)}
+/* Interacción firma: al pasar o enfocar, el lote se sella; la tinta Hoja cruza la Oliva y queda Musgo */
+.lote:hover,.lote:focus-within,li:target .lote{border-color:var(--musgo)}
+.lote:hover .campos dt,.lote:focus-within .campos dt,li:target .lote .campos dt{background:var(--hoja)}
+.lote:hover .campos,.lote:focus-within .campos{border-top-color:var(--musgo)}
+.lote img{aspect-ratio:4/3;width:100%;object-fit:cover;border-bottom:1.5px solid var(--regla)}
+.lote h3{margin:0 16px;font:800 26px/1 var(--titulo);text-transform:uppercase;letter-spacing:-.01em}
+.lote p{margin:0 16px;font-size:15.5px;line-height:1.5;color:var(--tinta-suave)}
+.lote a{margin:2px 16px 16px;padding-top:6px;display:inline-flex;align-items:center;gap:6px;font:700 15px/1 var(--boton);width:fit-content}
+.lote a svg{width:16px;height:16px}
+</style>

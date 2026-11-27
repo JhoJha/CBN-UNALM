@@ -1,0 +1,64 @@
+---
+import Foto from './Foto.astro';
+import Icono from './Icono.astro';
+// variante: 'galeria' (Facultad), 'catalogo' (Instituto, con ficha y filtros), 'tira' (Portal, desplazable)
+const { items = [], variante = 'galeria', titulo = 'Proyectos', intro } = Astro.props;
+const cats = ['Todos', ...new Set(items.map(i => i.categoria))];
+---
+<section id="proyectos" class={'bloque ' + variante}>
+  <div class="wrap">
+    <h2 class="titulo-sec">{titulo}</h2>
+    {intro && <p class="intro">{intro}</p>}
+    {variante === 'catalogo' && cats.length > 2 && (
+      <div class="filtros" role="group" aria-label="Filtrar por categoría">{cats.map((c, i) => <button type="button" data-cat={c} aria-pressed={i === 0 ? 'true' : 'false'}>{c}</button>)}</div>
+    )}
+    <ul class="lista">
+      {items.map(v => (
+        <li class="tarjeta" data-cat={v.categoria}>
+          <Foto src={v.imagen} alt={v.nombre} clase="img" />
+          <div class="cuerpo">
+            <span class="etq">{v.categoria}</span>
+            <h3>{v.nombre}</h3>
+            {v.descripcion && <p>{v.descripcion}</p>}
+            {variante === 'catalogo' && (v.origen || v.etapa) && (
+              <ul class="ficha">{v.origen && <li><b>Origen:</b> {v.origen}</li>}{v.etapa && <li><b>Etapa:</b> {v.etapa}</li>}</ul>
+            )}
+            {v.instagram && (variante === 'catalogo'
+              ? <a class="btn ancho" href={v.instagram} target="_blank" rel="noopener">Ver en Instagram <Icono n="externo" /></a>
+              : <a class="enlace" href={v.instagram} target="_blank" rel="noopener">Ver en Instagram <Icono n="externo" size={15} /></a>)}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<script>
+  document.querySelectorAll<HTMLElement>('#proyectos .filtros').forEach(f => {
+    const btns = f.querySelectorAll<HTMLButtonElement>('button');
+    const items = document.querySelectorAll<HTMLElement>('#proyectos .lista > li');
+    btns.forEach(b => b.addEventListener('click', () => {
+      btns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      items.forEach(l => l.hidden = b.dataset.cat !== 'Todos' && l.dataset.cat !== b.dataset.cat);
+    }));
+  });
+</script>
+<style>
+.lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:22px}
+.lista>li{display:flex;flex-direction:column}
+.lista>li[hidden]{display:none}
+.lista :global(.img){aspect-ratio:16/10;width:100%;object-fit:cover}
+.cuerpo{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:18px 20px 22px}
+h3{margin:4px 0 0;font:700 21px/1.15 var(--titulo)}
+.cuerpo p{margin:0;font-size:15.5px;line-height:1.5;color:var(--texto2)}
+.enlace{margin-top:auto;padding-top:6px;display:inline-flex;align-items:center;gap:5px;font:700 15px/1 var(--boton)}
+.ficha{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:4px;font-size:14.5px;color:var(--texto2)}
+.ficha b{color:var(--oliva)}
+.ancho{margin-top:auto;align-self:stretch;justify-content:center}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.filtros button{padding:8px 16px 6px;border-radius:999px;border:1.5px solid var(--oliva);background:transparent;color:var(--oliva);font:700 15px/1 var(--boton);cursor:pointer}
+.filtros button:hover{background:var(--menta)}
+.filtros button[aria-pressed="true"]{background:var(--oliva);color:var(--hueso)}
+/* Tira desplazable (Portal) */
+.tira .lista{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:minmax(260px,300px);overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 18px;margin-inline:-4px;scrollbar-width:thin}
+.tira .lista>li{scroll-snap-align:start}
+</style>

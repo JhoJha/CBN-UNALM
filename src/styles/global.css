@@ -1,16 +1,68 @@
-@font-face{font-family:'ZT Nature';src:url('/fonts/ZTNature-Thin.ttf') format('truetype');font-weight:100;font-display:swap}
-@font-face{font-family:'ZT Nature';src:url('/fonts/ZTNature-Medium.ttf') format('truetype');font-weight:500;font-display:swap}
-@font-face{font-family:'ZT Nature';src:url('/fonts/ZTNature-Black.ttf') format('truetype');font-weight:900;font-display:swap}
-:root{--bg:#fbfcf8;--bg2:#eef3e6;--ph:#e2eadb;--ink:#13261a;--green:#1f5b2a;--lime:#8cc63f;--dark2:#22322a;--muted:rgba(19,38,26,.72);--display:'ZT Nature',system-ui,sans-serif;--mono:'ZT Nature',system-ui,sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'ZT Nature',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:var(--green)}a:hover{color:var(--ink)}img{max-width:100%;display:block}
-.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
-.section{padding-block:96px}
-@media (max-width:640px){.wrap{padding:0 18px}.section{padding-block:56px}.btn{padding:13px 22px}}
-.kicker{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
-.h2{margin:0;font:700 clamp(34px,4vw,56px)/1 var(--display);letter-spacing:-.03em;text-wrap:balance}
-.btn{display:inline-flex;padding:15px 26px;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid transparent;transition:.2s}
-.btn-primary{background:var(--green);color:var(--bg)}.btn-primary:hover{background:var(--ink);color:var(--bg)}
-.btn-ghost{border-color:var(--ink);color:var(--ink)}.btn-ghost:hover{background:var(--ink);color:var(--bg)}
-.ph{background:repeating-linear-gradient(135deg,var(--ph) 0 10px,var(--bg2) 10px 20px);display:grid;place-items:center;font:400 12px var(--mono);color:rgba(19,38,26,.55)}
+/* Fuentes del manual de marca CBN 2026-II (alojadas en el sitio).
+   Figtree reemplaza a Garet mientras se confirma su licencia web. */
+@font-face{font-family:"League Spartan";font-style:normal;font-weight:100 900;font-display:swap;src:url("/fonts/league-spartan-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"League Spartan";font-style:normal;font-weight:100 900;font-display:swap;src:url("/fonts/league-spartan-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Baloo Thambi 2";font-style:normal;font-weight:400 800;font-display:swap;src:url("/fonts/baloo-thambi-2-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Baloo Thambi 2";font-style:normal;font-weight:400 800;font-display:swap;src:url("/fonts/baloo-thambi-2-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Figtree";font-style:normal;font-weight:300 900;font-display:swap;src:url("/fonts/figtree-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Figtree";font-style:normal;font-weight:300 900;font-display:swap;src:url("/fonts/figtree-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  /* Tintas del manual */
+  --oliva:#304110;   /* tinta 1: estructura y texto */
+  --hoja:#98C061;    /* tinta 2: solo lo que se mueve o se pulsa */
+  --hueso:#EFF1E7;   /* cara blanca del cartón */
+  --menta:#D0E3B8;   /* cara interior */
+  --musgo:#809700;   /* sobreimpresión Oliva + Hoja */
+  --tinta-suave:#4d5c33;  /* texto secundario: Oliva aclarada sobre Hueso (7:1) */
+  --regla:rgba(48,65,16,.85);
+  --titulo:"League Spartan",system-ui,sans-serif;
+  --boton:"Baloo Thambi 2","League Spartan",system-ui,sans-serif;
+  --texto:"Figtree",system-ui,sans-serif;
+  --pliegue:3px;      /* grosor de la regla de troquel */
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--hueso);color:var(--oliva);font:400 17px/1.6 var(--texto);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{max-width:100%;display:block}
+a{color:var(--oliva);text-decoration-thickness:1.5px;text-underline-offset:.22em}
+a:hover{text-decoration-thickness:3px;text-decoration-color:var(--hoja)}
+::selection{background:var(--hoja);color:var(--oliva)}
+:focus-visible{outline:3px solid var(--hoja);outline-offset:3px;border-radius:2px}
+html{scrollbar-color:var(--oliva) var(--menta)}
+
+.wrap{max-width:1280px;margin:0 auto;padding-inline:clamp(18px,4vw,40px)}
+.seccion{padding-block:clamp(64px,9vw,120px) clamp(56px,8vw,104px)}
+
+/* Títulos: League Spartan en mayúsculas, como el rótulo de la caja */
+.h2{margin:0;font:800 clamp(36px,5.2vw,72px)/.92 var(--titulo);letter-spacing:-.02em;text-transform:uppercase;text-wrap:balance}
+.bajada{margin:0;max-width:60ch;font-size:clamp(17px,1.4vw,19px);color:var(--tinta-suave)}
+.cabeza{display:grid;gap:18px;margin-bottom:clamp(32px,5vw,56px);max-width:900px}
+
+/* Regla de troquel: línea gruesa en Oliva */
+.troquel{border:var(--pliegue) solid var(--oliva)}
+
+/* Botón: Baloo Thambi 2, tinta Hoja (lo que se pulsa) */
+.boton{display:inline-flex;align-items:center;gap:10px;padding:14px 22px 12px;border:var(--pliegue) solid var(--oliva);background:var(--hoja);color:var(--oliva);font:700 18px/1 var(--boton);text-decoration:none;cursor:pointer;transition:background .25s var(--ease),transform .25s var(--ease)}
+.boton:hover{background:var(--oliva);color:var(--hoja)}
+.boton:active{transform:translateY(1px)}
+.boton.linea{background:transparent}
+.boton.linea:hover{background:var(--oliva);color:var(--hoja)}
+.boton svg{width:18px;height:18px;flex:none}
+
+/* Etiqueta de lote: mismos campos, mismo orden */
+.etiqueta{display:grid;border:var(--pliegue) solid var(--oliva);background:var(--hueso)}
+.campo{display:grid;grid-template-columns:112px minmax(0,1fr);border-top:1.5px solid var(--regla)}
+.campo:first-child{border-top:0}
+.campo dt{padding:10px 12px;font:700 12px/1.3 var(--titulo);letter-spacing:.08em;text-transform:uppercase;border-right:1.5px solid var(--regla);background:var(--menta)}
+.campo dd{margin:0;padding:10px 14px;font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+
+/* Espacio reservado para fotos que aún no llegan */
+.por-cargar{background:
+  repeating-linear-gradient(-45deg,rgba(48,65,16,.08) 0 2px,transparent 2px 12px),var(--menta);
+  display:grid;place-items:center;text-align:center;color:var(--oliva);font:700 13px/1.3 var(--titulo);letter-spacing:.08em;text-transform:uppercase;padding:16px}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.saltar:focus{position:fixed;left:12px;top:12px;width:auto;height:auto;clip:auto;z-index:50;padding:12px 16px;background:var(--hoja);color:var(--oliva);font:700 16px var(--boton)}

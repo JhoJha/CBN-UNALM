@@ -1,0 +1,32 @@
+---
+import Flecha from './Flecha.astro';
+const { sitio } = Astro.props;
+const cr = sitio.conectaRural ?? {};
+const pasos = cr.pasos ?? [];
+---
+<section id="conecta-rural" class="interior">
+  <div class="wrap seccion">
+    <div class="cabeza">
+      <div class="titulo"><h2 class="h2">Conecta Rural</h2><p class="estado">Propuesta</p></div>
+      {cr.texto
+        ? <p class="bajada">{cr.texto}</p>
+        : import.meta.env.DEV && <p class="bajada por-cargar relleno">Texto de Conecta Rural por cargar: el modelo y el caso ilustrativo, aprobados por la directiva. (Este aviso solo se ve en desarrollo.)</p>}
+    </div>
+    {pasos.length > 0 && (
+      <ol class="pasos">{pasos.map(p => <li><h3>{p.titulo}</h3><p>{p.texto}</p></li>)}</ol>
+    )}
+    <a class="boton linea" href="#contacto">Proponer una comunidad o alianza <Flecha /></a>
+  </div>
+</section>
+<style>
+.interior{background:var(--menta);border-block:var(--pliegue) solid var(--oliva)}
+.titulo{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
+.estado{margin:0;padding:11px 14px 8px;border:var(--pliegue) solid var(--oliva);color:var(--oliva);font:800 17px/1 var(--titulo);letter-spacing:.12em;text-transform:uppercase;transform:rotate(-4deg)}
+.relleno{place-items:start;text-align:left;text-transform:none;letter-spacing:0;font:600 16px/1.5 var(--texto);background:repeating-linear-gradient(-45deg,rgba(48,65,16,.08) 0 2px,transparent 2px 12px),var(--hueso);border:2px dashed var(--oliva);padding:16px 18px}
+.pasos{list-style:none;margin:0 0 40px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));border:var(--pliegue) solid var(--oliva);background:var(--hueso);counter-reset:paso}
+.pasos li{padding:22px 22px 26px;border-right:1.5px solid var(--regla);counter-increment:paso}
+.pasos li:last-child{border-right:0}
+.pasos h3{margin:0 0 8px;font:800 22px/1.05 var(--titulo);text-transform:uppercase}
+.pasos h3::before{content:counter(paso) ". "}
+.pasos p{margin:0;font-size:15.5px;color:var(--tinta-suave)}
+</style>

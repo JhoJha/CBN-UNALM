@@ -1,0 +1,35 @@
+---
+import Icono from './Icono.astro';
+import { redesDe } from '../../lib/datos';
+const { sitio, titulo = 'Contáctanos' } = Astro.props;
+const redes = redesDe(sitio);
+---
+<section id="contacto" class="bloque">
+  <div class="wrap dos">
+    <div class="principal">
+      <h2 class="titulo-sec">{titulo}</h2>
+      <p class="intro">¿Eres docente, empresa, institución o comunidad y quieres investigar o emprender con nosotros? Escríbenos.</p>
+      {sitio.correo && <a class="correo" href={'mailto:' + sitio.correo}><Icono n="correo" size={22} />{sitio.correo}</a>}
+      {redes.length > 0 && <ul class="redes">{redes.map(([l, h]) => <li><a href={h} target="_blank" rel="noopener"><Icono n={l.toLowerCase()} />{l}</a></li>)}</ul>}
+    </div>
+    <aside class="tarjeta conv" id="unete">
+      <span class={'etq ' + (sitio.convocatoriaAbierta ? 'hoja' : '')}>{sitio.convocatoriaAbierta ? 'Convocatoria abierta' : 'Convocatoria cerrada'}</span>
+      <h3>Únete al CBN</h3>
+      <p>{sitio.convocatoriaAbierta ? sitio.convocatoriaTexto : 'Síguenos en Instagram para enterarte de la próxima.'}</p>
+      {sitio.convocatoriaAbierta && sitio.convocatoriaLink
+        ? <a class="btn" href={sitio.convocatoriaLink} target="_blank" rel="noopener">Postular ahora <Icono n="externo" /></a>
+        : sitio.instagram && <a class="btn borde" href={sitio.instagram}>Seguir a @cbn_unalm</a>}
+    </aside>
+  </div>
+</section>
+<style>
+.dos{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+@media (max-width:860px){.dos{grid-template-columns:1fr}}
+.correo{display:inline-flex;align-items:center;gap:10px;font:700 clamp(18px,2.2vw,26px)/1.2 var(--titulo);overflow-wrap:anywhere}
+.redes{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.redes a{display:inline-flex;align-items:center;gap:8px;padding:9px 16px 8px;border-radius:999px;background:var(--papel);box-shadow:var(--sombra);text-decoration:none;font:700 15px/1 var(--boton)}
+.redes a:hover{background:var(--hoja)}
+.conv{display:grid;gap:12px;justify-items:start;padding:clamp(24px,3vw,34px)}
+.conv h3{margin:0;font:700 28px/1.05 var(--titulo)}
+.conv p{margin:0;color:var(--texto2)}
+</style>

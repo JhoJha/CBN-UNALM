@@ -1,0 +1,43 @@
+---
+const { sitio, areas = [] } = Astro.props;
+const directiva = sitio.equipo ?? [];
+---
+<section id="equipo" class="franja">
+  <div class="wrap seccion">
+    <div class="cabeza">
+      <h2 class="h2">Quiénes lo hacen</h2>
+      <p class="bajada">Estudiantes de distintas carreras de la UNALM, con asesoría docente.</p>
+    </div>
+    {directiva.length > 0 && (
+      <ul class="personas">
+        {directiva.map(p => (
+          <li>
+            {p.foto ? <img src={p.foto} alt={p.nombre} loading="lazy" /> : <div class="por-cargar foto">Foto por cargar</div>}
+            <b>{p.nombre}</b><span>{p.cargo}</span>
+          </li>
+        ))}
+      </ul>
+    )}
+    {areas.length > 0 && (
+      <div class="areas">
+        <p class="titulo-tabla">Áreas</p>
+        <dl>{areas.map(a => <div><dt>{a.nombre}</dt><dd>{a.descripcion}</dd></div>)}</dl>
+      </div>
+    )}
+  </div>
+</section>
+<style>
+.franja{background:var(--menta);border-block:var(--pliegue) solid var(--oliva)}
+.personas{list-style:none;margin:0 0 56px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:28px 20px}
+@media (max-width:560px){.personas{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}.personas b{font-size:17px}}
+.personas li{display:grid;gap:4px}
+.personas img,.foto{aspect-ratio:4/5;width:100%;object-fit:cover;border:var(--pliegue) solid var(--oliva);border-radius:12px;margin-bottom:10px;background:var(--hueso)}
+.foto{background:repeating-linear-gradient(-45deg,rgba(48,65,16,.08) 0 2px,transparent 2px 12px),var(--hueso)}
+.personas b{font:800 21px/1.1 var(--titulo);text-transform:uppercase}
+.personas span{font-size:15px;color:var(--tinta-suave)}
+.titulo-tabla{margin:0;padding:12px 0;font:700 13px/1 var(--titulo);letter-spacing:.1em;text-transform:uppercase;border-bottom:1.5px solid var(--regla);border-top:var(--pliegue) solid var(--oliva)}
+.areas dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.areas dl>div{padding:18px 20px 22px 0;border-bottom:1.5px solid var(--regla)}
+.areas dt{font:800 20px/1.1 var(--titulo);text-transform:uppercase;margin-bottom:6px}
+.areas dd{margin:0;font-size:15px;color:var(--tinta-suave);max-width:40ch}
+</style>

@@ -1,0 +1,7 @@
+---
+import Icono from './Icono.astro';
+const { src, alt = '', texto = 'Foto por cargar', clase = '', eager = false } = Astro.props;
+---
+{src
+  ? <img class={clase} src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} />
+  : <div class={'sin-foto ' + clase} role="img" aria-label={texto}><div><Icono n="foto" />{texto}</div></div>}

@@ -1,0 +1,40 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Hero from '../../components/Hero.astro';
+import Nosotros from '../../components/Nosotros.astro';
+import Equipo from '../../components/Equipo.astro';
+import Proyectos from '../../components/Proyectos.astro';
+import LogrosEventos from '../../components/LogrosEventos.astro';
+import Revista from '../../components/Revista.astro';
+import ConectaRural from '../../components/ConectaRural.astro';
+import Contacto from '../../components/Contacto.astro';
+import Footer from '../../components/Footer.astro';
+import sitio from '../../data/sitio.json';
+import '../../styles/global.css';
+
+const hoy = new Date().toISOString().slice(0, 10);
+const proyectos = (await getCollection('emprendimientos')).map(e => e.data).filter(e => e.visible).sort((a, b) => a.nombre.localeCompare(b.nombre));
+// Oculta eventos cuya fecha ya pasó (los que no tienen fecha siempre se muestran)
+const eventos = (await getCollection('eventos')).map(e => e.data)
+  .filter(e => !e.fecha || e.fecha >= hoy)
+  .sort((a, b) => Number(b.destacado) - Number(a.destacado) || (a.fecha ?? '9999').localeCompare(b.fecha ?? '9999'));
+const logros = (await getCollection('logros')).map(e => e.data).sort((a, b) => a.orden - b.orden);
+const areas = (await getCollection('areas')).map(e => e.data).sort((a, b) => a.orden - b.orden);
+---
+<Base title="Plantilla D · Caja · CBN UNALM" noindex>
+  <a class="sr saltar" href="#nosotros">Saltar al contenido</a>
+  <Header />
+  <main>
+    <Hero sitio={sitio} />
+    <Nosotros sitio={sitio} />
+    <Equipo sitio={sitio} areas={areas} />
+    <Proyectos items={proyectos} />
+    <LogrosEventos logros={logros} eventos={eventos} />
+    <Revista sitio={sitio} />
+    <ConectaRural sitio={sitio} />
+    <Contacto sitio={sitio} />
+  </main>
+  <Footer sitio={sitio} />
+</Base>

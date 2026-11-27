@@ -1,0 +1,85 @@
+---
+import Icono from './Icono.astro';
+import { redesDe } from '../../lib/datos';
+const { sitio, links = [], cta = { href: '#contacto', texto: 'Contáctanos' } } = Astro.props;
+const redes = redesDe(sitio);
+---
+<a class="sr saltar" href="#contenido">Saltar al contenido</a>
+<div class="utilidad">
+  <div class="wrap fila-u">
+    <span>Universidad Nacional Agraria La Molina</span>
+    <div class="iconos">
+      {sitio.correo && <a href={'mailto:' + sitio.correo} aria-label="Correo"><Icono n="correo" size={16} /></a>}
+      {redes.map(([l, h]) => <a href={h} target="_blank" rel="noopener" aria-label={l}><Icono n={l.toLowerCase()} size={16} /></a>)}
+    </div>
+  </div>
+</div>
+<header class="cab">
+  <div class="wrap fila-c">
+    <a href="#inicio" class="marca" aria-label="Universidad Nacional Agraria La Molina · Círculo de Investigación en Bionegocios, inicio">
+      <img class="unalm-h" src="/images/unalm/unalm-logo-horizontal.png" alt="" width="154" height="48" />
+      <img class="unalm-e" src="/images/unalm/unalm-escudo.png" alt="" width="40" height="45" />
+      <span class="nombre"><img src="/logo.jpg" alt="" width="44" height="44" /><span><b>Círculo de Investigación en Bionegocios</b><small>CBN</small></span></span>
+    </a>
+    <button class="abrir" type="button" aria-expanded="false" aria-controls="menu-principal"><Icono n="menu" size={24} /><span class="sr">Abrir menú</span></button>
+    <nav id="menu-principal" aria-label="Secciones">
+      <ul>{links.map(([h, l]) => <li><a href={h}>{l}</a></li>)}</ul>
+      <a class="btn cta" href={cta.href}>{cta.texto}</a>
+    </nav>
+  </div>
+</header>
+<script>
+  const b = document.querySelector<HTMLButtonElement>('.cab .abrir');
+  const nav = document.getElementById('menu-principal');
+  b?.addEventListener('click', () => {
+    const abierto = b.getAttribute('aria-expanded') === 'true';
+    b.setAttribute('aria-expanded', String(!abierto));
+    nav?.classList.toggle('abierto', !abierto);
+  });
+  nav?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { b?.setAttribute('aria-expanded', 'false'); nav.classList.remove('abierto'); }));
+  // Marca la sección visible en el menú
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('#menu-principal ul a')];
+  const secs = links.map(a => document.querySelector<HTMLElement>(a.getAttribute('href')!)).filter(Boolean) as HTMLElement[];
+  const marcar = () => {
+    let id = '';
+    for (const s of secs) if (s.getBoundingClientRect().top <= 140) id = s.id;
+    links.forEach(l => l.getAttribute('href') === '#' + id ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'));
+  };
+  addEventListener('scroll', marcar, { passive: true }); marcar();
+</script>
+<style>
+.utilidad{background:var(--oliva);color:var(--menta);font-size:13.5px}
+.fila-u{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:40px}
+.iconos{display:flex;gap:6px}
+.iconos a{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(239,241,231,.12);color:var(--hueso);transition:background .2s var(--ease)}
+.iconos a:hover{background:var(--hoja);color:var(--oliva)}
+.cab{position:sticky;top:0;z-index:40;background:var(--papel);box-shadow:0 1px 0 var(--linea),0 8px 24px -18px rgba(48,65,16,.4)}
+.fila-c{display:flex;align-items:center;gap:20px;min-height:80px}
+.marca{display:flex;align-items:center;gap:16px;text-decoration:none;flex:none}
+.unalm-h{height:48px;width:auto}
+.unalm-e{display:none;height:45px;width:auto}
+.nombre{display:flex;align-items:center;gap:10px;padding-left:16px;border-left:2px solid var(--linea)}
+.nombre img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none}
+.nombre>span{display:grid;line-height:1.1}
+.nombre b{font:700 16.5px/1.1 var(--titulo);max-width:13em}
+.nombre small{margin-top:4px;font:600 12.5px/1 var(--texto);letter-spacing:.08em;color:var(--texto2)}
+nav{margin-left:auto;display:flex;align-items:center;gap:14px}
+nav ul{list-style:none;margin:0;padding:0;display:flex;gap:2px}
+nav ul a{display:block;position:relative;padding:10px 12px;font:600 15.5px/1 var(--texto);text-decoration:none;border-radius:8px}
+nav ul a::after{content:"";position:absolute;left:12px;right:12px;bottom:3px;height:3px;border-radius:2px;background:var(--hoja);transform:scaleX(0);transition:transform .3s var(--ease)}
+nav ul a:hover::after,nav ul a[aria-current]::after{transform:scaleX(1)}
+.cta{padding:10px 18px 8px;font-size:16px}
+.abrir{display:none;margin-left:auto;padding:8px;border:0;border-radius:10px;background:var(--menta);color:var(--oliva);cursor:pointer}
+@media (max-width:1020px){
+  .abrir{display:grid}
+  nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;padding:12px clamp(18px,4vw,32px) 20px;background:var(--papel);box-shadow:0 18px 30px -20px rgba(48,65,16,.5)}
+  nav.abierto{display:flex}
+  nav ul{flex-direction:column}
+  nav ul a{padding:14px 4px;border-bottom:1px solid var(--linea)}
+  nav ul a::after{display:none}
+  .cta{justify-content:center;margin-top:8px}
+}
+@media (max-width:1180px) and (min-width:1021px){.nombre img{display:none}}
+@media (max-width:640px){.unalm-h{display:none}.unalm-e{display:block}.marca{flex:1 1 auto;min-width:0;gap:12px}.nombre{padding-left:12px}.nombre img{display:none}.abrir{flex:none}.fila-u span{font-size:12px}.nombre b{font-size:15px}.fila-c{min-height:68px}.utilidad .iconos a{width:28px;height:28px}}
+@media (max-width:400px){.fila-u span{display:none}.fila-u{justify-content:flex-end}}
+</style>

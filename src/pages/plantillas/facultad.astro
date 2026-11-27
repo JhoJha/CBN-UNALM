@@ -1,0 +1,87 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cabecera from '../../components/inst/Cabecera.astro';
+import Carrusel from '../../components/inst/Carrusel.astro';
+import Foto from '../../components/inst/Foto.astro';
+import Icono from '../../components/inst/Icono.astro';
+import Equipo from '../../components/inst/Equipo.astro';
+import Proyectos from '../../components/inst/Proyectos.astro';
+import Logros from '../../components/inst/Logros.astro';
+import Agenda from '../../components/inst/Agenda.astro';
+import Destacados from '../../components/inst/Destacados.astro';
+import Contacto from '../../components/inst/Contacto.astro';
+import Pie from '../../components/inst/Pie.astro';
+import { cargarDatos } from '../../lib/datos';
+import '../../styles/inst.css';
+
+const { sitio, proyectos, eventos, logros, areas } = await cargarDatos();
+const links = [['#nosotros', 'Nosotros'], ['#equipo', 'Equipo'], ['#proyectos', 'Proyectos'], ['#logros', 'Logros'], ['#agenda', 'Agenda'], ['#conecta-rural', 'Conecta Rural']];
+const evento = eventos.find(e => e.destacado);
+const slides = [
+  { etiqueta: 'UNALM', titulo: sitio.titulo.split(' · ')[0], texto: sitio.bajada, foto: sitio.fotoHero, href: '#nosotros', cta: 'Conócenos' },
+  evento && { etiqueta: evento.fechaTexto, titulo: evento.titulo, texto: evento.lugar, foto: evento.imagen, href: '#agenda', cta: 'Ver agenda' },
+  { etiqueta: 'Próximamente', titulo: 'Revista CBN N.º 1', texto: 'Nuestro primer número está en camino.', href: '#revista', cta: 'Más información' },
+  sitio.convocatoriaAbierta && { etiqueta: 'Convocatoria abierta', titulo: 'Únete al círculo', texto: sitio.convocatoriaTexto, href: '#unete', cta: 'Postular' },
+].filter(Boolean);
+---
+<Base title="Plantilla A · Facultad · CBN UNALM" noindex>
+  <Cabecera sitio={sitio} links={links} cta={{ href: '#unete', texto: 'Únete' }} />
+  <main id="contenido">
+    <div class="wrap portada" id="inicio"><Carrusel slides={slides} /></div>
+
+    <section id="nosotros" class="bloque">
+      <div class="wrap bienvenida">
+        <Foto src={sitio.fotoNosotros} alt="Integrantes del CBN" clase="foto-bien" texto="Foto o video del semillero por cargar" />
+        <div>
+          <h2 class="titulo-sec">¡Bienvenidos al Círculo de Investigación en Bionegocios!</h2>
+          <p class="lead">{sitio.nosotrosTexto}</p>
+          {(sitio.mision || sitio.vision) && (
+            <dl class="mv">
+              {sitio.mision && <div><dt>Misión</dt><dd>{sitio.mision}</dd></div>}
+              {sitio.vision && <div><dt>Visión</dt><dd>{sitio.vision}</dd></div>}
+            </dl>
+          )}
+          {sitio.ejes?.length > 0 && <ul class="ejes">{sitio.ejes.map(e => <li><b>{e.titulo}.</b> {e.texto}</li>)}</ul>}
+        </div>
+      </div>
+    </section>
+
+    {sitio.cifrasAprobadas && sitio.cifras?.length > 0 && (
+      <section class="cifras"><div class="wrap fila"><h2>CBN en números</h2><ul>{sitio.cifras.map(c => <li><b>{c.numero}</b><span>{c.texto}</span></li>)}</ul></div></section>
+    )}
+
+    <Equipo sitio={sitio} areas={areas} />
+    <Proyectos items={proyectos} variante="galeria" intro="Emprendimientos e investigaciones que el semillero acompaña." />
+    <section id="agenda" class="bloque banda">
+      <div class="wrap">
+        <h2 class="titulo-sec">Agenda CBN</h2>
+        <Agenda eventos={eventos} />
+      </div>
+    </section>
+    <Logros items={logros} variante="lista" />
+    <Destacados sitio={sitio} />
+    <Contacto sitio={sitio} />
+  </main>
+  <Pie sitio={sitio} links={links} />
+</Base>
+<style>
+.portada{padding-top:28px}
+.bienvenida{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center}
+@media (max-width:860px){.bienvenida{grid-template-columns:1fr}}
+.bienvenida :global(.foto-bien){aspect-ratio:4/3;width:100%;object-fit:cover;border-radius:var(--r);box-shadow:var(--sombra)}
+.lead{margin:0 0 20px;font-size:18px;color:var(--texto2);max-width:60ch}
+.mv{margin:0 0 20px;display:grid;gap:12px}
+.mv dt{font:700 17px/1 var(--titulo)}.mv dd{margin:4px 0 0;color:var(--texto2)}
+.ejes{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ejes li{position:relative;padding-left:26px;font-size:16px;color:var(--texto2)}
+.ejes li::before{content:"";position:absolute;left:0;top:.45em;width:12px;height:12px;border-radius:50%;background:var(--hoja);box-shadow:0 0 0 3px var(--menta)}
+.ejes b{color:var(--oliva);font-weight:700}
+.cifras{background:var(--musgo);color:var(--oliva)}
+.cifras .fila{display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center;padding-block:44px}
+.cifras h2{margin:0;font:700 34px/1 var(--titulo);max-width:7em}
+.cifras ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:16px}
+.cifras li{display:grid;justify-items:center;text-align:center;gap:6px}
+.cifras b{display:grid;place-items:center;width:86px;height:86px;border-radius:50%;background:var(--hoja);font:700 30px/1 var(--titulo)}
+.cifras span{font-size:14.5px;font-weight:600}
+@media (max-width:760px){.cifras .fila{grid-template-columns:1fr}}
+</style>

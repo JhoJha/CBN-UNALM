@@ -3,7 +3,7 @@ import { glob } from 'astro/loaders';
 
 const emprendimientos = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/emprendimientos' }),
-  schema: z.object({ nombre: z.string(), categoria: z.string(), descripcion: z.string().optional(), imagen: z.string().nullable().optional(), instagram: z.string().nullable().optional(), visible: z.boolean().default(true) }),
+  schema: z.object({ nombre: z.string(), categoria: z.string(), descripcion: z.string().optional(), imagen: z.string().nullable().optional(), instagram: z.string().nullable().optional(), origen: z.string().nullable().optional(), etapa: z.string().nullable().optional(), visible: z.boolean().default(true) }),
 });
 const eventos = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/eventos' }),

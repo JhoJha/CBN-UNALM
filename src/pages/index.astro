@@ -1,36 +1,39 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import Header from '../components/Header.astro';
-import Hero from '../components/Hero.astro';
-import Nosotros from '../components/Nosotros.astro';
-import Emprendimientos from '../components/Emprendimientos.astro';
-import Eventos from '../components/Eventos.astro';
-import Logros from '../components/Logros.astro';
-import Areas from '../components/Areas.astro';
-import Unete from '../components/Unete.astro';
-import Footer from '../components/Footer.astro';
-import sitio from '../data/sitio.json';
-
-const hoy = new Date().toISOString().slice(0, 10);
-const emprendimientos = (await getCollection('emprendimientos')).map(e => e.data).filter(e => e.visible).sort((a, b) => a.nombre.localeCompare(b.nombre));
-// Oculta eventos cuya fecha ya pasó (los que no tienen fecha siempre se muestran)
-const eventos = (await getCollection('eventos')).map(e => e.data)
-  .filter(e => !e.fecha || e.fecha >= hoy)
-  .sort((a, b) => Number(b.destacado) - Number(a.destacado) || (a.fecha ?? '9999').localeCompare(b.fecha ?? '9999'));
-const logros = (await getCollection('logros')).map(e => e.data).sort((a, b) => a.orden - b.orden);
-const areas = (await getCollection('areas')).map(e => e.data).sort((a, b) => a.orden - b.orden);
+import '../styles/inst.css';
+// Página temporal para elegir la plantilla con la profesora y el equipo.
+const plantillas = [
+  { href: '/plantillas/facultad', letra: 'A', nombre: 'Facultad', texto: 'Como la web de la FEP: carrusel de fotos, bienvenida, equipo, proyectos y agenda con fechas.', rec: true },
+  { href: '/plantillas/instituto', letra: 'B', nombre: 'Instituto', texto: 'Como el INDDA: franja verde con título centrado y un catálogo de proyectos con filtros.' },
+  { href: '/plantillas/portal', letra: 'C', nombre: 'Portal', texto: 'Como la portada de la UNALM: avisos, accesos rápidos, noticias y agenda.' },
+  { href: '/plantillas/caja', letra: 'D', nombre: 'Caja (disruptiva)', texto: 'Concepto propio: cada proyecto como un lote rastreable, de la investigación al mercado.' },
+];
 ---
-<Base>
-  <Header />
-  <main>
-    <Hero sitio={sitio} eventos={eventos.slice(0, 5)} />
-    <Nosotros sitio={sitio} />
-    <Emprendimientos items={emprendimientos} />
-    <Eventos items={eventos} />
-    <Logros items={logros} cifras={sitio.cifras} />
-    <Areas items={areas} />
-    <Unete sitio={sitio} />
+<Base title="Elige la plantilla · Web CBN UNALM" noindex>
+  <main class="wrap selector">
+    <img src="/logo.jpg" alt="CBN UNALM" width="72" height="72" />
+    <h1>Web del CBN: elige la plantilla</h1>
+    <p class="intro">Las cuatro usan el mismo contenido y el manual de marca CBN 2026-II. Fotos y textos aún están por cargar.</p>
+    <ul>
+      {plantillas.map(p => (
+        <li><a class="tarjeta" href={p.href}>
+          <span class="letra">{p.letra}</span>
+          <span class="txt"><b>{p.nombre}{p.rec && <em>Recomendada</em>}</b><span>{p.texto}</span></span>
+        </a></li>
+      ))}
+    </ul>
   </main>
-  <Footer sitio={sitio} />
 </Base>
+<style>
+.selector{max-width:880px;padding-block:56px 80px}
+.selector img{border-radius:50%;margin-bottom:20px}
+h1{margin:0 0 12px;font:700 clamp(30px,4vw,44px)/1.05 var(--titulo)}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.tarjeta{display:flex;gap:20px;align-items:center;padding:20px 24px;text-decoration:none;transition:transform .25s var(--ease),background .25s var(--ease)}
+.tarjeta:hover{transform:translateY(-2px);background:#fff}
+.letra{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:14px;background:var(--oliva);color:var(--hoja);font:700 28px/1 var(--titulo)}
+.txt{display:grid;gap:4px}
+.txt b{font:700 21px/1.1 var(--titulo);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.txt em{font:700 13px/1 var(--boton);font-style:normal;padding:5px 10px 3px;border-radius:99px;background:var(--hoja)}
+.txt>span{color:var(--texto2);font-size:15.5px}
+</style>

@@ -1,0 +1,46 @@
+---
+import Flecha from './Flecha.astro';
+const { sitio } = Astro.props;
+const redes = [['Instagram', sitio.instagram], ['Facebook', sitio.facebook], ['TikTok', sitio.tiktok], ['LinkedIn', sitio.linkedin]].filter(r => r[1]);
+---
+<section id="contacto" class="contacto">
+  <div class="wrap seccion rejilla">
+    <div class="principal">
+      <h2>Trabajemos juntos</h2>
+      <p>Si eres docente, empresa, institución o comunidad y quieres investigar o emprender con nosotros, escríbenos.</p>
+      {sitio.correo && <a class="correo" href={'mailto:' + sitio.correo}>{sitio.correo}</a>}
+      {redes.length > 0 && <ul class="redes">{redes.map(([l, h]) => <li><a href={h} target="_blank" rel="noopener">{l} <Flecha dir="diagonal" /></a></li>)}</ul>}
+    </div>
+    <aside class="etiqueta convocatoria" id="unete">
+      <div class="campo"><dt>Para</dt><dd>Estudiantes de la UNALM</dd></div>
+      <div class="cuerpo">
+        <h3>{sitio.convocatoriaAbierta ? 'Convocatoria abierta' : 'Convocatoria cerrada'}</h3>
+        <p>{sitio.convocatoriaAbierta ? sitio.convocatoriaTexto : 'Síguenos en Instagram para enterarte de la próxima.'}</p>
+        {sitio.convocatoriaAbierta && sitio.convocatoriaLink
+          ? <a class="boton" href={sitio.convocatoriaLink} target="_blank" rel="noopener">Postular ahora <Flecha dir="diagonal" /></a>
+          : sitio.instagram && <a class="boton linea" href={sitio.instagram}>Seguir a @cbn_unalm</a>}
+      </div>
+    </aside>
+  </div>
+</section>
+<style>
+.contacto{background:var(--oliva);color:var(--hueso)}
+.rejilla{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(36px,6vw,88px);align-items:end}
+@media (max-width:860px){.rejilla{grid-template-columns:1fr}}
+.principal{display:grid;gap:22px}
+h2{margin:0;font:900 clamp(44px,7vw,96px)/.86 var(--titulo);text-transform:uppercase;letter-spacing:-.025em;text-wrap:balance}
+.principal p{margin:0;max-width:52ch;font-size:18px;color:var(--menta)}
+.correo{justify-self:start;font:800 clamp(20px,2.6vw,34px)/1.1 var(--titulo);color:var(--hoja);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.18em;overflow-wrap:anywhere}
+.correo:hover{color:var(--hueso);text-decoration-color:var(--hoja)}
+.redes{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;border-top:1.5px solid rgba(208,227,184,.5)}
+.redes li{border-right:1.5px solid rgba(208,227,184,.5)}
+.redes li+li a{padding-left:18px}
+.redes a{display:inline-flex;align-items:center;gap:6px;padding:14px 18px 12px 0;margin-right:18px;color:var(--hueso);text-decoration:none;font:700 17px/1 var(--boton)}
+.redes a:hover{color:var(--hoja)}
+.redes svg{width:15px;height:15px}
+.convocatoria{border-color:var(--hoja);background:var(--hueso);color:var(--oliva)}
+.convocatoria .campo{border-top:0;border-bottom:1.5px solid var(--regla)}
+.cuerpo{padding:22px clamp(18px,2.5vw,28px) 26px;display:grid;gap:12px;justify-items:start}
+.cuerpo h3{margin:0;font:900 30px/1 var(--titulo);text-transform:uppercase}
+.cuerpo p{margin:0;font-size:16px;color:var(--tinta-suave)}
+</style>

@@ -1,0 +1,56 @@
+---
+import Foto from './Foto.astro';
+// variante: 'lista' o 'noticias' (tarjetas con foto, las 3 primeras visibles)
+const { items = [], variante = 'lista', titulo = 'Logros y reconocimientos' } = Astro.props;
+const primeros = variante === 'noticias' ? items.slice(0, 3) : items;
+const resto = variante === 'noticias' ? items.slice(3) : [];
+---
+<section id="logros" class="bloque">
+  <div class="wrap">
+    <h2 class="titulo-sec">{titulo}</h2>
+    {variante === 'noticias' ? (
+      <>
+        <ul class="noticias">
+          {primeros.map(l => (
+            <li class="tarjeta">
+              <Foto src={l.imagen} alt="" clase="img" />
+              <div><span class="etq hoja">{l.categoria}{l.anio ? ` · ${l.anio}` : ''}</span><h3>{l.titulo}</h3>{l.evento && <p>{l.evento}</p>}</div>
+            </li>
+          ))}
+        </ul>
+        {resto.length > 0 && (
+          <details class="mas">
+            <summary class="btn borde">Ver todos los logros</summary>
+            <ul class="lista">{resto.map(l => <li><span class="anio">{l.anio}</span><div><b>{l.titulo}</b>{l.evento && <small>{l.evento}</small>}</div></li>)}</ul>
+          </details>
+        )}
+      </>
+    ) : (
+      <ul class="lista">
+        {items.map(l => (
+          <li class="tarjeta"><span class="anio">{l.anio}</span><div><span class="cat">{l.categoria}</span><b>{l.titulo}</b>{l.evento && <small>{l.evento}</small>}{l.descripcion && <p>{l.descripcion}</p>}</div></li>
+        ))}
+      </ul>
+    )}
+  </div>
+</section>
+<style>
+.noticias{list-style:none;margin:0 0 24px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px}
+.noticias :global(.img){aspect-ratio:16/9;width:100%;object-fit:cover}
+.noticias div{padding:18px 20px 22px;display:grid;gap:8px;justify-items:start}
+.noticias h3{margin:0;font:700 19px/1.2 var(--titulo)}
+.noticias p{margin:0;font-size:14.5px;color:var(--texto2)}
+.mas summary{list-style:none;cursor:pointer;width:fit-content}
+.mas summary::-webkit-details-marker{display:none}
+.mas[open] summary{margin-bottom:20px}
+.lista{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.lista li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:18px;align-items:start;padding:18px 22px}
+.mas .lista li{padding:14px 0;border-bottom:1px solid var(--linea)}
+.anio{display:grid;place-items:center;height:52px;border-radius:12px;background:var(--menta);font:700 20px/1 var(--titulo);font-variant-numeric:tabular-nums}
+.lista div{display:grid;gap:4px}
+.cat{font:700 13px/1.2 var(--boton);color:var(--texto2)}
+.lista b{font:700 clamp(17px,1.6vw,20px)/1.2 var(--titulo)}
+.lista small{font-size:14.5px;color:var(--texto2)}
+.lista p{margin:2px 0 0;font-size:15px;color:var(--texto2);max-width:70ch}
+@media (max-width:520px){.lista li{grid-template-columns:1fr;gap:10px}.anio{width:72px;height:40px;font-size:17px}}
+</style>

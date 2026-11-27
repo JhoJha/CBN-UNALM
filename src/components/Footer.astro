@@ -1,17 +1,26 @@
 ---
 const { sitio } = Astro.props;
-const redes = [['Instagram', sitio.instagram], ['Facebook', sitio.facebook], ['TikTok', sitio.tiktok], ['LinkedIn', sitio.linkedin], ['Correo', 'mailto:' + sitio.correo]].filter(r => r[1]);
 ---
-<footer><div class="wrap">
-  <div class="big">Bionegocios<span>.</span></div>
-  {sitio.lema && <p class="lema">{sitio.lema}</p>}
-  <div class="row"><span>Círculo de Investigación en Bionegocios · Universidad Nacional Agraria La Molina, Lima</span><nav>{redes.map(([l, h]) => <a href={h}>{l}</a>)}</nav></div>
-</div></footer>
+<footer>
+  <div class="flauta" aria-hidden="true"></div>
+  <div class="wrap fila">
+    <p class="lema">{sitio.lema}</p>
+    <p class="pie"><img src="/images/unalm/unalm-escudo.png" alt="Escudo de la UNALM" width="40" height="45" /><span>CBN UNALM · Universidad Nacional Agraria La Molina, Lima</span></p>
+    <a class="arriba" href="#inicio">
+      <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M12 33V9M5 15l7-7 7 7M28 33V9M21 15l7-7 7 7" /></svg>
+      Este lado arriba
+    </a>
+  </div>
+</footer>
 <style>
-footer{background:var(--ink);color:rgba(251,252,248,.8)}footer .wrap{padding-block:56px 36px;display:flex;flex-direction:column;gap:40px}
-.big{font:800 clamp(40px,9vw,140px)/.9 var(--display);letter-spacing:-.045em;color:var(--bg)}.big span{color:var(--lime)}
-.lema{margin:0;font-size:18px;max-width:560px;color:var(--lime)}
-.row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:14px;border-top:1px solid rgba(251,252,248,.15);padding-top:24px}
-nav{display:flex;gap:20px;flex-wrap:wrap}nav a{color:var(--lime)}
-@media (max-width:640px){footer .wrap{padding-block:40px 28px;gap:28px}.row{flex-direction:column}}
+footer{background:var(--hueso);border-top:var(--pliegue) solid var(--oliva)}
+.flauta{height:14px;background:radial-gradient(circle at 50% 100%,transparent 6px,var(--oliva) 6.5px,var(--oliva) 8px,transparent 8.5px) 0 0/16px 14px repeat-x,linear-gradient(var(--menta),var(--menta));border-bottom:1.5px solid var(--oliva)}
+.fila{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:20px 40px;align-items:center;padding-block:32px 36px}
+.lema{margin:0;font:800 clamp(18px,1.8vw,22px)/1.2 var(--titulo);text-transform:uppercase;max-width:40ch}
+.pie{margin:0;display:flex;align-items:center;gap:12px;font-size:14.5px;color:var(--tinta-suave)}
+.pie img{flex:none;width:auto;height:45px}
+.arriba{display:inline-flex;align-items:center;gap:10px;padding:10px 14px 8px;border:2px solid var(--oliva);font:700 15px/1 var(--boton);text-decoration:none}
+.arriba svg{width:28px;height:28px}
+.arriba:hover{background:var(--hoja)}
+@media (max-width:760px){.fila{grid-template-columns:1fr}.arriba{justify-self:start}}
 </style>

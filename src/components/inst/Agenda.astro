@@ -1,0 +1,36 @@
+---
+import Icono from './Icono.astro';
+import { diaMes } from '../../lib/datos';
+const { eventos = [] } = Astro.props;
+---
+<ul class="agenda">
+  {eventos.map(e => {
+    const f = diaMes(e.fecha);
+    return (
+      <li class={'tarjeta' + (e.destacado ? ' dest' : '')}>
+        <div class="fecha">{f ? <><b>{f.dia}</b><span>{f.mes}</span></> : <span class="txt">{e.fechaTexto}</span>}</div>
+        <div class="info">
+          <h3>{e.titulo}</h3>
+          {f && e.fechaTexto && <p class="meta"><Icono n="reloj" size={15} />{e.fechaTexto}</p>}
+          {e.lugar && <p class="meta"><Icono n="lugar" size={15} />{e.lugar}</p>}
+          {e.descripcion && <p class="desc">{e.descripcion}</p>}
+        </div>
+      </li>
+    );
+  })}
+</ul>
+<style>
+.agenda{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:20px}
+.agenda li{display:grid;grid-template-rows:auto 1fr}
+.fecha{display:grid;justify-items:center;align-content:center;gap:2px;padding:20px 16px 16px;background:var(--menta);text-align:center;min-height:118px}
+.dest .fecha{background:var(--oliva);color:var(--hueso)}
+.fecha b{font:700 54px/.9 var(--titulo)}
+.fecha span{font:600 18px/1.1 var(--titulo)}
+.fecha .txt{font-size:20px;max-width:12ch}
+.dest .fecha span{color:var(--hoja)}
+.info{padding:18px 20px 22px;display:grid;gap:6px;align-content:start}
+h3{margin:0 0 4px;font:700 20px/1.15 var(--titulo)}
+.meta{margin:0;display:flex;gap:6px;align-items:flex-start;font-size:14.5px;color:var(--texto2)}
+.meta :global(svg){flex:none;margin-top:3px}
+.desc{margin:6px 0 0;font-size:15px;line-height:1.5;color:var(--texto2)}
+</style>

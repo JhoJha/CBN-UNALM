@@ -1,0 +1,6 @@
+---
+// Flecha dibujada (trazo único, mismo grosor en todo el sitio).
+const { dir = 'derecha', label } = Astro.props;
+const rot = { derecha: 0, abajo: 90, arriba: -90, diagonal: -45 }[dir] ?? 0;
+---
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden={label ? undefined : 'true'} role={label ? 'img' : undefined} aria-label={label} style={`transform:rotate(${rot}deg)`}><path d="M4 12h15M13 5.5 19.5 12 13 18.5" /></svg>

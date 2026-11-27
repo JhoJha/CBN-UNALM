@@ -1,23 +1,34 @@
 ---
 const { sitio } = Astro.props;
+const declaracion = [['Misión', sitio.mision], ['Visión', sitio.vision]].filter(([, t]) => t);
 ---
-<section id="nosotros" class="wrap section">
-  <div class="top"><div><span class="kicker">Nosotros</span><h2 class="h2">{sitio.nosotrosTitulo}</h2></div><p>{sitio.nosotrosTexto}</p></div>
-  <div class="ejes">{sitio.ejes.map((e, i) => <div><span>{String(i+1).padStart(2,'0')}</span><h3>{e.titulo}</h3><p>{e.texto}</p></div>)}</div>
-  {sitio.equipo?.length > 0 && <div class="equipo"><span>Directiva y asesoría</span>{sitio.equipo.map(p => <p><b>{p.nombre}</b> · {p.cargo}</p>)}</div>}
+<section id="nosotros" class="wrap seccion">
+  <div class="cabeza">
+    <h2 class="h2">{sitio.nosotrosTitulo}</h2>
+    <p class="bajada">{sitio.nosotrosTexto}</p>
+  </div>
+  {declaracion.length > 0 && (
+    <div class="declaracion">{declaracion.map(([t, x]) => <div><h3>{t}</h3><p>{x}</p></div>)}</div>
+  )}
+  {sitio.ejes?.length > 0 && (
+    <div class="manifiesto">
+      <p class="titulo-tabla">Qué hacemos</p>
+      <ul>{sitio.ejes.map(e => <li><h3>{e.titulo}</h3><p>{e.texto}</p></li>)}</ul>
+    </div>
+  )}
 </section>
-<div class="ticker" aria-hidden="true"><div class="track">{[0, 1, 2, 3].map(() => <div class="set">{['Investigación','Innovación','Biodiversidad','Emprendimiento','Sostenibilidad'].map(t => <span>{t}<i>✺</i></span>)}</div>)}</div></div>
 <style>
-.top{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:48px;margin-bottom:56px}.top>div{display:flex;flex-direction:column;gap:14px}
-.top>p{margin:0;align-self:end;font-size:18px;line-height:1.6;color:var(--muted)}
-.ejes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1px;background:rgba(19,38,26,.15);border:1px solid rgba(19,38,26,.15);border-radius:22px;overflow:hidden}
-.ejes>div{background:var(--bg);padding:30px 26px 34px;display:flex;flex-direction:column;gap:14px;transition:background .2s}.ejes>div:hover{background:var(--bg2)}
-.ejes span{font:500 12px var(--mono);color:var(--green)}.ejes h3{margin:0;font:700 24px var(--display)}.ejes p{margin:0;font-size:15px;line-height:1.55;color:var(--muted)}
-.ticker{background:var(--green);color:var(--bg);overflow:hidden;white-space:nowrap;font:900 22px var(--display);padding-block:18px}
-.track{display:flex;width:max-content;animation:marquee 30s linear infinite}.ticker:hover .track{animation-play-state:paused}
-.set{display:flex;flex-shrink:0}.ticker span{display:flex;padding-right:40px;gap:40px}.ticker i{font-style:normal;color:var(--lime)}
-@keyframes marquee{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.track{animation:none}}
-@media (max-width:640px){.top{gap:24px;margin-bottom:36px}.top>p{font-size:16px}.ticker{font-size:18px}}
-.equipo{margin-top:40px;display:flex;gap:10px 32px;flex-wrap:wrap;align-items:baseline}.equipo span{font:500 12px var(--mono);text-transform:uppercase;color:var(--green)}.equipo p{margin:0;font-size:15px;color:var(--muted)}.equipo b{color:var(--ink)}
+.declaracion{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:0;border:var(--pliegue) solid var(--oliva);margin-bottom:48px}
+.declaracion>div{padding:28px clamp(20px,3vw,36px)}.declaracion>div+div{border-left:var(--pliegue) solid var(--oliva)}
+.declaracion h3{margin:0 0 10px;font:800 26px/1 var(--titulo);text-transform:uppercase}.declaracion p{margin:0;max-width:60ch}
+@media (max-width:760px){.declaracion>div+div{border-left:0;border-top:var(--pliegue) solid var(--oliva)}}
+.manifiesto{border-top:var(--pliegue) solid var(--oliva)}
+.titulo-tabla{margin:0;padding:12px 0;font:700 13px/1 var(--titulo);letter-spacing:.1em;text-transform:uppercase;border-bottom:1.5px solid var(--regla)}
+.manifiesto ul{list-style:none;margin:0;padding:0}
+.manifiesto li{display:grid;grid-template-columns:minmax(200px,1fr) minmax(0,2fr);gap:12px 40px;align-items:baseline;padding:22px 0;border-bottom:1.5px solid var(--regla);transition:background .3s var(--ease),padding .3s var(--ease)}
+.manifiesto li:hover{background:var(--menta);padding-inline:16px}
+.manifiesto h3{margin:0;font:800 clamp(24px,2.6vw,34px)/1 var(--titulo);text-transform:uppercase;letter-spacing:-.01em}
+.manifiesto p{margin:0;color:var(--tinta-suave);max-width:62ch}
+@media (max-width:640px){.manifiesto li{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.manifiesto li{transition:none}}
 </style>
