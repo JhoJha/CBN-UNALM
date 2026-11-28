@@ -77,6 +77,16 @@ h1,h2{margin:0;font:700 clamp(32px,4.6vw,58px)/1.02 var(--titulo);letter-spacing
 .slide.apilada{grid-template-rows:auto 1fr;align-items:start}
 .slide.apilada .fondo{position:relative;inset:auto;height:clamp(190px,23vw,290px)}
 .slide.apilada .texto{padding-top:clamp(20px,3vw,30px)}
+/* Computadora: proporción de la plantilla de facultades (banda ancha, máx. 500 px de alto) */
+@media (min-width:761px){
+  .slide,.carrusel.medio .slide{min-height:clamp(340px,36vw,500px)}
+  .slide.apilada{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-rows:none;align-items:stretch}
+  .slide.apilada .fondo{grid-column:2;grid-row:1}
+  /* La foto no estira la diapositiva: el alto lo marcan el texto y el mínimo */
+  .slide.apilada .fondo,.slide.dividida .fondo{height:0;min-height:100%}
+  .slide.apilada .texto{grid-column:1;grid-row:1;align-self:center;padding-top:clamp(28px,4vw,48px);padding-bottom:clamp(64px,7vw,80px)}
+  h1,h2{font-size:clamp(30px,3.6vw,50px)}
+}
 /* Celular: carrusel compacto, sin espacio vacío y con los controles fuera del texto */
 @media (max-width:760px){
   .carrusel{border-radius:18px}

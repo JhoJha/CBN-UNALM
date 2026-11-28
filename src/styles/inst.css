@@ -29,7 +29,7 @@ a:hover{text-decoration-color:var(--hoja);text-decoration-thickness:3px}
 :focus-visible{outline:3px solid var(--musgo);outline-offset:3px;border-radius:6px}
 html{scrollbar-color:var(--oliva) var(--menta)}
 
-.wrap{max-width:1200px;margin:0 auto;padding-inline:clamp(18px,4vw,32px)}
+.wrap{max-width:1360px;margin:0 auto;padding-inline:clamp(18px,4vw,32px)}
 .bloque{padding-block:clamp(56px,7vw,96px)}
 .banda{background:var(--papel)}
 .banda-menta{background:var(--menta)}
