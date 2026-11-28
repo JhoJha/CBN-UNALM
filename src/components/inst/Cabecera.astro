@@ -19,7 +19,7 @@ const redes = redesDe(sitio);
     <a href="#inicio" class="marca" aria-label="Universidad Nacional Agraria La Molina · Semillero de Investigación en Bionegocios, inicio">
       <img class="unalm-h" src="/images/unalm/unalm-logo-horizontal.png" alt="" width="154" height="48" />
       <img class="unalm-e" src="/images/unalm/unalm-escudo.png" alt="" width="40" height="45" />
-      <span class="nombre"><img src="/logo.jpg" alt="" width="44" height="44" /><span><b>Semillero de Investigación en Bionegocios</b><small>CBN</small></span></span>
+      <span class="nombre"><img src="/logo.jpg" alt="" width="44" height="44" /><span><b>Semillero de Investigación en Bionegocios</b><small>Innovación y sostenibilidad en el mundo de los bionegocios</small></span></span>
     </a>
     <button class="abrir" type="button" aria-expanded="false" aria-controls="menu-principal"><Icono n="menu" size={24} /><span class="sr">Abrir menú</span></button>
     <nav id="menu-principal" aria-label="Secciones">
@@ -62,7 +62,7 @@ const redes = redesDe(sitio);
 .nombre img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none}
 .nombre>span{display:grid;line-height:1.1}
 .nombre b{font:700 16.5px/1.1 var(--titulo);max-width:13em}
-.nombre small{margin-top:4px;font:600 12.5px/1 var(--texto);letter-spacing:.08em;color:var(--texto2)}
+.nombre small{margin-top:4px;max-width:21em;font:500 12.5px/1.3 var(--texto);color:var(--texto2)}
 nav{margin-left:auto;display:flex;align-items:center;gap:14px}
 nav ul{list-style:none;margin:0;padding:0;display:flex;gap:2px}
 nav ul a{display:block;position:relative;padding:10px 12px;font:600 15.5px/1 var(--texto);text-decoration:none;border-radius:8px}
@@ -80,6 +80,6 @@ nav ul a:hover::after,nav ul a[aria-current]::after{transform:scaleX(1)}
   .cta{justify-content:center;margin-top:8px}
 }
 @media (max-width:1180px) and (min-width:1021px){.nombre img{display:none}}
-@media (max-width:640px){.unalm-h{display:none}.unalm-e{display:block}.marca{flex:1 1 auto;min-width:0;gap:12px}.nombre{padding-left:12px}.nombre img{display:none}.abrir{flex:none}.fila-u span{font-size:12px}.nombre b{font-size:15px}.fila-c{min-height:68px}.utilidad .iconos a{width:28px;height:28px}}
+@media (max-width:640px){.unalm-h{display:none}.unalm-e{display:block}.marca{flex:1 1 auto;min-width:0;gap:12px}.nombre{padding-left:12px}.nombre img{display:none}.abrir{flex:none}.fila-u span{font-size:12px}.nombre b{font-size:15px}.fila-c{min-height:68px;padding-block:10px}.nombre small{font-size:12px}.utilidad .iconos a{width:28px;height:28px}}
 @media (max-width:520px){.fila-u span{display:none}.fila-u{justify-content:flex-end}}
 </style>
