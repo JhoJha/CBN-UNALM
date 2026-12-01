@@ -4,7 +4,7 @@
   "integrantes": [
     {
       "nombre": "Joab Basualdo",
-      "carrera": "Ingeniería Forestal",
+      "carrera": "Ingeniería Ambiental",
       "area": null,
       "foto": "/images/equipo/joab-basualdo.jpg"
     },
@@ -61,6 +61,72 @@
       "carrera": "Ingeniería en Gestión Empresarial",
       "area": null,
       "foto": "/images/equipo/xiomara-moreno.jpg"
+    },
+    {
+      "nombre": "Stephany Vilchez",
+      "carrera": "Ingeniería en Gestión Empresarial",
+      "area": null,
+      "foto": "/images/equipo/stephany-vilchez.jpg"
+    },
+    {
+      "nombre": "D'angelo Rivera",
+      "carrera": "Ingeniería en Gestión Empresarial",
+      "area": null,
+      "foto": "/images/equipo/dangelo-rivera.jpg"
+    },
+    {
+      "nombre": "Álvaro Noel Mogollón",
+      "carrera": "Ingeniería en Gestión Empresarial",
+      "area": null,
+      "foto": "/images/equipo/alvaro-noel-mogollon.jpg"
+    },
+    {
+      "nombre": "Arieli Morales",
+      "carrera": "Biología",
+      "area": null,
+      "foto": "/images/equipo/arieli-morales.jpg"
+    },
+    {
+      "nombre": "María José Flores",
+      "carrera": "Ingeniería Forestal",
+      "area": null,
+      "foto": "/images/equipo/maria-jose-flores.jpg"
+    },
+    {
+      "nombre": "Mariano Rodríguez",
+      "carrera": "Meteorología y Gestión de Riesgos Climáticos",
+      "area": null,
+      "foto": "/images/equipo/mariano-rodriguez.jpg"
+    },
+    {
+      "nombre": "Yasmin Candela Flores",
+      "carrera": "Agronomía",
+      "area": null,
+      "foto": "/images/equipo/yasmin-candela-flores.jpg"
+    },
+    {
+      "nombre": "María Elena Díaz",
+      "carrera": "Ingeniería en Gestión Empresarial",
+      "area": null,
+      "foto": "/images/equipo/maria-elena-diaz.jpg"
+    },
+    {
+      "nombre": "Renato León",
+      "carrera": "Biología",
+      "area": null,
+      "foto": "/images/equipo/renato-leon.jpg"
+    },
+    {
+      "nombre": "Ruth Pinedo",
+      "carrera": "Biología",
+      "area": null,
+      "foto": "/images/equipo/ruth-pinedo.jpg"
+    },
+    {
+      "nombre": "Carmen Sosa",
+      "carrera": "Ingeniería en Gestión Empresarial",
+      "area": null,
+      "foto": "/images/equipo/carmen-sosa.jpg"
     }
   ]
 }
