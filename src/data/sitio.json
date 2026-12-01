@@ -146,12 +146,14 @@
       "nombre": "Fungi Innova",
       "descripcion": "Biotecnología de hongos",
       "logo": "/images/aliados/fungi-innova.png",
+      "redes": { "web": "https://fungiinnova.com/", "facebook": "https://www.facebook.com/fungiinnova" },
       "enlace": null
     },
     {
       "nombre": "Ornamentales UNALM",
       "descripcion": null,
       "logo": "/images/aliados/ornamentales-unalm.png",
+      "redes": { "instagram": "https://www.instagram.com/ornamentales_unalm/", "facebook": "https://www.facebook.com/profile.php?id=100063713676368" },
       "enlace": null
     }
   ]
