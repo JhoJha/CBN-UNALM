@@ -3,8 +3,9 @@
 const NOMBRE = 'CBN UNALM · Semillero de Investigación en Bionegocios';
 const DESCRIPCION = 'Semillero de estudiantes de la Universidad Nacional Agraria La Molina: investigación, innovación y emprendimiento sostenible en bionegocios.';
 const { title = NOMBRE, description = DESCRIPCION, noindex = false } = Astro.props;
+import { ruta } from '../lib/ruta';
 const url = new URL(Astro.url.pathname, Astro.site);
-const imagen = new URL('/og-cbn.jpg', Astro.site);
+const imagen = new URL(ruta('/og-cbn.jpg'), Astro.site);
 ---
 <!doctype html>
 <html lang="es">
@@ -28,9 +29,23 @@ const imagen = new URL('/og-cbn.jpg', Astro.site);
   <meta name="twitter:title" content={NOMBRE} />
   <meta name="twitter:description" content={DESCRIPCION} />
   <meta name="twitter:image" content={imagen} />
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href={ruta('/favicon-32.png')} />
+  <link rel="apple-touch-icon" href={ruta('/apple-touch-icon.png')} />
   {noindex && <meta name="robots" content="noindex" />}
 </head>
-<body><slot /></body>
+<body><slot />
+  <script is:inline>
+    // La web es estática: lo que tiene fecha (data-hasta) se oculta solo cuando esa fecha ya pasó.
+    (function () {
+      var hoy = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Lima' });
+      document.querySelectorAll('[data-hasta]:not(.slide)').forEach(function (el) { if (el.dataset.hasta < hoy) el.remove(); });
+      document.querySelectorAll('ul').forEach(function (ul) { if (ul.closest('#agenda') && !ul.children.length) ul.remove(); });
+      var ag = document.getElementById('agenda');
+      if (ag && !ag.querySelector('li, .cont-ev')) {
+        ag.remove();
+        document.querySelectorAll('a[href="#agenda"]').forEach(function (a) { (a.closest('li') || a).remove(); });
+      }
+    })();
+  </script>
+</body>
 </html>

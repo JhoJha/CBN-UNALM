@@ -1,20 +1,20 @@
 ---
-import Base from '../../layouts/Base.astro';
-import Cabecera from '../../components/inst/Cabecera.astro';
-import Carrusel from '../../components/inst/Carrusel.astro';
-import Foto from '../../components/inst/Foto.astro';
-import Icono from '../../components/inst/Icono.astro';
-import Equipo from '../../components/inst/Equipo.astro';
-import Proyectos from '../../components/inst/Proyectos.astro';
-import Logros from '../../components/inst/Logros.astro';
-import Agenda from '../../components/inst/Agenda.astro';
-import Destacados from '../../components/inst/Destacados.astro';
-import Contacto from '../../components/inst/Contacto.astro';
-import Aliados from '../../components/inst/Aliados.astro';
-import Pie from '../../components/inst/Pie.astro';
-import { cargarDatos, enlacesVisibles, fechaCorta } from '../../lib/datos';
-import AvisoOcultas from '../../components/AvisoOcultas.astro';
-import '../../styles/inst.css';
+import Base from '../layouts/Base.astro';
+import Cabecera from '../components/inst/Cabecera.astro';
+import Carrusel from '../components/inst/Carrusel.astro';
+import Foto from '../components/inst/Foto.astro';
+import Icono from '../components/inst/Icono.astro';
+import Equipo from '../components/inst/Equipo.astro';
+import Proyectos from '../components/inst/Proyectos.astro';
+import Logros from '../components/inst/Logros.astro';
+import Agenda from '../components/inst/Agenda.astro';
+import Destacados from '../components/inst/Destacados.astro';
+import Contacto from '../components/inst/Contacto.astro';
+import Aliados from '../components/inst/Aliados.astro';
+import Pie from '../components/inst/Pie.astro';
+import { cargarDatos, enlacesVisibles, fechaCorta } from '../lib/datos';
+import AvisoOcultas from '../components/AvisoOcultas.astro';
+import '../styles/inst.css';
 
 const { sitio, proyectos, eventos, logros, areas, integrantes, ver, ocultas } = await cargarDatos();
 const links = enlacesVisibles([['#nosotros', 'Nosotros', 'nosotros'], ['#equipo', 'Equipo', 'equipo'], ['#proyectos', 'Proyectos', 'proyectos'], ['#logros', 'Logros', 'logros'], ['#agenda', 'Agenda', 'agenda'], ['#conecta-rural', 'Conecta Rural', 'conectaRural']], ver);
@@ -22,12 +22,12 @@ const evento = ver.agenda ? eventos.find(e => e.destacado) : undefined;
 const slides = [
   // Bienvenida solo cuando haya una foto grupal o del campus (sitio.fotoHero)
   sitio.fotoHero && { etiqueta: 'UNALM', titulo: sitio.titulo.split(' · ')[0], texto: sitio.bajada, foto: sitio.fotoHero, href: ver.nosotros ? '#nosotros' : undefined, cta: 'Conócenos' },
-  evento && { etiqueta: fechaCorta(evento), titulo: evento.titulo, texto: evento.lema ?? evento.lugar, foto: evento.fondo, apilada: Boolean(evento.fondo), meta: [evento.fecha && evento.fechaTexto, evento.lugar].filter(Boolean), href: '#agenda', cta: 'Ver agenda' },
+  evento && { hasta: evento.fecha ?? undefined, etiqueta: fechaCorta(evento), titulo: evento.titulo, texto: evento.lema ?? evento.lugar, foto: evento.fondo, apilada: Boolean(evento.fondo), meta: [evento.fecha && evento.fechaTexto, evento.lugar].filter(Boolean), href: '#agenda', cta: 'Ver agenda' },
   ...(sitio.avisos ?? []).map(a => ({ etiqueta: a.etiqueta, titulo: a.titulo, texto: a.texto, foto: a.foto, fotoPosicion: a.fotoPosicion, fotoAjuste: a.fotoAjuste, dividida: a.dividida, href: !a.seccion || ver[a.seccion] ? a.enlace : undefined, cta: a.cta })),
   ver.contacto && sitio.convocatoriaAbierta && { etiqueta: 'Convocatoria abierta', titulo: 'Únete al semillero', texto: sitio.convocatoriaTexto, href: '#unete', cta: 'Postular' },
 ].filter(Boolean);
 ---
-<Base title="Plantilla A · Facultad · CBN UNALM" noindex>
+<Base title="CBN UNALM · Semillero de Investigación en Bionegocios">
   <Cabecera sitio={sitio} links={links} cta={!ver.contacto ? null : sitio.convocatoriaAbierta ? { href: '#unete', texto: 'Únete' } : { href: '#contacto', texto: 'Contáctanos' }} />
   <main id="contenido">
     <div class="wrap portada" id="inicio">{!sitio.fotoHero && <h1 class="sr">{sitio.titulo}</h1>}<Carrusel slides={slides} h1={Boolean(sitio.fotoHero)} /></div>

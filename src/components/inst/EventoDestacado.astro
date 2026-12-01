@@ -1,6 +1,7 @@
 ---
 import Icono from './Icono.astro';
 import { diaMes } from '../../lib/datos';
+import { ruta } from '../../lib/ruta';
 // Franja del próximo evento destacado (por ejemplo, BioTinkuy), con el estilo de la web.
 const { e } = Astro.props;
 const f = diaMes(e.fecha);
@@ -8,8 +9,8 @@ const dias = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', '
 const dia = e.fecha ? dias[new Date(e.fecha + 'T12:00:00').getDay()] : null;
 const iconos = ['micro', 'idea', 'personas'];
 ---
-<div class="cont-ev"><article class="franja-ev">
-  {e.fondo && <div class="banner" aria-hidden="true"><img src={e.fondo} alt="" loading="lazy" /></div>}
+<div class="cont-ev" data-hasta={e.fecha ?? undefined}><article class="franja-ev">
+  {e.fondo && <div class="banner" aria-hidden="true"><img src={ruta(e.fondo)} alt="" loading="lazy" /></div>}
   <div class="izq">
     <span class="etq hoja">Próximo evento</span>
     <h3>{e.titulo}</h3>
@@ -18,7 +19,7 @@ const iconos = ['micro', 'idea', 'personas'];
       <ul class="puntos">{e.puntos.map((p, i) => <li><span class="ico"><Icono n={iconos[i % 3]} size={20} /></span><span><b>{p.titulo}</b><small>{p.texto}</small></span></li>)}</ul>
     )}
     <div class="botones">
-      {e.imagen && <a class="btn claro" href={e.imagen} target="_blank" rel="noopener">Ver afiche <Icono n="externo" /></a>}
+      {e.imagen && <a class="btn claro" href={ruta(e.imagen)} target="_blank" rel="noopener">Ver afiche <Icono n="externo" /></a>}
       {e.mapa && <a class="btn borde-claro" href={e.mapa} target="_blank" rel="noopener"><Icono n="lugar" /> Cómo llegar</a>}
     </div>
   </div>

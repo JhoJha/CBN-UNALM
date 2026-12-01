@@ -12,7 +12,7 @@ const resto = eventos.filter(e => e !== destacado);
   {resto.map(e => {
     const f = diaMes(e.fecha);
     return (
-      <li class={'tarjeta' + (e.destacado ? ' dest' : '')}>
+      <li class={'tarjeta' + (e.destacado ? ' dest' : '')} data-hasta={e.fecha ?? undefined}>
         <div class="fecha">{f ? <><b>{f.dia}</b><span>{f.mes}</span></> : <span class="txt">{e.fechaTexto}</span>}</div>
         <div class="info">
           <h3>{e.titulo}</h3>

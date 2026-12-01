@@ -1,6 +1,7 @@
 ---
 import Foto from './Foto.astro';
 import { iniciales } from '../../lib/datos';
+import { ruta } from '../../lib/ruta';
 const { sitio, areas = [], integrantes, titulo = 'Nuestro equipo' } = Astro.props;
 const grupos = integrantes?.grupos ?? [];
 const directiva = sitio.equipo ?? [];
@@ -31,7 +32,7 @@ const directiva = sitio.equipo ?? [];
             <ul class="integrantes">
               {g.personas.map(p => (
                 <li>
-                  {p.foto ? <img src={p.foto} alt="" loading="lazy" /> : <span class="ini" aria-hidden="true">{iniciales(p.nombre)}</span>}
+                  {p.foto ? <img src={ruta(p.foto)} alt="" loading="lazy" /> : <span class="ini" aria-hidden="true">{iniciales(p.nombre)}</span>}
                   <b>{p.nombre}</b>
                   <small>Estudiante de {p.carrera}</small>
                   {p.cargo && <span class="cargo">{p.cargo}</span>}

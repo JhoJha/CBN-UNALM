@@ -1,5 +1,6 @@
 ---
 import Icono from './Icono.astro';
+import { ruta } from '../../lib/ruta';
 // Organizaciones aliadas (solo con permiso de cada una).
 const { aliados = [] } = Astro.props;
 ---
@@ -13,7 +14,7 @@ const { aliados = [] } = Astro.props;
         return (
           <li>
             <Cont class="tarjeta logo" {...(a.enlace ? { href: a.enlace, target: '_blank', rel: 'noopener' } : {})}>
-              <img src={a.logo} alt={'Logo de ' + a.nombre} loading="lazy" />
+              <img src={ruta(a.logo)} alt={'Logo de ' + a.nombre} loading="lazy" />
               <span class="txt"><b>{a.nombre}</b>{a.descripcion && <small>{a.descripcion}</small>}</span>
               {a.enlace && <Icono n="externo" size={16} />}
             </Cont>

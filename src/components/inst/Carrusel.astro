@@ -1,14 +1,15 @@
 ---
 import Icono from './Icono.astro';
 import Foto from './Foto.astro';
+import { ruta } from '../../lib/ruta';
 // slides: [{ etiqueta, titulo, texto, foto, href, cta }]
 const { slides = [], alto = 'alto', h1 = true } = Astro.props;
 ---
 <section class={'carrusel ' + alto} aria-roledescription="carrusel" aria-label="Avisos destacados">
   <div class="pista">
     {slides.map((s, i) => (
-      <article class={'slide' + (i === 0 ? ' on' : '') + (s.foto ? (s.dividida ? ' dividida' : s.apilada ? ' apilada' : ' con-foto') : '') + (s.fotoAjuste === 'contain' ? ' contener' : '')} aria-hidden={i === 0 ? 'false' : 'true'}>
-        {s.foto && <img class="fondo" src={s.foto} alt="" loading={i === 0 ? 'eager' : 'lazy'} style={[s.fotoPosicion && `object-position:${s.fotoPosicion}`, s.fotoAjuste && `object-fit:${s.fotoAjuste}`].filter(Boolean).join(';') || undefined} />}
+      <article class={'slide' + (i === 0 ? ' on' : '') + (s.foto ? (s.dividida ? ' dividida' : s.apilada ? ' apilada' : ' con-foto') : '') + (s.fotoAjuste === 'contain' ? ' contener' : '')} aria-hidden={i === 0 ? 'false' : 'true'} data-hasta={s.hasta}>
+        {s.foto && <img class="fondo" src={ruta(s.foto)} alt="" loading={i === 0 ? 'eager' : 'lazy'} style={[s.fotoPosicion && `object-position:${s.fotoPosicion}`, s.fotoAjuste && `object-fit:${s.fotoAjuste}`].filter(Boolean).join(';') || undefined} />}
         <div class="texto">
           {s.etiqueta && <span class="etq hoja">{s.etiqueta}</span>}
           {i === 0 && h1 ? <h1>{s.titulo}</h1> : <h2>{s.titulo}</h2>}
@@ -28,10 +29,18 @@ const { slides = [], alto = 'alto', h1 = true } = Astro.props;
 </section>
 <script>
   document.querySelectorAll<HTMLElement>('.carrusel').forEach(c => {
+    // Quita las diapositivas de eventos que ya pasaron (la web es estática y no se recompila sola)
+    const hoy = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Lima' });
+    c.querySelectorAll<HTMLElement>('.slide').forEach((s, k) => {
+      if (s.dataset.hasta && s.dataset.hasta < hoy) { s.remove(); c.querySelectorAll('.puntos button')[k]?.setAttribute('data-quitar', ''); }
+    });
+    c.querySelectorAll('.puntos [data-quitar]').forEach(p => p.remove());
     const slides = [...c.querySelectorAll<HTMLElement>('.slide')];
     const puntos = [...c.querySelectorAll<HTMLButtonElement>('.puntos button')];
     const pausa = c.querySelector<HTMLButtonElement>('.pausa');
-    if (slides.length < 2) return;
+    if (slides.length === 0) { c.remove(); return; }
+    if (slides.length < 2) { c.querySelector('.controles')?.remove(); slides[0].classList.add('on'); slides[0].setAttribute('aria-hidden', 'false'); return; }
+    if (!slides.some(s => s.classList.contains('on'))) { slides[0].classList.add('on'); slides[0].setAttribute('aria-hidden', 'false'); puntos[0]?.setAttribute('aria-current', 'true'); }
     let i = 0, t: number | undefined, pausado = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const ir = (n: number) => {
       i = (n + slides.length) % slides.length;
