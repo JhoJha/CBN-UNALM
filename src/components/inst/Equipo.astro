@@ -17,7 +17,7 @@ const directiva = sitio.equipo ?? [];
             <li>
               {p.foto ? <img src={ruta(p.foto)} alt="" loading="lazy" /> : <span class="ini" aria-hidden="true">{iniciales(p.nombre)}</span>}
               <b>{p.nombre}</b>
-              <span class="cargo">{p.cargo}</span>
+              {p.cargoCorto ? <span class="cargo" title={p.cargo}><span aria-hidden="true">{p.cargoCorto}</span><span class="sr">{p.cargo}</span></span> : <span class="cargo">{p.cargo}</span>}
               {p.carrera && <small>{carreraCorta(p.carrera)}</small>}
             </li>
           ))}
@@ -68,10 +68,12 @@ const directiva = sitio.equipo ?? [];
 .grupo-cab{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:18px}
 .grupo-cab h4{margin:0;font:700 20px/1 var(--titulo)}
 .grupo-cab span{font-size:15px;color:var(--texto2)}
-.grupo-cab em{margin-left:auto;font:700 14px/1 var(--boton);font-style:normal;padding:5px 10px 3px;border-radius:999px;background:var(--menta)}
+.grupo-cab{align-items:center}
+.grupo-cab em{font:700 14px/1 var(--boton);font-style:normal;padding:5px 10px 3px;border-radius:999px;background:var(--menta)}
 .integrantes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:24px 14px}
 .integrantes li{display:grid;justify-items:center;align-content:start;text-align:center;gap:3px}
 .cab-int + .grupo{border-top:0;padding-top:4px}
+@media (min-width:561px){.cargo{white-space:nowrap}}
 .integrantes img,.ini{width:100px;height:100px;border-radius:50%;margin-bottom:8px;object-fit:cover;object-position:50% 50%;box-shadow:0 0 0 3px var(--papel),0 0 0 5px var(--menta)}
 .primero{border-top:0;padding-top:0;margin-bottom:12px}
 .sin-linea{border-top:0;padding-top:0}

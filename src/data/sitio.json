@@ -59,17 +59,20 @@
     {
       "nombre": "Álvaro Chillihua",
       "cargo": "Encargado de proyectos",
+      "cargoCorto": "Enc. de proyectos",
       "carrera": "Biología",
       "foto": "/images/equipo/alvaro-chillihua.jpg"
     },
     {
       "nombre": "Sherlyn Valdivia",
       "cargo": "Directora de proyectos de Bioemprendimiento",
+      "cargoCorto": "Dir. Bioemprendimiento",
       "foto": "/images/equipo/sherlyn-valdivia.jpg"
     },
     {
       "nombre": "Gabriela Román",
       "cargo": "Directora de proyectos de Desarrollo Rural",
+      "cargoCorto": "Dir. Desarrollo Rural",
       "foto": "/images/equipo/gabriela-roman.jpg",
       "carrera": "Agronomía"
     }
