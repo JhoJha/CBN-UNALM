@@ -2,24 +2,31 @@
   "titulo": "Semillero de Investigación en Bionegocios · UNALM",
   "bajada": "Promovemos la investigación, la innovación y el emprendimiento sostenible, uniendo ciencia, gestión y mercado.",
   "nosotrosTitulo": "Transformamos recursos biológicos en oportunidades.",
-  "nosotrosTexto": "Buscamos formar profesionales capaces de transformar recursos biológicos en oportunidades responsables que generen valor económico, social y ambiental. Creemos en los bionegocios como motor del desarrollo y en la colaboración como base del cambio.",
+  "nosotrosTexto": "Somos un equipo que desarrolla actividades de impacto en comunidades, vinculadas a negocios sostenibles.",
+  "mision": "Somos una organización que promueve la excelencia en la investigación, desarrollo y aplicación de bionegocios a través de enfoques innovadores y multidisciplinarios, para una mejor comprensión de los agentes económicos del Perú.",
+  "vision": "Ser un referente global en el impulso de bionegocios, aportando conocimiento, haciendo ciencia y gestionando de manera sostenible las oportunidades en la naturaleza.",
+  "_ejes": "Objetivos del semillero (tríptico CBN 2026-II).",
   "ejes": [
     {
-      "titulo": "Investigación",
-      "texto": "Estudios de mercado y cadenas de valor de productos de la biodiversidad."
+      "titulo": "Difusión de resultados",
+      "texto": "Comunicar avances de forma clara y accesible para todos, sin jerarquías."
     },
     {
-      "titulo": "Emprendimiento",
-      "texto": "Acompañamos ideas de estudiantes hasta validarlas con clientes reales."
+      "titulo": "Transferencia tecnológica",
+      "texto": "Fomentar el aprendizaje práctico y el intercambio de conocimientos."
     },
     {
-      "titulo": "Vinculación",
-      "texto": "Conectamos emprendedores, comunidades, empresas y la universidad."
+      "titulo": "Herramientas para agentes económicos",
+      "texto": "Crear soluciones útiles que apoyen la competitividad regional."
     },
     {
-      "titulo": "Formación",
-      "texto": "Talleres y charlas sobre bionegocios, finanzas y comercio sostenible."
+      "titulo": "Fortalecimiento de capacidades",
+      "texto": "Generar espacios para compartir ideas y resolver desafíos juntos."
     }
+  ],
+  "lineas": [
+    "Crecimiento y desarrollo económico",
+    "Innovación y sostenibilidad de las organizaciones"
   ],
   "lema": "Formando líderes en innovación, sostenibilidad y transformación del sector agrario.",
   "equipo": [

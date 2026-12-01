@@ -44,7 +44,8 @@ const slides = [
               {sitio.vision && <div><dt>Visión</dt><dd>{sitio.vision}</dd></div>}
             </dl>
           )}
-          {sitio.ejes?.length > 0 && <ul class="ejes">{sitio.ejes.map(e => <li><b>{e.titulo}.</b> {e.texto}</li>)}</ul>}
+          {sitio.ejes?.length > 0 && <><h3 class="sub">Objetivos</h3><ul class="ejes">{sitio.ejes.map(e => <li><b>{e.titulo}.</b> {e.texto}</li>)}</ul></>}
+          {sitio.lineas?.length > 0 && <><h3 class="sub">Líneas de investigación</h3><ul class="ejes">{sitio.lineas.map(l => <li>{l}</li>)}</ul></>}
         </div>
       </div>
     </section>}
@@ -78,6 +79,7 @@ const slides = [
 .lead{margin:0 0 20px;font-size:18px;color:var(--texto2);max-width:60ch}
 .mv{margin:0 0 20px;display:grid;gap:12px}
 .mv dt{font:700 17px/1 var(--titulo)}.mv dd{margin:4px 0 0;color:var(--texto2)}
+.sub{margin:24px 0 10px;font:700 17px/1 var(--titulo);color:var(--oliva)}
 .ejes{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .ejes li{position:relative;padding-left:26px;font-size:16px;color:var(--texto2)}
 .ejes li::before{content:"";position:absolute;left:0;top:.45em;width:12px;height:12px;border-radius:50%;background:var(--hoja);box-shadow:0 0 0 3px var(--menta)}
