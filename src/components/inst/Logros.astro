@@ -2,8 +2,8 @@
 import Foto from './Foto.astro';
 // variante: 'lista' o 'noticias' (tarjetas con foto, las 3 primeras visibles)
 const { items = [], variante = 'lista', titulo = 'Logros y reconocimientos' } = Astro.props;
-const primeros = variante === 'noticias' ? items.slice(0, 3) : items;
-const resto = variante === 'noticias' ? items.slice(3) : [];
+const primeros = variante === 'noticias' ? items.slice(0, 6) : items;
+const resto = variante === 'noticias' ? items.slice(6) : [];
 ---
 <section id="logros" class="bloque">
   <div class="wrap">
@@ -14,7 +14,7 @@ const resto = variante === 'noticias' ? items.slice(3) : [];
           {primeros.map(l => (
             <li class="tarjeta">
               {l.imagen && <Foto src={l.imagen} alt="" clase="img" />}
-              <div><span class="etq hoja">{l.categoria}{l.anio ? ` · ${l.anio}` : ''}</span><h3>{l.titulo}</h3>{l.evento && <p>{l.evento}</p>}</div>
+              <div><span class="etq hoja">{l.categoria}{l.anio ? ` · ${l.anio}` : ''}</span><h3>{l.titulo}</h3>{l.evento && <p class="ev">{l.evento}</p>}{l.descripcion && <p>{l.descripcion}</p>}</div>
             </li>
           ))}
         </ul>
@@ -40,6 +40,7 @@ const resto = variante === 'noticias' ? items.slice(3) : [];
 .noticias div{padding:18px 20px 22px;display:grid;gap:8px;justify-items:start}
 .noticias h3{margin:0;font:700 19px/1.2 var(--titulo)}
 .noticias p{margin:0;font-size:14.5px;color:var(--texto2)}
+.noticias .ev{font-weight:600;color:var(--oliva)}
 .mas summary{list-style:none;cursor:pointer;width:fit-content}
 .mas summary::-webkit-details-marker{display:none}
 .mas[open] summary{margin-bottom:20px}

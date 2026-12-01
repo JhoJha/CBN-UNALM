@@ -15,6 +15,6 @@ const areas = defineCollection({
 });
 const logros = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/logros' }),
-  schema: z.object({ titulo: z.string(), categoria: z.string(), evento: z.string().optional(), anio: z.number().optional(), descripcion: z.string().optional(), orden: z.number().default(1) }),
+  schema: z.object({ titulo: z.string(), categoria: z.string(), evento: z.string().optional(), anio: z.number().optional(), descripcion: z.string().optional(), imagen: z.string().nullable().optional(), orden: z.number().default(1) }),
 });
 export const collections = { emprendimientos, eventos, areas, logros };

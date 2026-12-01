@@ -21,7 +21,7 @@ const links = enlacesVisibles([['#nosotros', 'Nosotros', 'nosotros'], ['#equipo'
 const evento = ver.agenda ? eventos.find(e => e.destacado) : undefined;
 const slides = [
   // Bienvenida solo cuando haya una foto grupal o del campus (sitio.fotoHero)
-  sitio.fotoHero && { etiqueta: 'UNALM', titulo: sitio.titulo.split(' · ')[0], texto: sitio.bajada, foto: sitio.fotoHero, href: ver.nosotros ? '#nosotros' : undefined, cta: 'Conócenos' },
+  sitio.fotoHero && { etiqueta: 'UNALM', titulo: sitio.titulo.split(' · ')[0], texto: sitio.bajada, foto: sitio.fotoHero, dividida: true, href: ver.nosotros ? '#nosotros' : undefined, cta: 'Conócenos' },
   evento && { hasta: evento.fecha ?? undefined, etiqueta: fechaCorta(evento), titulo: evento.titulo, texto: evento.lema ?? evento.lugar, foto: evento.fondo, apilada: Boolean(evento.fondo), meta: [evento.fecha && evento.fechaTexto, evento.lugar].filter(Boolean), href: '#agenda', cta: 'Ver agenda' },
   ...(sitio.avisos ?? []).map(a => ({ etiqueta: a.etiqueta, titulo: a.titulo, texto: a.texto, foto: a.foto, fotoPosicion: a.fotoPosicion, fotoAjuste: a.fotoAjuste, dividida: a.dividida, href: !a.seccion || ver[a.seccion] ? a.enlace : undefined, cta: a.cta })),
   ver.contacto && sitio.convocatoriaAbierta && { etiqueta: 'Convocatoria abierta', titulo: 'Únete al semillero', texto: sitio.convocatoriaTexto, href: '#unete', cta: 'Postular' },
@@ -62,7 +62,7 @@ const slides = [
         <Agenda eventos={eventos} />
       </div>
     </section>}
-    {ver.logros && <Logros items={logros} variante="lista" />}
+    {ver.logros && <Logros items={logros} variante="noticias" />}
     <Destacados sitio={sitio} ver={ver} />
     {ver.aliados && <Aliados aliados={sitio.aliados} />}
     {ver.contacto && <Contacto sitio={sitio} />}
@@ -72,7 +72,7 @@ const slides = [
 </Base>
 <style>
 .portada{padding-top:28px}
-.bienvenida{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.bienvenida{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:start}
 @media (max-width:860px){.bienvenida{grid-template-columns:1fr}}
 .sin-foto-bien{grid-template-columns:1fr;max-width:820px}
 .bienvenida :global(.foto-bien){aspect-ratio:4/3;width:100%;object-fit:cover;border-radius:var(--r);box-shadow:var(--sombra)}

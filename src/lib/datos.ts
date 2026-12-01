@@ -8,7 +8,9 @@ export const SIN_AREA = 'Integrantes';
 // Datos compartidos por todas las plantillas: lo que se carga en los JSON aparece en las cuatro.
 export async function cargarDatos() {
   const hoy = new Date().toISOString().slice(0, 10);
-  const proyectos = (await getCollection('emprendimientos')).map(e => e.data).filter(e => e.visible).sort((a, b) => a.nombre.localeCompare(b.nombre));
+  const proyectos = (await getCollection('emprendimientos')).map(e => e.data).filter(e => e.visible)
+    // Primero los emprendimientos y al final las investigaciones; dentro de cada grupo, por nombre
+    .sort((a, b) => Number(a.categoria === 'Investigación') - Number(b.categoria === 'Investigación') || a.nombre.localeCompare(b.nombre));
   // Oculta eventos cuya fecha ya pasó (los que no tienen fecha siempre se muestran)
   const eventos = (await getCollection('eventos')).map(e => e.data)
     .filter(e => !e.fecha || e.fecha >= hoy)
