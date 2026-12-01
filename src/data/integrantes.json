@@ -1,150 +1,150 @@
 {
-  "_nota": "Lista parcial de integrantes (27/11). Falta la lista completa de la tarea X4 con área y cargo. Solo quien acepte salir en la web; sin DNI, celular ni correo.",
-  "ejemplo": false,
-  "integrantes": [
-    {
-      "nombre": "Joab Basualdo",
-      "carrera": "Ingeniería Ambiental",
-      "area": null,
-      "foto": "/images/equipo/joab-basualdo.jpg"
-    },
-    {
-      "nombre": "Mariana Escando",
-      "carrera": "Ingeniería en Gestión Empresarial",
-      "area": null,
-      "foto": "/images/equipo/mariana-escando.jpg"
-    },
-    {
-      "nombre": "Jhon Villegas",
-      "carrera": "Ingeniería Estadística e Informática",
-      "area": null,
-      "foto": "/images/equipo/jhon-villegas.jpg"
-    },
-    {
-      "nombre": "Stephany Hinostroza",
-      "carrera": "Ingeniería en Gestión Empresarial",
-      "area": null,
-      "foto": "/images/equipo/stephany-hinostroza.jpg"
-    },
-    {
-      "nombre": "Franco Macazana",
-      "carrera": "Ingeniería en Gestión Empresarial",
-      "area": null,
-      "foto": "/images/equipo/franco-macazana.jpg"
-    },
-    {
-      "nombre": "Camila Villavicencio",
-      "carrera": "Economía",
-      "area": null,
-      "foto": "/images/equipo/camila-villavicencio.jpg"
-    },
-    {
-      "nombre": "Gabriela Vasquez",
-      "carrera": "Ingeniería en Gestión Empresarial",
-      "area": null,
-      "foto": "/images/equipo/gabriela-vasquez.jpg"
-    },
-    {
-      "nombre": "Annie Zorrilla",
-      "carrera": "Ingeniería en Gestión Empresarial",
-      "area": null,
-      "foto": "/images/equipo/annie-zorrilla.jpg"
-    },
-    {
-      "nombre": "José Huaranga",
-      "carrera": "Biología",
-      "area": null,
-      "foto": "/images/equipo/jose-raul-huaranga.jpg"
-    },
-    {
-      "nombre": "Xiomara Moreno",
-      "carrera": "Ingeniería en Gestión Empresarial",
-      "area": null,
-      "foto": "/images/equipo/xiomara-moreno.jpg"
-    },
-    {
-      "nombre": "Stephany Vilchez",
-      "carrera": "Ingeniería en Gestión Empresarial",
-      "area": null,
-      "foto": "/images/equipo/stephany-vilchez.jpg"
-    },
-    {
-      "nombre": "D'angelo Rivera",
-      "carrera": "Ingeniería en Gestión Empresarial",
-      "area": null,
-      "foto": "/images/equipo/dangelo-rivera.jpg"
-    },
-    {
-      "nombre": "Álvaro Noel",
-      "carrera": "Ingeniería en Gestión Empresarial",
-      "area": null,
-      "foto": "/images/equipo/alvaro-noel-mogollon.jpg"
-    },
-    {
-      "nombre": "Arieli Morales",
-      "carrera": "Biología",
-      "area": null,
-      "foto": "/images/equipo/arieli-morales.jpg"
-    },
-    {
-      "nombre": "María Flores",
-      "carrera": "Ingeniería Forestal",
-      "area": null,
-      "foto": "/images/equipo/maria-jose-flores.jpg"
-    },
-    {
-      "nombre": "Mariano Rodríguez",
-      "carrera": "Meteorología y Gestión de Riesgos Climáticos",
-      "area": null,
-      "foto": "/images/equipo/mariano-rodriguez.jpg"
-    },
-    {
-      "nombre": "Yasmin Candela",
-      "carrera": "Agronomía",
-      "area": null,
-      "foto": "/images/equipo/yasmin-candela-flores.jpg"
-    },
-    {
-      "nombre": "María Díaz",
-      "carrera": "Ingeniería en Gestión Empresarial",
-      "area": null,
-      "foto": "/images/equipo/maria-elena-diaz.jpg"
-    },
-    {
-      "nombre": "Renato León",
-      "carrera": "Biología",
-      "area": null,
-      "foto": "/images/equipo/renato-leon.jpg"
-    },
-    {
-      "nombre": "Ruth Pinedo",
-      "carrera": "Biología",
-      "area": null,
-      "foto": "/images/equipo/ruth-pinedo.jpg"
-    },
-    {
-      "nombre": "Carmen Sosa",
-      "carrera": "Ingeniería en Gestión Empresarial",
-      "area": null,
-      "foto": "/images/equipo/carmen-sosa.jpg"
-    },
-    {
-      "nombre": "Araceli Zumaeta",
-      "carrera": "Ingeniería en Gestión Empresarial",
-      "area": null,
-      "foto": "/images/equipo/araceli-zumaeta.jpg"
-    },
-    {
-      "nombre": "Josseline Rivera",
-      "carrera": "Ingeniería en Gestión Empresarial",
-      "area": null,
-      "foto": "/images/equipo/josseline-rivera.jpg"
-    },
-    {
-      "nombre": "Jhann Flores",
-      "carrera": "Economía",
-      "area": null,
-      "foto": "/images/equipo/jhann-carlo-flores.jpg"
-    }
-  ]
+    "_nota":  "Integrantes 2026-II con foto y permiso. Área según la lista de miembros 2026-II (Gaby). Sin DNI, celular ni correo.",
+    "ejemplo":  false,
+    "integrantes":  [
+                        {
+                            "nombre":  "Joab Basualdo",
+                            "carrera":  "Ingeniería Ambiental",
+                            "area":  "Desarrollo Rural",
+                            "foto":  "/images/equipo/joab-basualdo.jpg"
+                        },
+                        {
+                            "nombre":  "Mariana Escando",
+                            "carrera":  "Ingeniería en Gestión Empresarial",
+                            "area":  "Desarrollo Rural",
+                            "foto":  "/images/equipo/mariana-escando.jpg"
+                        },
+                        {
+                            "nombre":  "Jhon Villegas",
+                            "carrera":  "Ingeniería Estadística e Informática",
+                            "area":  "Desarrollo Rural",
+                            "foto":  "/images/equipo/jhon-villegas.jpg"
+                        },
+                        {
+                            "nombre":  "Stephany Hinostroza",
+                            "carrera":  "Ingeniería en Gestión Empresarial",
+                            "area":  "Desarrollo Rural",
+                            "foto":  "/images/equipo/stephany-hinostroza.jpg"
+                        },
+                        {
+                            "nombre":  "Franco Macazana",
+                            "carrera":  "Ingeniería en Gestión Empresarial",
+                            "area":  "Desarrollo Rural",
+                            "foto":  "/images/equipo/franco-macazana.jpg"
+                        },
+                        {
+                            "nombre":  "Camila Villavicencio",
+                            "carrera":  "Economía",
+                            "area":  "Desarrollo Rural",
+                            "foto":  "/images/equipo/camila-villavicencio.jpg"
+                        },
+                        {
+                            "nombre":  "Gabriela Vasquez",
+                            "carrera":  "Ingeniería en Gestión Empresarial",
+                            "area":  "Desarrollo Rural",
+                            "foto":  "/images/equipo/gabriela-vasquez.jpg"
+                        },
+                        {
+                            "nombre":  "Annie Zorrilla",
+                            "carrera":  "Ingeniería en Gestión Empresarial",
+                            "area":  "Desarrollo Rural",
+                            "foto":  "/images/equipo/annie-zorrilla.jpg"
+                        },
+                        {
+                            "nombre":  "José Huaranga",
+                            "carrera":  "Biología",
+                            "area":  "Bioemprendimiento",
+                            "foto":  "/images/equipo/jose-raul-huaranga.jpg"
+                        },
+                        {
+                            "nombre":  "Xiomara Moreno",
+                            "carrera":  "Ingeniería en Gestión Empresarial",
+                            "area":  "Desarrollo Rural",
+                            "foto":  "/images/equipo/xiomara-moreno.jpg"
+                        },
+                        {
+                            "nombre":  "Stephany Vilchez",
+                            "carrera":  "Ingeniería en Gestión Empresarial",
+                            "area":  "Bioemprendimiento",
+                            "foto":  "/images/equipo/stephany-vilchez.jpg"
+                        },
+                        {
+                            "nombre":  "D\u0027angelo Rivera",
+                            "carrera":  "Ingeniería en Gestión Empresarial",
+                            "area":  "Bioemprendimiento",
+                            "foto":  "/images/equipo/dangelo-rivera.jpg"
+                        },
+                        {
+                            "nombre":  "Álvaro Noel",
+                            "carrera":  "Ingeniería en Gestión Empresarial",
+                            "area":  "Bioemprendimiento",
+                            "foto":  "/images/equipo/alvaro-noel-mogollon.jpg"
+                        },
+                        {
+                            "nombre":  "Arieli Morales",
+                            "carrera":  "Biología",
+                            "area":  "Bioemprendimiento",
+                            "foto":  "/images/equipo/arieli-morales.jpg"
+                        },
+                        {
+                            "nombre":  "María Flores",
+                            "carrera":  "Ingeniería Forestal",
+                            "area":  "Bioemprendimiento",
+                            "foto":  "/images/equipo/maria-jose-flores.jpg"
+                        },
+                        {
+                            "nombre":  "Mariano Rodríguez",
+                            "carrera":  "Meteorología y Gestión de Riesgos Climáticos",
+                            "area":  "Bioemprendimiento",
+                            "foto":  "/images/equipo/mariano-rodriguez.jpg"
+                        },
+                        {
+                            "nombre":  "Yasmin Candela",
+                            "carrera":  "Agronomía",
+                            "area":  "Bioemprendimiento",
+                            "foto":  "/images/equipo/yasmin-candela-flores.jpg"
+                        },
+                        {
+                            "nombre":  "María Díaz",
+                            "carrera":  "Ingeniería en Gestión Empresarial",
+                            "area":  "Bioemprendimiento",
+                            "foto":  "/images/equipo/maria-elena-diaz.jpg"
+                        },
+                        {
+                            "nombre":  "Renato León",
+                            "carrera":  "Biología",
+                            "area":  "Desarrollo Rural",
+                            "foto":  "/images/equipo/renato-leon.jpg"
+                        },
+                        {
+                            "nombre":  "Ruth Pinedo",
+                            "carrera":  "Biología",
+                            "area":  "Desarrollo Rural",
+                            "foto":  "/images/equipo/ruth-pinedo.jpg"
+                        },
+                        {
+                            "nombre":  "Carmen Sosa",
+                            "carrera":  "Ingeniería en Gestión Empresarial",
+                            "area":  "Desarrollo Rural",
+                            "foto":  "/images/equipo/carmen-sosa.jpg"
+                        },
+                        {
+                            "nombre":  "Araceli Zumaeta",
+                            "carrera":  "Ingeniería en Gestión Empresarial",
+                            "area":  "Bioemprendimiento",
+                            "foto":  "/images/equipo/araceli-zumaeta.jpg"
+                        },
+                        {
+                            "nombre":  "Josseline Rivera",
+                            "carrera":  "Ingeniería en Gestión Empresarial",
+                            "area":  "Bioemprendimiento",
+                            "foto":  "/images/equipo/josseline-rivera.jpg"
+                        },
+                        {
+                            "nombre":  "Jhann Flores",
+                            "carrera":  "Economía",
+                            "area":  "Bioemprendimiento",
+                            "foto":  "/images/equipo/jhann-carlo-flores.jpg"
+                        }
+                    ]
 }

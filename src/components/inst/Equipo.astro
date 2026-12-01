@@ -1,5 +1,5 @@
 ---
-import { iniciales } from '../../lib/datos';
+import { iniciales, carreraCorta } from '../../lib/datos';
 import { ruta } from '../../lib/ruta';
 const { sitio, areas = [], integrantes, titulo = 'Nuestro equipo' } = Astro.props;
 const grupos = integrantes?.grupos ?? [];
@@ -18,7 +18,7 @@ const directiva = sitio.equipo ?? [];
               {p.foto ? <img src={ruta(p.foto)} alt="" loading="lazy" /> : <span class="ini" aria-hidden="true">{iniciales(p.nombre)}</span>}
               <b>{p.nombre}</b>
               <span class="cargo">{p.cargo}</span>
-              {p.carrera && <small>Estudiante de {p.carrera}</small>}
+              {p.carrera && <small>{carreraCorta(p.carrera)}</small>}
             </li>
           ))}
         </ul>
@@ -27,7 +27,7 @@ const directiva = sitio.equipo ?? [];
     {grupos.length > 0 ? (
       <>
         <div class="cab-int">
-          <h3 class="sub">{integrantes.conArea ? 'Integrantes por área' : 'Integrantes'}</h3>
+          <h3 class="sub">Integrantes</h3>
           {integrantes.ejemplo && <span class="aviso">Datos de ejemplo: la lista real llega con la tarea X4</span>}
         </div>
         {grupos.map(g => (
@@ -38,7 +38,7 @@ const directiva = sitio.equipo ?? [];
                 <li>
                   {p.foto ? <img src={ruta(p.foto)} alt="" loading="lazy" /> : <span class="ini" aria-hidden="true">{iniciales(p.nombre)}</span>}
                   <b>{p.nombre}</b>
-                  <small>Estudiante de {p.carrera}</small>
+                  <small>{carreraCorta(p.carrera)}</small>
                   {p.cargo && <span class="cargo">{p.cargo}</span>}
                 </li>
               ))}
@@ -69,9 +69,10 @@ const directiva = sitio.equipo ?? [];
 .grupo-cab h4{margin:0;font:700 20px/1 var(--titulo)}
 .grupo-cab span{font-size:15px;color:var(--texto2)}
 .grupo-cab em{margin-left:auto;font:700 14px/1 var(--boton);font-style:normal;padding:5px 10px 3px;border-radius:999px;background:var(--menta)}
-.integrantes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:28px 16px}
-.integrantes li{display:grid;justify-items:center;align-content:start;text-align:center;gap:4px}
-.integrantes img,.ini{width:120px;height:120px;border-radius:50%;margin-bottom:8px;object-fit:cover;object-position:50% 50%;box-shadow:0 0 0 3px var(--papel),0 0 0 5px var(--menta)}
+.integrantes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:24px 14px}
+.integrantes li{display:grid;justify-items:center;align-content:start;text-align:center;gap:3px}
+.cab-int + .grupo{border-top:0;padding-top:4px}
+.integrantes img,.ini{width:100px;height:100px;border-radius:50%;margin-bottom:8px;object-fit:cover;object-position:50% 50%;box-shadow:0 0 0 3px var(--papel),0 0 0 5px var(--menta)}
 .primero{border-top:0;padding-top:0;margin-bottom:12px}
 .sin-linea{border-top:0;padding-top:0}
 .cab-int{padding-top:26px;border-top:1px solid var(--linea)}
@@ -79,5 +80,5 @@ const directiva = sitio.equipo ?? [];
 .integrantes b{font:700 16px/1.2 var(--titulo)}
 .integrantes small{font-size:13.5px;line-height:1.35;color:var(--texto2)}
 .cargo{margin-top:4px;padding:5px 10px 4px;border-radius:999px;background:var(--hoja);font:700 12.5px/1.2 var(--boton)}
-@media (max-width:560px){.integrantes{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 10px}.integrantes img,.ini{width:84px;height:84px}.ini{font-size:24px}.integrantes b{font-size:14px}.integrantes small{font-size:12.5px}}
+@media (max-width:560px){.integrantes{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 10px}.integrantes img,.ini{width:76px;height:76px}.ini{font-size:24px}.integrantes b{font-size:14px}.integrantes small{font-size:12.5px}}
 </style>

@@ -48,6 +48,17 @@ export function diaMes(fecha?: string | null) {
 export const redesDe = (s: typeof sitio) =>
   ([['Instagram', s.instagram], ['Facebook', s.facebook], ['TikTok', s.tiktok], ['LinkedIn', s.linkedin]] as const).filter(r => r[1]);
 
+/** Carrera en una sola línea para las tarjetas del equipo («Ingeniería en Gestión Empresarial» → «Gestión Empresarial»). */
+export const carreraCorta = (c?: string | null) => {
+  if (!c) return c;
+  const cortas: Record<string, string> = {
+    'Ingeniería en Gestión Empresarial': 'Gestión Empresarial',
+    'Ingeniería Estadística e Informática': 'Estadística e Informática',
+    'Meteorología y Gestión de Riesgos Climáticos': 'Meteorología',
+  };
+  return cortas[c] ?? c.replace(/^Ingeniería /, 'Ing. ');
+};
+
 /** Iniciales para el círculo de quien aún no tiene foto: primer nombre y primer apellido. */
 export const iniciales = (nombre: string) => {
   const p = nombre.trim().split(/\s+/);

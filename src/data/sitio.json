@@ -107,7 +107,7 @@
     "proyectos": true,
     "agenda": true,
     "logros": true,
-    "revista": true,
+    "revista": false,
     "conectaRural": true,
     "contacto": true,
     "aliados": true
