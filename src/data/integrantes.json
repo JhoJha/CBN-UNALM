@@ -127,6 +127,18 @@
       "carrera": "Ingeniería en Gestión Empresarial",
       "area": null,
       "foto": "/images/equipo/carmen-sosa.jpg"
+    },
+    {
+      "nombre": "Araceli Zumaeta",
+      "carrera": "Ingeniería en Gestión Empresarial",
+      "area": null,
+      "foto": "/images/equipo/araceli-zumaeta.jpg"
+    },
+    {
+      "nombre": "Josseline Rivera",
+      "carrera": "Ingeniería en Gestión Empresarial",
+      "area": null,
+      "foto": "/images/equipo/josseline-rivera.jpg"
     }
   ]
 }
