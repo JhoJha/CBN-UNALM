@@ -17,12 +17,14 @@ import AvisoOcultas from '../components/AvisoOcultas.astro';
 import '../styles/inst.css';
 
 const { sitio, proyectos, eventos, logros, areas, integrantes, ver, ocultas } = await cargarDatos();
-const links = enlacesVisibles([['#nosotros', 'Nosotros', 'nosotros'], ['#equipo', 'Equipo', 'equipo'], ['#proyectos', 'Proyectos', 'proyectos'], ['#logros', 'Logros', 'logros'], ['#agenda', 'Agenda', 'agenda'], ['#conecta-rural', 'Conecta Rural', 'conectaRural']], ver);
+const links = enlacesVisibles([['#nosotros', 'Nosotros', 'nosotros'], ['#equipo', 'Equipo', 'equipo'], ['#proyectos', 'Proyectos', 'proyectos'], ['#agenda', 'Agenda', 'agenda'], ['#logros', 'Logros', 'logros'], ['#conecta-rural', 'Conecta Rural', 'conectaRural']], ver);
 const evento = ver.agenda ? eventos.find(e => e.destacado) : undefined;
 const slides = [
+  // El evento destacado va primero mientras esté vigente (quien llega por el QR del evento lo ve al abrir);
+  // cuando pasa su fecha, la diapositiva se retira sola y la bienvenida queda primera.
+  evento && { hasta: evento.fecha ?? undefined, etiqueta: fechaCorta(evento), titulo: evento.titulo, texto: evento.lema ?? evento.lugar, foto: evento.fondo, apilada: Boolean(evento.fondo), meta: [evento.fecha && evento.fechaTexto, evento.lugar].filter(Boolean), href: '#agenda', cta: 'Ver el programa' },
   // Bienvenida solo cuando haya una foto grupal o del campus (sitio.fotoHero)
-  sitio.fotoHero && { etiqueta: 'UNALM', titulo: sitio.titulo.split(' · ')[0], texto: sitio.bajada, foto: sitio.fotoHero, dividida: true, href: ver.nosotros ? '#nosotros' : undefined, cta: 'Conócenos' },
-  evento && { hasta: evento.fecha ?? undefined, etiqueta: fechaCorta(evento), titulo: evento.titulo, texto: evento.lema ?? evento.lugar, foto: evento.fondo, apilada: Boolean(evento.fondo), meta: [evento.fecha && evento.fechaTexto, evento.lugar].filter(Boolean), href: '#agenda', cta: 'Ver agenda' },
+  sitio.fotoHero && { titulo: sitio.titulo.split(' · ')[0], texto: sitio.bajada, foto: sitio.fotoHero, dividida: true, href: ver.nosotros ? '#nosotros' : undefined, cta: 'Conócenos' },
   ...(sitio.avisos ?? []).map(a => ({ etiqueta: a.etiqueta, titulo: a.titulo, texto: a.texto, foto: a.foto, fotoPosicion: a.fotoPosicion, fotoAjuste: a.fotoAjuste, dividida: a.dividida, href: !a.seccion || ver[a.seccion] ? a.enlace : undefined, cta: a.cta })),
   ver.contacto && sitio.convocatoriaAbierta && { etiqueta: 'Convocatoria abierta', titulo: 'Únete al semillero', texto: sitio.convocatoriaTexto, href: '#unete', cta: 'Postular' },
 ].filter(Boolean);
@@ -30,7 +32,7 @@ const slides = [
 <Base title="CBN UNALM · Semillero de Investigación en Bionegocios">
   <Cabecera sitio={sitio} links={links} cta={!ver.contacto ? null : sitio.convocatoriaAbierta ? { href: '#unete', texto: 'Únete' } : { href: '#contacto', texto: 'Contáctanos' }} />
   <main id="contenido">
-    <div class="wrap portada" id="inicio">{!sitio.fotoHero && <h1 class="sr">{sitio.titulo}</h1>}<Carrusel slides={slides} h1={Boolean(sitio.fotoHero)} /></div>
+    <div class="wrap portada" id="inicio"><h1 class="sr">{sitio.titulo}</h1><Carrusel slides={slides} h1={false} /></div>
 
     {ver.nosotros && <section id="nosotros" class="bloque">
       <div class={'wrap bienvenida' + (sitio.fotoNosotros ? '' : ' sin-foto-bien')}>

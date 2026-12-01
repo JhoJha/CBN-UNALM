@@ -67,11 +67,16 @@ const { slides = [], alto = 'alto', h1 = true } = Astro.props;
 .texto{position:relative;z-index:1;display:grid;gap:14px;justify-items:start;max-width:720px;padding:clamp(28px,5vw,56px) clamp(24px,5vw,56px) clamp(56px,6vw,72px)}
 h1,h2{margin:0;font:700 clamp(32px,4.6vw,58px)/1.02 var(--titulo);letter-spacing:-.02em;text-wrap:balance}
 .texto p{margin:0;max-width:52ch;font-size:clamp(16px,1.4vw,19px);color:var(--menta)}
-.controles{position:absolute;z-index:2;right:clamp(20px,4vw,40px);bottom:22px;display:flex;align-items:center;gap:12px}
-.puntos{display:flex;gap:8px}
-.puntos button{width:10px;height:10px;padding:0;border:0;border-radius:99px;background:rgba(239,241,231,.45);cursor:pointer;transition:width .4s var(--ease),background .3s}
-.puntos button[aria-current]{width:32px;background:var(--hoja)}
-.pausa{width:30px;height:30px;border:0;border-radius:50%;background:rgba(239,241,231,.16);cursor:pointer;display:grid;place-items:center}
+.controles{position:absolute;z-index:2;right:clamp(14px,3.5vw,34px);bottom:12px;display:flex;align-items:center;gap:6px}
+/* Área táctil de 44 px; el punto visible se dibuja dentro con ::before */
+.puntos{display:flex}
+.puntos button{position:relative;width:26px;height:44px;padding:0;border:0;background:none;cursor:pointer;transition:width .35s var(--ease)}
+.puntos button::before{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;border-radius:99px;transform:translate(-50%,-50%);background:rgba(239,241,231,.45);transition:width .35s var(--ease),background .3s var(--ease)}
+.puntos button:hover::before{background:rgba(239,241,231,.75)}
+.puntos button[aria-current]{width:44px}
+.puntos button[aria-current]::before{width:32px;background:var(--hoja)}
+.pausa{width:44px;height:44px;border:0;border-radius:50%;background:rgba(239,241,231,.16);cursor:pointer;display:grid;place-items:center}
+@media (prefers-reduced-motion:reduce){.puntos button,.puntos button::before{transition:none}}
 .pausa span{width:10px;height:11px;border-inline:3px solid var(--hueso)}
 .pausa.pausado span{width:0;height:0;border:0;border-left:10px solid var(--hueso);border-block:6px solid transparent;margin-left:3px}
 .slide.dividida{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:stretch}
@@ -107,8 +112,7 @@ h1,h2{margin:0;font:700 clamp(32px,4.6vw,58px)/1.02 var(--titulo);letter-spacing
   h1,h2{font-size:27px;line-height:1.08}
   .texto p{font-size:15px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
   .texto :global(.btn){padding:10px 18px 8px;font-size:15.5px}
-  .controles{right:16px;bottom:14px}
-  .pausa{width:28px;height:28px}
+  .controles{right:10px;bottom:6px}
 }
 .meta{list-style:none;margin:0 0 4px;padding:0;display:grid;gap:6px;font-size:15px;color:var(--hueso)}
 .meta li{display:flex;gap:8px;align-items:flex-start}

@@ -39,7 +39,9 @@ const redes = redesDe(sitio);
   nav?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { b?.setAttribute('aria-expanded', 'false'); nav.classList.remove('abierto'); }));
   // Marca la sección visible en el menú
   const links = [...document.querySelectorAll<HTMLAnchorElement>('#menu-principal ul a')];
-  const secs = links.map(a => document.querySelector<HTMLElement>(a.getAttribute('href')!)).filter(Boolean) as HTMLElement[];
+  // Se observan todas las secciones, también las que no están en el menú (Aliados, Contacto),
+  // para que al llegar a ellas el menú no siga marcando la anterior.
+  const secs = [...document.querySelectorAll<HTMLElement>('main section[id]')];
   const marcar = () => {
     let id = '';
     for (const s of secs) if (s.getBoundingClientRect().top <= 140) id = s.id;
@@ -51,7 +53,7 @@ const redes = redesDe(sitio);
 .utilidad{background:var(--oliva);color:var(--menta);font-size:13.5px}
 .fila-u{display:flex;justify-content:flex-end;align-items:center;gap:16px;min-height:40px}
 .iconos{display:flex;gap:6px}
-.iconos a{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(239,241,231,.12);color:var(--hueso);transition:background .2s var(--ease)}
+.iconos a{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:rgba(239,241,231,.12);color:var(--hueso);transition:background .2s var(--ease)}
 .iconos a:hover{background:var(--hoja);color:var(--oliva)}
 .cab{position:sticky;top:0;z-index:40;background:var(--papel);box-shadow:0 1px 0 var(--linea),0 8px 24px -18px rgba(48,65,16,.4)}
 .fila-c{display:flex;align-items:center;gap:20px;min-height:80px}
@@ -80,4 +82,4 @@ nav ul a:hover::after,nav ul a[aria-current]::after{transform:scaleX(1)}
   .cta{justify-content:center;margin-top:8px}
 }
 @media (max-width:1180px) and (min-width:1081px){.nombre img{display:none}}
-@media (max-width:640px){.unalm-h{display:none}.unalm-e{display:block}.marca{flex:1 1 auto;min-width:0;gap:12px}.nombre{padding-left:12px}.nombre img{display:none}.abrir{flex:none}.nombre b{font-size:15px}.fila-c{min-height:68px;padding-block:10px}.nombre small{font-size:12px}.utilidad .iconos a{width:28px;height:28px}}</style>
+@media (max-width:640px){.unalm-h{display:none}.unalm-e{display:block}.marca{flex:1 1 auto;min-width:0;gap:12px}.nombre{padding-left:12px}.nombre img{display:none}.abrir{flex:none}.nombre b{font-size:15px}.fila-c{min-height:68px;padding-block:10px}.nombre small{display:none}.utilidad .iconos a{width:40px;height:40px}.fila-u{min-height:44px}}</style>
