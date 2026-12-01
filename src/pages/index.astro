@@ -37,7 +37,7 @@ const slides = [
     {ver.nosotros && <section id="nosotros" class="bloque">
       <div class={'wrap bienvenida' + (sitio.fotoNosotros ? '' : ' sin-foto-bien')}>
         <div>
-          <h2 class="titulo-sec">¡Bienvenidos al Semillero de Investigación en Bionegocios!</h2>
+          <h2 class="titulo-sec">{sitio.nosotrosTitulo}</h2>
           <p class="lead">{sitio.nosotrosTexto}</p>
           {(sitio.mision || sitio.vision) && (
             <dl class="mv">

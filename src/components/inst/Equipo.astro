@@ -1,5 +1,4 @@
 ---
-import Foto from './Foto.astro';
 import { iniciales } from '../../lib/datos';
 import { ruta } from '../../lib/ruta';
 const { sitio, areas = [], integrantes, titulo = 'Nuestro equipo' } = Astro.props;
@@ -56,14 +55,6 @@ const directiva = sitio.equipo ?? [];
   </div>
 </section>
 <style>
-.personas{list-style:none;margin:0 0 48px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:22px}
-.personas li{display:grid;grid-template-rows:auto 1fr}
-.personas div{align-content:start}
-.personas :global(.retrato){aspect-ratio:1;width:100%;object-fit:cover;object-position:50% 20%}
-.personas div{padding:16px 18px 20px;display:grid;gap:4px}
-.personas b{font:700 19px/1.15 var(--titulo)}
-.personas span{font-size:15px;color:var(--texto2)}
-@media (max-width:560px){.personas{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.personas b{font-size:16px}.personas div{padding:12px 12px 14px}}
 .sub{margin:0 0 16px;font:700 22px/1 var(--titulo)}
 .areas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
 .areas li{display:grid;gap:4px;padding:18px 20px;border-radius:14px;background:var(--hueso);border:1px solid var(--linea)}
@@ -89,6 +80,4 @@ const directiva = sitio.equipo ?? [];
 .integrantes small{font-size:13.5px;line-height:1.35;color:var(--texto2)}
 .cargo{margin-top:4px;padding:5px 10px 4px;border-radius:999px;background:var(--hoja);font:700 12.5px/1.2 var(--boton)}
 @media (max-width:560px){.integrantes{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 10px}.integrantes img,.ini{width:84px;height:84px}.ini{font-size:24px}.integrantes b{font-size:14px}.integrantes small{font-size:12.5px}}
-.estudia{font-size:14px;color:var(--texto2)}
-.personas span{font-weight:600}
 </style>

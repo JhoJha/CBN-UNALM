@@ -2,8 +2,8 @@
 import Foto from './Foto.astro';
 // variante: 'lista' o 'noticias' (tarjetas con foto, las 3 primeras visibles)
 const { items = [], variante = 'lista', titulo = 'Logros y reconocimientos' } = Astro.props;
-const primeros = variante === 'noticias' ? items.slice(0, 9) : items;
-const resto = variante === 'noticias' ? items.slice(9) : [];
+const primeros = variante === 'noticias' ? items.slice(0, 3) : items;
+const resto = variante === 'noticias' ? items.slice(3) : [];
 ---
 <section id="logros" class="bloque">
   <div class="wrap">
@@ -20,7 +20,7 @@ const resto = variante === 'noticias' ? items.slice(9) : [];
         </ul>
         {resto.length > 0 && (
           <details class="mas">
-            <summary class="btn borde">Ver todos los logros</summary>
+            <summary class="btn borde">Ver {resto.length === 1 ? 'otro logro' : `los otros ${resto.length} logros`}</summary>
             <ul class="lista">{resto.map(l => <li><span class="anio">{l.anio}</span><div><b>{l.titulo}</b>{l.evento && <small>{l.evento}</small>}</div></li>)}</ul>
           </details>
         )}
