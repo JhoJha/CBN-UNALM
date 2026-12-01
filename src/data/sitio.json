@@ -40,6 +40,32 @@
       "cargo": "Presidenta",
       "foto": "/images/equipo/camila-churampi.jpg",
       "carrera": "Ingeniería en Gestión Empresarial"
+    },
+    {
+      "nombre": "Karina Pérez",
+      "cargo": "Vicepresidenta",
+      "foto": "/images/equipo/karina-perez.jpg"
+    },
+    {
+      "nombre": "Lilia Núñez",
+      "cargo": "Coordinadora general",
+      "foto": "/images/equipo/lilia-nunez.jpg"
+    },
+    {
+      "nombre": "Álvaro Chillihua",
+      "cargo": "Encargado de proyectos",
+      "foto": "/images/equipo/alvaro-chillihua.jpg"
+    },
+    {
+      "nombre": "Sherlyn Valdivia",
+      "cargo": "Directora de proyectos de Bioemprendimiento",
+      "foto": "/images/equipo/sherlyn-valdivia.jpg"
+    },
+    {
+      "nombre": "Gabriela Román Ñahuin",
+      "cargo": "Directora de proyectos de Desarrollo Rural",
+      "foto": "/images/equipo/gabriela-roman.jpg",
+      "carrera": "Agronomía"
     }
   ],
   "cifras": [
