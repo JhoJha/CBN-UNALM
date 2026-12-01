@@ -16,11 +16,13 @@ const redes = redesDe(sitio);
 </div>
 <header class="cab">
   <div class="wrap fila-c">
-    <a href="#inicio" class="marca" aria-label="Universidad Nacional Agraria La Molina · Semillero de Investigación en Bionegocios, inicio">
-      <img class="unalm-h" src={ruta('/images/unalm/unalm-logo-horizontal.png')} alt="" width="154" height="48" />
-      <img class="unalm-e" src={ruta('/images/unalm/unalm-escudo.png')} alt="" width="40" height="45" />
-      <span class="nombre"><img src={ruta('/logo.jpg')} alt="" width="44" height="44" /><span><b>Semillero de Investigación en Bionegocios</b><small>Innovación y sostenibilidad en el mundo de los bionegocios</small></span></span>
-    </a>
+    <div class="marca">
+      <a class="unalm" href="https://www.lamolina.edu.pe/" aria-label="Universidad Nacional Agraria La Molina (sitio de la universidad)">
+        <img class="unalm-h" src={ruta('/images/unalm/unalm-logo-horizontal.png')} alt="" width="154" height="48" />
+        <img class="unalm-e" src={ruta('/images/unalm/unalm-escudo.png')} alt="" width="40" height="45" />
+      </a>
+      <a class="nombre" href="#inicio" aria-label="Semillero de Investigación en Bionegocios, inicio"><img src={ruta('/logo.jpg')} alt="" width="44" height="44" /><span><b>Semillero de Investigación en Bionegocios</b><small>Innovación y sostenibilidad en el mundo de los bionegocios</small></span></a>
+    </div>
     <button class="abrir" type="button" aria-expanded="false" aria-controls="menu-principal"><Icono n="menu" size={24} /><span class="sr">Abrir menú</span></button>
     <nav id="menu-principal" aria-label="Secciones">
       <ul>{links.map(([h, l]) => <li><a href={h}>{l}</a></li>)}</ul>
@@ -57,7 +59,9 @@ const redes = redesDe(sitio);
 .iconos a:hover{background:var(--hoja);color:var(--oliva)}
 .cab{position:sticky;top:0;z-index:40;background:var(--papel);box-shadow:0 1px 0 var(--linea),0 8px 24px -18px rgba(48,65,16,.4)}
 .fila-c{display:flex;align-items:center;gap:20px;min-height:80px}
-.marca{display:flex;align-items:center;gap:16px;text-decoration:none;flex:none}
+.marca{display:flex;align-items:center;gap:16px;flex:none}
+.marca a{text-decoration:none;color:inherit}
+.unalm{display:flex;align-items:center;flex:none}
 .unalm-h{height:48px;width:auto}
 .unalm-e{display:none;height:45px;width:auto}
 .nombre{display:flex;align-items:center;gap:10px;padding-left:16px;border-left:2px solid var(--linea)}
