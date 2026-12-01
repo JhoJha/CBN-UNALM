@@ -1,7 +1,7 @@
 ---
 import Icono from './Icono.astro';
 import Foto from './Foto.astro';
-import { ruta } from '../../lib/ruta';
+import { ruta, fuentes } from '../../lib/ruta';
 // slides: [{ etiqueta, titulo, texto, foto, href, cta }]
 const { slides = [], alto = 'alto', h1 = true } = Astro.props;
 ---
@@ -9,7 +9,7 @@ const { slides = [], alto = 'alto', h1 = true } = Astro.props;
   <div class="pista">
     {slides.map((s, i) => (
       <article class={'slide' + (i === 0 ? ' on' : '') + (s.foto ? (s.dividida ? ' dividida' : s.apilada ? ' apilada' : ' con-foto') : '') + (s.fotoAjuste === 'contain' ? ' contener' : '')} aria-hidden={i === 0 ? 'false' : 'true'} data-hasta={s.hasta}>
-        {s.foto && <img class="fondo" src={ruta(s.foto)} alt="" loading={i === 0 ? 'eager' : 'lazy'} style={[s.fotoPosicion && `object-position:${s.fotoPosicion}`, s.fotoAjuste && `object-fit:${s.fotoAjuste}`].filter(Boolean).join(';') || undefined} />}
+        {s.foto && <img class="fondo" src={ruta(s.foto)} srcset={fuentes(s.foto)} sizes={fuentes(s.foto) && '100vw'} alt="" loading={i === 0 ? 'eager' : 'lazy'} style={[s.fotoPosicion && `object-position:${s.fotoPosicion}`, s.fotoAjuste && `object-fit:${s.fotoAjuste}`].filter(Boolean).join(';') || undefined} />}
         <div class="texto">
           {s.etiqueta && <span class="etq hoja">{s.etiqueta}</span>}
           {i === 0 && h1 ? <h1>{s.titulo}</h1> : <h2>{s.titulo}</h2>}

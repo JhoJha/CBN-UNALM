@@ -1,8 +1,8 @@
 ---
 import Icono from './Icono.astro';
-import { ruta } from '../../lib/ruta';
-const { src, alt = '', texto = 'Foto por cargar', clase = '', eager = false } = Astro.props;
+import { ruta, fuentes } from '../../lib/ruta';
+const { src, alt = '', texto = 'Foto por cargar', clase = '', eager = false, sizes = '(max-width:560px) 92vw, (max-width:1080px) 46vw, 400px' } = Astro.props;
 ---
 {src
-  ? <img class={clase} src={ruta(src)} alt={alt} loading={eager ? 'eager' : 'lazy'} />
+  ? <img class={clase} src={ruta(src)} srcset={fuentes(src)} sizes={fuentes(src) && sizes} alt={alt} loading={eager ? 'eager' : 'lazy'} />
   : <div class={'sin-foto ' + clase} role="img" aria-label={texto}><div><Icono n="foto" />{texto}</div></div>}

@@ -23,6 +23,9 @@ html{scroll-behavior:smooth;scroll-padding-top:120px;-webkit-text-size-adjust:10
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:0s!important;transition-duration:0s!important}}
 body{margin:0;background:var(--hueso);color:var(--oliva);font:400 17px/1.6 var(--texto);-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
+/* Sin palabras sueltas al final de párrafos ni títulos desparejos */
+p,li,dd,figcaption,blockquote{text-wrap:pretty}
+h1,h2,h3,h4{text-wrap:balance}
 a{color:var(--oliva);text-underline-offset:.2em;text-decoration-thickness:1.5px}
 a:hover{text-decoration-color:var(--hoja);text-decoration-thickness:3px}
 ::selection{background:var(--hoja);color:var(--oliva)}

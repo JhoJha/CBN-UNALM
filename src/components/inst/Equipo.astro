@@ -1,6 +1,6 @@
 ---
 import { iniciales, carreraCorta } from '../../lib/datos';
-import { ruta } from '../../lib/ruta';
+import { ruta, fuentes } from '../../lib/ruta';
 const { sitio, areas = [], integrantes, titulo = 'Nuestro equipo' } = Astro.props;
 const grupos = integrantes?.grupos ?? [];
 const directiva = sitio.equipo ?? [];
@@ -15,7 +15,7 @@ const directiva = sitio.equipo ?? [];
         <ul class="integrantes">
           {directiva.map(p => (
             <li>
-              {p.foto ? <img src={ruta(p.foto)} alt="" loading="lazy" /> : <span class="ini" aria-hidden="true">{iniciales(p.nombre)}</span>}
+              {p.foto ? <img src={ruta(p.foto)} srcset={fuentes(p.foto)} sizes={fuentes(p.foto) && '(max-width:560px) 76px, 100px'} alt="" loading="lazy" /> : <span class="ini" aria-hidden="true">{iniciales(p.nombre)}</span>}
               <b>{p.enlace ? <a class="perfil" href={p.enlace} target="_blank" rel="noopener" title={'Perfil de ' + p.nombre + ' (abre en otra pestaña)'}>{p.nombre}</a> : p.nombre}</b>
               {p.cargoCorto ? <span class="cargo" title={p.cargo}><span aria-hidden="true">{p.cargoCorto}</span><span class="sr">{p.cargo}</span></span> : <span class="cargo">{p.cargo}</span>}
             </li>
@@ -37,7 +37,7 @@ const directiva = sitio.equipo ?? [];
               <ul class="integrantes" aria-label={g.nombre} tabindex="0">
                 {g.personas.map(p => (
                   <li>
-                    {p.foto ? <img src={ruta(p.foto)} alt="" loading="lazy" /> : <span class="ini" aria-hidden="true">{iniciales(p.nombre)}</span>}
+                    {p.foto ? <img src={ruta(p.foto)} srcset={fuentes(p.foto)} sizes={fuentes(p.foto) && '(max-width:560px) 76px, 100px'} alt="" loading="lazy" /> : <span class="ini" aria-hidden="true">{iniciales(p.nombre)}</span>}
                     <b>{p.nombre}</b>
                     <small>{carreraCorta(p.carrera)}</small>
                     {p.cargo && <span class="cargo">{p.cargo}</span>}
