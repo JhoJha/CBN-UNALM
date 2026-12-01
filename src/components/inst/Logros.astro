@@ -2,8 +2,8 @@
 import Foto from './Foto.astro';
 // variante: 'lista' o 'noticias' (tarjetas con foto, las 3 primeras visibles)
 const { items = [], variante = 'lista', titulo = 'Logros y reconocimientos' } = Astro.props;
-const primeros = variante === 'noticias' ? items.slice(0, 6) : items;
-const resto = variante === 'noticias' ? items.slice(6) : [];
+const primeros = variante === 'noticias' ? items.slice(0, 9) : items;
+const resto = variante === 'noticias' ? items.slice(9) : [];
 ---
 <section id="logros" class="bloque">
   <div class="wrap">
